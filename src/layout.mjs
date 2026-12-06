@@ -177,7 +177,7 @@ export function layout(id, lang, page, {
     }
     if (includeSilverStyles) pageStyles.push(style('silver.css'));
     pageStyles.push(style('frame.css'));
-    if (projectById.has(id)) pageStyles.push(style('projects.css?v=more-projects'));
+    if (projectById.has(id)) pageStyles.push(style('projects.css?v=full-grid'), style('domain-cards.css'));
   }
   pageStyles.push(style('footer-legal.css'), style('studio.css'));
   pageStyles.push(style(id === 'home' ? homeStyle : 'studio-interiors.css'), ...extraStyles.map(style));

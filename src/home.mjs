@@ -1,8 +1,7 @@
 import { href } from './routes.mjs';
 import { chatLabels, cta, esc } from './ui.mjs';
 import { config } from './config.mjs';
-import { projectById, projectIdForSite } from './content/projects.mjs';
-import { domainType } from './projects.mjs';
+import { projectCard } from './projects.mjs';
 import { serviceDemo } from './service-demo.mjs';
 import { featuredWebsites } from './content/websites.mjs';
 import { services, serviceGroups } from './content/detail-data.mjs';
@@ -69,19 +68,7 @@ export function websiteShowcase(lang, { domainOnly = false } = {}) {
     ? [{ name: 'Northline.example' }, { name: 'Forma.example' }, { name: 'Fieldwork.example' }]
     : featuredWebsites;
   if (!sites.length) return '';
-  const items = sites.map((site) => {
-    const id = projectIdForSite(site);
-    const project = projectById.get(id);
-    const url = project ? href(lang, id) : site.url;
-    const name = `<span class="work-name">${domainType(site.name)}</span>`;
-    let body = name;
-    if (!domainOnly) {
-      const photo = project ? `<div class="work-image"><img src="/images/projects/${project.key}-photo.webp" width="740" height="402" loading="lazy" decoding="async" alt=""></div>` : '';
-      const sector = project ? `<span class="work-sector">${esc(project.profile[lang].sector)}</span>` : '';
-      body = `${photo}<div class="work-caption">${sector}${name}</div>`;
-    }
-    return url ? `<li><a class="work-card" href="${esc(url)}">${body}</a></li>` : `<li><div class="work-card">${body}</div></li>`;
-  }).join('');
+  const items = sites.map(site => projectCard(site, lang, { domainOnly })).join('');
   return `<section id="work" tabindex="-1" class="studio-section wrap" aria-labelledby="work-title">
     <div class="section-heading"><p class="studio-kicker">${showSamples ? c.workPreview : c.workLabel}</p>
       <h2 id="work-title">${c.workTitle}</h2>${showSamples ? '' : `<p class="studio-deck">${c.workIntro}</p>`}

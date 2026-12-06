@@ -109,7 +109,7 @@ export function folvoraPage(id, lang, page) {
 
 export function folvoraLayout(id, lang, page) {
   const extraStyles = [shellStyle];
-  if (id === 'home') extraStyles.push('inquiry.css');
+  if (id === 'home') extraStyles.push('inquiry.css', 'domain-cards.css');
   if (id !== 'home') extraStyles.push(
     id.startsWith('project-') ? 'folvora/interiors.css?v=color-previews' : interiorStyle,
   );
@@ -117,7 +117,7 @@ export function folvoraLayout(id, lang, page) {
   if (id === 'home' || id === 'contact') extraStyles.push('folvora/talk.css?v=sitewide-dark');
   extraStyles.push(paletteStyle);
   return layout(id, lang, page, {
-    homeStyle: 'folvora/home.css?v=compact-projects',
+    homeStyle: 'folvora/home.css?v=shared-domain-cards',
     includeDemoStyles: false,
     includeSilverStyles: false,
     socialImageVersion: shareVersions[id] ?? 'monochrome',

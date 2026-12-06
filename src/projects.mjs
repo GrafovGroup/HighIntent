@@ -1,11 +1,25 @@
 import { href } from './routes.mjs';
 import { esc } from './ui.mjs';
-import { projectById } from './content/projects.mjs';
+import { projectById, projectIdForSite } from './content/projects.mjs';
 
 export function domainType(name) {
   const dot = name.lastIndexOf('.');
   if (dot < 0) return esc(name);
   return `${esc(name.slice(0, dot))}<span class="domain-ending">${esc(name.slice(dot))}</span>`;
+}
+
+export function projectCard(site, lang, { domainOnly = false } = {}) {
+  const id = projectIdForSite(site);
+  const project = projectById.get(id);
+  const url = project ? href(lang, id) : site.url;
+  const name = `<span class="work-name">${domainType(site.name)}</span>`;
+  let body = name;
+  if (!domainOnly) {
+    const photo = project ? `<div class="work-image"><img src="/images/projects/${project.key}-photo.webp" width="740" height="402" loading="lazy" decoding="async" alt=""></div>` : '';
+    const sector = project ? `<span class="work-sector">${esc(project.profile[lang].sector)}</span>` : '';
+    body = `${photo}<div class="work-caption">${sector}${name}</div>`;
+  }
+  return url ? `<li><a class="work-card" href="${esc(url)}">${body}</a></li>` : `<li><div class="work-card">${body}</div></li>`;
 }
 
 const words = {
@@ -22,16 +36,12 @@ const words = {
 function moreProjects(project, lang, portfolio) {
   const t = words[lang];
   const allLink = `<a class="project-back" href="${portfolio}">${t.all}</a>`;
-  const projects = [...projectById.entries()];
-  const current = projects.findIndex(([, item]) => item.key === project.key);
-  const others = projects.slice(current + 1).concat(projects.slice(0, current)).slice(0, 4);
+  const others = [...projectById.values()].filter(item => item.key !== project.key);
   if (!others.length) return `<nav class="project-return" aria-label="${t.all}">${allLink}</nav>`;
-  const cards = others.map(([id, item]) =>
-    `<li><a class="work-card" href="${href(lang, id)}"><span class="work-name">${domainType(item.site.name)}</span></a></li>`
-  ).join('');
+  const cards = others.map(item => projectCard(item.site, lang, { domainOnly: true })).join('');
   return `<nav class="project-related" aria-labelledby="more-projects-title">
     <div class="project-related-heading"><h2 id="more-projects-title">${t.more}</h2>${allLink}</div>
-    <ul class="related-project-grid" role="list">${cards}</ul>
+    <ul class="work-grid" role="list">${cards}</ul>
   </nav>`;
 }
 
@@ -75,8 +85,8 @@ export function projectPage(project, lang, imageVersion = '') {
         <h2 id="project-details">${t.breakdown}</h2>${rows}
       </div>
     </section>
-    ${moreProjects(project, lang, portfolio)}
-  </article>`;
+  </article>
+  ${moreProjects(project, lang, portfolio)}`;
   return {
     title: site.name,
     parentCrumb: { name: t.all, path: portfolio },
