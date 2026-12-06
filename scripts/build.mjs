@@ -95,7 +95,7 @@ try {
   const xml = Object.values(routes).flatMap((pair) =>
     languages.map(
       (lang) =>
-        `  <url><loc>${origin + pair[lang]}</loc>${languages.map((l) => `<xhtml:link rel="alternate" hreflang="${locales[l]}" href="${origin + pair[l]}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${origin + (pair === routes.home ? '/' : pair.en)}"/></url>`,
+        `  <url><loc>${origin + pair[lang]}</loc>${languages.map((l) => `<xhtml:link rel="alternate" hreflang="${locales[l]}" href="${origin + pair[l]}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${origin + pair.en}"/></url>`,
     ),
   );
   await write(
@@ -112,7 +112,7 @@ try {
   );
   await write(
     'index.html',
-    `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=/en/"><link rel="alternate" hreflang="en-CA" href="${origin}/en/"><link rel="alternate" hreflang="fr-CA" href="${origin}/fr/"><link rel="alternate" hreflang="x-default" href="${origin}/"><link rel="canonical" href="${origin}/en/"><title>High Intent</title>${redirectStyle}</head><body><a href="/en/">Continue in English</a> · <a href="/fr/" lang="fr-CA">Continuer en français</a></body></html>\n`,
+    `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=/en/"><link rel="alternate" hreflang="en-CA" href="${origin}/en/"><link rel="alternate" hreflang="fr-CA" href="${origin}/fr/"><link rel="alternate" hreflang="x-default" href="${origin + routes.home.en}"><link rel="canonical" href="${origin}/en/"><title>High Intent</title>${redirectStyle}</head><body><a href="/en/">Continue in English</a> · <a href="/fr/" lang="fr-CA">Continuer en français</a></body></html>\n`,
   );
   const errorStyles = ['site.css', 'low-light.css?v=white-shadow', 'secondary.css?v=white-shadow',
     ...(theme ? [theme.shellStyle, theme.interiorStyle, theme.paletteStyle] : ['silver.css?v=white-shadow'])];

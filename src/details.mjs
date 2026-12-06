@@ -59,7 +59,7 @@ const general = {
         ],
         [
           'Agree on a project',
-          'We agree on deliverables, fees and approvals before work begins. You might need a messaging guide, a website or an address that fits your new brand. For a domain acquisition, we agree on your budget and get your approval before contacting an owner.',
+          'We agree on deliverables, fees and approvals before work begins. You might need a messaging guide, a website or an address that fits your new brand. For [domain acquisition](domain-acquisition), we agree on your budget and get your approval before contacting an owner.',
         ],
         [
           'Run and review campaigns',
@@ -75,12 +75,12 @@ const general = {
           'Learn why High Intent focuses on the moment buyers compare suppliers, and how we help your sales team give them a reason to shortlist your company.',
       },
       description:
-        'Our name comes from the moment a buyer moves from browsing to comparing suppliers, checking specifications or requesting a quote. We help companies across industries in Canada get discovered at that moment and give buying teams a reason to choose them.',
+        'High Intent is a Canadian B2B branding agency. Our name comes from the moment a buyer starts comparing suppliers, checking specifications or asking for a quote. We build the name, message and website that help a buying team recognize the right supplier.',
       heading: 'What B2B buyers look for',
       steps: [
         [
           'An offer they can explain',
-          'The person who finds you may have to introduce you to operations, finance or purchasing. We ask your sales team what customers value, then turn that answer into language a buyer can repeat accurately.',
+          'The person who finds you may have to introduce you to operations, finance or purchasing. Our [brand positioning work](brand-positioning) starts with the reason customers chose you and puts it into words that a buyer can share with colleagues.',
         ],
         [
           'Evidence they can share',
@@ -151,7 +151,7 @@ const general = {
         ],
         [
           'Définir le projet',
-          'Avant de commencer, nous convenons des livrables, des honoraires et des approbations nécessaires. Il peut s’agir d’un guide de messages, d’un site Web ou d’une adresse pour votre nouvelle marque. Pour acquérir un domaine, nous fixons le budget avec vous et obtenons votre accord avant de joindre le propriétaire.',
+          'Avant de commencer, nous convenons des livrables, des honoraires et des approbations nécessaires. Il peut s’agir d’un guide de messages, d’un site Web ou d’une adresse pour votre nouvelle marque. Pour [acquérir un nom de domaine](domain-acquisition), nous fixons le budget avec vous et obtenons votre accord avant de joindre le propriétaire.',
         ],
         [
           'Gérer les campagnes dans la durée',
@@ -167,12 +167,12 @@ const general = {
           'Découvrez ce qui guide le travail de High Intent. Nous aidons les entreprises à montrer leur savoir-faire aux acheteurs qui préparent une demande de prix.',
       },
       description:
-        'Comparer des fournisseurs, vérifier des caractéristiques techniques ou demander une soumission sont des signes d’intention d’achat. C’est de là que vient le nom High Intent. Nous aidons les entreprises canadiennes de tous les secteurs à se faire connaître à ce moment précis et à donner aux acheteurs des raisons de les choisir.',
+        'High Intent est une agence canadienne de stratégie de marque B2B. Notre nom évoque le moment où l’acheteur compare des fournisseurs, vérifie une fiche technique ou demande une soumission. Nous créons le nom, les messages et le site Web qui l’aident à reconnaître le fournisseur qui lui convient.',
       heading: 'Ce que cherchent les acheteurs en entreprise',
       steps: [
         [
           'Une offre facile à expliquer',
-          'La personne qui vous découvre devra peut-être vous présenter aux responsables des opérations, des finances ou des achats. Avec votre équipe des ventes, nous précisons ce que vos clients apprécient et le formulons dans des termes qu’un acheteur peut reprendre à son compte.',
+          'La personne qui vous découvre devra peut-être vous présenter aux responsables des opérations, des finances ou des achats. Notre travail de [positionnement de marque](brand-positioning) part de ce qui a convaincu vos clients. Nous le formulons dans des mots qu’un acheteur peut reprendre auprès de ses collègues.',
         ],
         [
           'Des faits à transmettre',
@@ -266,7 +266,7 @@ export function detail(id, lang) {
     : `<section class="inside-hero secondary-hero">${introduction(lang, page)}</section>`;
   const html = `${hero}
     ${id === 'services' ? serviceDirectory(lang, page) : sectionRows(lang, page, rowsFor(lang, page.steps || page.regions))}${guide ? '\n    ' + sectionRows(lang, guide, [
-      `<article><p>${esc(guide.guideText)}</p><a href="${href(lang, 'domains')}#domain-value">${esc(guide.guideLabel)}</a></article>`,
+      `<article><p>${linkedCopy(lang, guide.guideText)}</p><a href="${href(lang, 'domains')}#domain-value">${esc(guide.guideLabel)}</a></article>`,
     ], 'premium-ca') : ''}
     ${page.example ? examplePanel(lang, page.example) : ''}
     ${

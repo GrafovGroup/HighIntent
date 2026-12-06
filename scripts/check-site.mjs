@@ -57,11 +57,11 @@ function alternateTags(source, name = 'link') {
   assert.equal(matched.length, 3, 'Missing or duplicate hreflang alternate');
   return Object.fromEntries(matched.map((tag) => [tag.hreflang, tag.href]));
 }
-function alternatives(id, pair) {
+function alternatives(pair) {
   return {
     'en-CA': absolute(pair.en),
     'fr-CA': absolute(pair.fr),
-    'x-default': absolute(id === 'home' ? '/' : pair.en),
+    'x-default': absolute(pair.en),
   };
 }
 async function inspectOutput(dir, prefix = '') {
@@ -447,8 +447,8 @@ for (const [id, pair] of Object.entries(routeMap)) {
     useUnique(descriptionSet, metadata.description, 'description');
     const canonical = links.filter((t) => t.rel === 'canonical');
     check(canonical.length === 1 && canonical[0].href === url, 'canonical URL');
-    assert.deepEqual(alternateTags(source), alternatives(id, pair), path + ' page alternates');
-    assert.deepEqual(siteEntries.get(url), alternatives(id, pair), path + ' sitemap alternates');
+    assert.deepEqual(alternateTags(source), alternatives(pair), path + ' page alternates');
+    assert.deepEqual(siteEntries.get(url), alternatives(pair), path + ' sitemap alternates');
     check(
       tags(source, 'a').some((a) => a.hreflang === locales[other] && a.href === pair[other]),
       'language switch',
@@ -492,10 +492,37 @@ for (const [id, pair] of Object.entries(routeMap)) {
     check(graph['@context'] === 'https://schema.org' && Array.isArray(graph['@graph']), 'JSON-LD');
     const getType = (type) => graph['@graph'].find((node) => node['@type'] === type);
     const org = getType('Organization');
-    check(org?.name === 'High Intent Inc.' && org.url === absolute('/') && org['@id'], 'organization');
+    check(org?.name === 'High Intent' && org.legalName === 'High Intent Inc.' &&
+      org.url === absolute('/') && org['@id'] === absolute('/#organization') &&
+      org.email === config.email && org.areaServed?.name === 'Canada', 'organization');
+    check(org.contactPoint?.email === config.email, 'organization contact address');
+    assert.deepEqual(org.contactPoint.availableLanguage, Object.values(locales), path + ' contact languages');
     await reference(path, org.logo);
+    const website = getType('WebSite');
+    check(website?.['@id'] === absolute('/#website') && website.url === absolute('/') &&
+      website.name === org.name && website.alternateName === 'HighIntent.ca' &&
+      website.publisher?.['@id'] === org['@id'], 'published website identity');
+    assert.deepEqual(website.inLanguage, Object.values(locales), path + ' website languages');
+    const pageType = { about: 'AboutPage', contact: 'ContactPage', services: 'CollectionPage' }[id] ?? 'WebPage';
+    const pageNode = getType(pageType);
+    check(pageNode?.['@id'] === url + '#webpage' && pageNode.url === url &&
+      pageNode.inLanguage === locales[lang] && pageNode.isPartOf?.['@id'] === website['@id'] &&
+      title.startsWith(esc(pageNode.name) + ' | ') && esc(pageNode.description) === metadata.description,
+      'localized page identity and metadata');
+    if (['home', 'about', 'contact'].includes(id))
+      check(pageNode.about?.['@id'] === org['@id'], 'page identifies the agency');
+    if (projectById.has(id)) {
+      const { site, liveUrls, profile } = projectById.get(id);
+      check(pageNode.about?.['@type'] === 'WebSite' && pageNode.about.name === site.name &&
+        pageNode.about.url === (liveUrls[lang] ?? liveUrls.en), 'project identifies its featured website');
+      assert.deepEqual(pageNode.about.creator, profile.websiteByHighIntent ? { '@id': org['@id'] } : undefined,
+        path + ' uses the approved website credit');
+    }
     if (id !== 'home') {
-      const trail = getType('BreadcrumbList')?.itemListElement;
+      const breadcrumb = getType('BreadcrumbList');
+      check(breadcrumb?.['@id'] === url + '#breadcrumb' && pageNode.breadcrumb?.['@id'] === breadcrumb['@id'],
+        'page points to its breadcrumb trail');
+      const trail = breadcrumb.itemListElement;
       check(
         trail?.[0]?.item === absolute(href(lang, 'home')) &&
           trail.at(-1)?.item === url,
@@ -519,7 +546,8 @@ for (const [id, pair] of Object.entries(routeMap)) {
       check(seo?.description && metadata.description === esc(seo.description), 'localized service meta description');
       const service = getType('Service');
       check(
-        service?.provider?.['@id'] === org['@id'] &&
+        service?.['@id'] === absolute(href('en', id)) + '#service' &&
+          pageNode.mainEntity?.['@id'] === service['@id'] && service.provider?.['@id'] === org['@id'] &&
           service.url === url &&
           service.name &&
           service.areaServed?.name === 'Canada',

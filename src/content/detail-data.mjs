@@ -17,7 +17,7 @@ export const services = {
       },
       benefit: 'Give buyers a reason to put you on the shortlist',
       description:
-        'A buyer who recommends you has to explain that choice to colleagues. We help you put into words who you serve, what you do particularly well and what evidence backs it up.',
+        'Brand positioning tells a buyer when to choose your company and why. We draw on recent proposals and, where possible, customer interviews to write a positioning statement your team can use on the website and in its next proposal.',
       heading: 'A message your sales team can use',
       steps: [
         [
@@ -43,7 +43,7 @@ export const services = {
       },
       benefit: 'Donnez aux acheteurs une raison de retenir votre entreprise',
       description:
-        'La personne qui vous recommande doit pouvoir expliquer son choix à ses collègues. Nous vous aidons à préciser à qui s’adresse votre offre, ce que vous faites particulièrement bien et comment le démontrer.',
+        'Le positionnement de marque aide un acheteur à expliquer pourquoi votre entreprise convient à son projet. Vos propositions récentes et, si possible, des entretiens avec vos clients nous servent à formuler un énoncé que vous pouvez reprendre sur le site et dans vos soumissions.',
       heading: 'Un message utile à votre équipe des ventes',
       steps: [
         [
@@ -72,7 +72,7 @@ export const services = {
       },
       benefit: 'Choose a name buyers can ask for',
       description:
-        'A distributor recommends one of your products by name. Can the buyer find it and tell who makes it? We help you name your company, divisions or offers and show how each fits under the brand your customers know.',
+        'A new product line may need its own brand, or a clear label under your company name may be enough. We help you make that decision, test possible names in English and French, and give your team a guide to using the names together.',
       heading: 'From name to brand identity',
       steps: [
         [
@@ -102,7 +102,7 @@ export const services = {
       },
       benefit: 'Choisissez un nom que les acheteurs retiendront',
       description:
-        'Un distributeur recommande un de vos produits par son nom. L’acheteur saura-t-il le retrouver et reconnaître le fabricant? Nous vous aidons à nommer votre entreprise, vos divisions ou vos offres et à préciser leur lien avec votre marque.',
+        'Votre nouvelle gamme a-t-elle besoin d’une marque distincte? Un libellé clair sous le nom de votre entreprise peut parfois suffire. Nous vous aidons à trancher, à évaluer les noms en français et en anglais et à consigner vos choix dans un guide.',
       heading: 'Du nom à l’identité de marque',
       steps: [
         [
@@ -135,13 +135,13 @@ export const services = {
       },
       benefit: 'Give your brand a domain buyers remember',
       description:
-        'Some brands take their name from the trade they represent. Others need a name of their own. We help you find an address that fits, compare alternatives and approach the owner with your approval.',
+        'If the domain that suits your brand already has an owner, start by comparing other names and setting a spending limit. With your approval, we approach the owner. If you agree on a purchase, we coordinate the transfer to your company’s account.',
       heading: 'From a shortlist to a domain you control',
       buyingGuide: {
-        heading: 'What makes a domain worth pursuing?',
-        body: 'A name like [Tiling.ca](project-tiling) tells buyers the trade at a glance. A name that is distinctive to your business can travel by word of mouth as your offer grows. Which matters more depends on what you want buyers to remember.',
-        guideLabel: 'Explore what gives a domain value',
-        guideText: 'Try saying your preferred address and a lower-cost alternative to a customer. Can they spell each one after hearing it once? Their answer can help you decide how much to spend.',
+        heading: 'Who controls the domain after the purchase?',
+        body: 'Your company controls the domain through its own registrar account. Once a purchase is agreed, we coordinate the transfer, check that your team can sign in and record who will renew it.',
+        guideLabel: 'When a category-defining domain is worth the premium',
+        guideText: 'Still deciding which name to pursue? [Tiling.ca](project-tiling) shows how a trade name can cover both materials and installation. Consider what a buyer would expect your own domain to cover before approaching its owner.',
       },
       steps: [
         [
@@ -167,13 +167,13 @@ export const services = {
       },
       benefit: 'Donnez à votre marque une adresse facile à retenir',
       description:
-        'Certaines marques portent le nom de leur métier. D’autres se font connaître sous un nom bien à elles. Nous vous aidons à trouver une adresse qui convient, à comparer les options et, avec votre accord, à joindre le propriétaire.',
+        'Le nom de domaine qui convient à votre marque est déjà pris? Nous comparons d’autres noms avec vous et fixons un budget avant de joindre le propriétaire, avec votre accord. Si vous concluez une entente, nous coordonnons le transfert dans le compte de votre entreprise.',
       heading: 'Du choix du nom au transfert du domaine',
       buyingGuide: {
-        heading: 'Qu’est-ce qui justifie le choix d’un domaine?',
-        body: 'Un nom comme [Tiling.ca](project-tiling) annonce le métier à la clientèle anglophone. Un nom propre à votre entreprise peut se transmettre de bouche à oreille à mesure que votre offre évolue. Le choix dépend de ce que vos clients doivent retenir.',
-        guideLabel: 'Comprendre la valeur d’un nom de domaine',
-        guideText: 'Dites à un client l’adresse que vous préférez, puis une option moins chère. Arrive-t-il à écrire chacune après l’avoir entendue une seule fois? Sa réponse peut vous aider à fixer votre budget.',
+        heading: 'Qui garde le contrôle du domaine après l’achat?',
+        body: 'Votre entreprise gère le domaine dans son propre compte chez le registraire. Une fois l’entente conclue, nous coordonnons le transfert, vérifions que votre équipe a accès au compte et consignons qui s’occupera du renouvellement.',
+        guideLabel: 'Quand payer plus cher pour un nom de domaine',
+        guideText: 'Vous hésitez encore sur le nom? [Tiling.ca](project-tiling) montre comment un nom de métier peut évoquer à la fois la vente de carrelage et sa pose. Avant de contacter le titulaire d’un domaine, demandez-vous ce que vos clients s’attendraient à y trouver.',
       },
       steps: [
         [
@@ -202,7 +202,7 @@ export const services = {
       },
       benefit: 'Help buyers verify what you can deliver',
       description:
-        'A referral often sends a buyer to your website, then to a company profile or a project example. We make those sources tell a consistent story and give buyers something useful to share with their team.',
+        'After a referral, buyers check whether you do the work they need and where you can deliver it. We build those answers into your website, add project examples or specifications you approve, and update the company profiles buyers also consult.',
       heading: 'What a buyer finds when they look you up',
       steps: [
         [
@@ -228,7 +228,7 @@ export const services = {
       },
       benefit: 'Montrez aux acheteurs ce que vous pouvez réaliser',
       description:
-        'Après une recommandation, un acheteur peut consulter votre site, puis une fiche d’entreprise ou un exemple de projet. Nous veillons à ce qu’il y trouve des renseignements cohérents qu’il peut partager avec son équipe.',
+        'Après une recommandation, les acheteurs vérifient si vous pouvez réaliser leur projet et desservir leur région. Nous le précisons sur votre site, ajoutons les exemples de réalisations ou les fiches techniques que vous approuvez et mettons vos profils d’entreprise à jour.',
       heading: 'Ce que les acheteurs trouvent à votre sujet',
       steps: [
         [
@@ -257,7 +257,7 @@ export const services = {
       },
       benefit: 'Reach buyers in their own language',
       description:
-        'A Québec supplier entering English-speaking Canada and an Ontario supplier entering Québec face a similar question. What will local buyers call the service when they need a quote? We adapt one offer for the new market, from the first search to the sales reply.',
+        'To enter Québec or English-speaking Canada, start with one offer your team can deliver in that market. We find the terms local buyers use, adapt the service page and test the quote request and first sales reply in their language.',
       heading: 'Launch one offer in a new market',
       steps: [
         [
@@ -283,7 +283,7 @@ export const services = {
       },
       benefit: 'Joignez les acheteurs dans leur langue',
       description:
-        'Un fournisseur québécois qui vise le Canada anglais et un fournisseur ontarien qui entre au Québec ont une question en commun. Quels mots les acheteurs du nouveau marché emploient-ils pour demander un prix? Nous adaptons une de vos offres, de la recherche initiale à la réponse de votre équipe.',
+        'Pour aborder le marché québécois ou le Canada anglais, commencez par une offre que votre équipe peut livrer dans la région visée. Nous repérons le vocabulaire des acheteurs, adaptons la page du service et testons la demande de prix et la première réponse dans leur langue.',
       heading: 'Lancer une offre dans un nouveau marché',
       steps: [
         [
@@ -312,7 +312,7 @@ export const services = {
       },
       benefit: 'Reach buyers already searching for what you offer',
       description:
-        'A search for a price, availability or a local supplier signals buying intent. We target those searches with ads that take buyers straight to the relevant offer on your site.',
+        'Paid search puts your offer in front of buyers looking for pricing, stock or a local supplier. We send each ad to the page that answers the search and use feedback from your sales team to decide which searches merit more of your budget.',
       heading: 'How we manage your ad spend',
       steps: [
         [
@@ -338,7 +338,7 @@ export const services = {
       },
       benefit: 'Joignez les acheteurs qui cherchent déjà ce que vous offrez',
       description:
-        'Une recherche de prix, de disponibilité ou de fournisseurs locaux signale une intention d’achat. Nous ciblons ces recherches avec des annonces qui mènent directement à l’offre sur votre site.',
+        'Vos annonces dirigent les acheteurs qui cherchent un prix, un produit en stock ou un fournisseur local vers la page qui répond à leur demande. Votre équipe nous indique quels contacts valent un suivi pour orienter le budget vers les bonnes recherches.',
       heading: 'Comment nous gérons votre budget publicitaire',
       steps: [
         [
@@ -367,7 +367,7 @@ export const services = {
       },
       benefit: 'Get found when buyers compare their options',
       description:
-        'Buyers comparing suppliers want to know what’s included and how the options differ. We turn the questions your sales team hears into pages buyers can find in search.',
+        'B2B buyers use search to compare specifications, costs and what each supplier includes. We turn recurring sales questions into pages that explain those differences, using evidence your team can share with a buyer.',
       heading: 'What your customers want to know',
       steps: [
         [
@@ -393,7 +393,7 @@ export const services = {
       },
       benefit: 'Gagnez en visibilité quand les acheteurs comparent leurs options',
       description:
-        'Les acheteurs qui comparent des fournisseurs veulent savoir ce qui est inclus et ce qui distingue les offres. Nous partons des questions reçues par votre équipe des ventes pour créer des pages faciles à trouver dans les résultats de recherche.',
+        'Les acheteurs B2B cherchent en ligne des renseignements sur les caractéristiques techniques, les coûts et les services inclus. À partir des questions qu’entend votre équipe des ventes, nous rédigeons des pages qui expliquent ces différences, exemples à l’appui.',
       heading: 'Ce que votre clientèle cherche à savoir',
       steps: [
         [
@@ -422,7 +422,7 @@ export const services = {
       },
       benefit: 'Turn high-intent clicks into inquiries',
       description:
-        'When buyers click an ad for a quote, they expect to find that offer. We build a page that explains what’s included and makes it easy to request pricing or book a consultation.',
+        'A landing page gives a buyer one clear next step after a search or an ad. We match the page to the offer and help you choose the right action, such as requesting a quote for a specified job or booking a consultation to compare options.',
       heading: 'A page built around one decision',
       steps: [
         [
@@ -448,7 +448,7 @@ export const services = {
       },
       benefit: 'Transformez les clics des acheteurs intéressés en demandes',
       description:
-        'Les acheteurs qui cliquent sur une annonce pour obtenir une soumission s’attendent à retrouver cette offre. Nous créons une page qui la présente clairement et facilite la prise de contact.',
+        'Une page de destination propose à l’acheteur une prochaine étape après une recherche ou un clic sur une annonce. Selon l’offre, il pourra demander une soumission pour des travaux précis ou prendre rendez-vous pour comparer ses options.',
       heading: 'Une page conçue pour une décision précise',
       steps: [
         [
@@ -477,7 +477,7 @@ export const services = {
       },
       benefit: 'Follow up while buyers are still deciding',
       description:
-        'When a buyer asks for pricing or shares a deadline, the right person needs to hear about it. We route each inquiry to your sales team and agree on who will reply and when.',
+        'For each quote request, your sales team needs to know who will reply, by when and what the buyer needs. We connect calls and forms to your CRM or shared tracker so the salesperson responsible can follow the request through to a decision.',
       heading: 'How inquiries reach the right person',
       steps: [
         [
@@ -503,7 +503,7 @@ export const services = {
       },
       benefit: 'Faites le suivi pendant que les acheteurs évaluent leurs options',
       description:
-        'Quand un acheteur demande un prix ou précise son échéance, sa demande doit parvenir à la bonne personne. Avec votre équipe des ventes, nous déterminons qui répondra à chaque demande et dans quel délai.',
+        'Pour chaque demande de prix, votre équipe doit savoir qui répond, dans quel délai et à quel besoin. Nous relions les appels et les formulaires à votre outil de gestion de la clientèle ou à un tableau partagé pour suivre la demande jusqu’à la décision.',
       heading: 'Comment les demandes arrivent à la bonne personne',
       steps: [
         [
@@ -532,7 +532,7 @@ export const services = {
       },
       benefit: 'See which searches lead to sales',
       description:
-        'We match search campaign data with the inquiries, quotes and sales your team records. See where paying customers came from and use those results to guide your next investment.',
+        'A monthly campaign report shows which inquiries your sales team accepted, which reached a proposal and which became sales. We match those records to campaign spend so you can decide where to invest while longer buying decisions are still open.',
       heading: 'What goes into your monthly report',
       steps: [
         [
@@ -562,7 +562,7 @@ export const services = {
       },
       benefit: 'Découvrez quelles recherches mènent à des ventes',
       description:
-        'Nous relions vos campagnes de recherche aux demandes, aux soumissions et aux ventes consignées par votre équipe. Vous voyez ainsi quelles campagnes vous ont amené des clients et où investir ensuite.',
+        'Le rapport mensuel indique quelles demandes votre équipe a retenues, lesquelles ont mené à une soumission et lesquelles ont abouti à une vente. Nous relions ces données aux dépenses de campagne pour guider vos investissements, même quand certaines décisions d’achat sont encore en suspens.',
       heading: 'Le contenu de votre rapport mensuel',
       steps: [
         [

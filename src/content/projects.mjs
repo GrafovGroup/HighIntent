@@ -1,23 +1,25 @@
 import { featuredWebsites } from './websites.mjs';
 
-// Each breakdown describes features visible on the corresponding brand's public website.
+// Project details describe the public sites. High Intent confirmed its branding, domain
+// acquisition and website work for Tiling.ca, DronePatrol.ca and GlassServices.ca.
 export const projectContent = {
   tiling: {
+    websiteByHighIntent: true,
     en: {
       searchLabel: 'Tile supply and installation website',
       sector: 'Tile supply and installation',
-      intro: 'Tiling.ca names a trade in a single word. Buyers can use the website to order tile, arrange installation or request a quote for both.',
+      intro: 'High Intent chose and acquired Tiling.ca, designed the brand and built its website. The one-word domain covers both sides of the trade, from buying tile to hiring an installer.',
       details: [
-        ['Start with the space', 'Someone planning a shower can go straight to waterproofing and tile preparation. An office manager can compare carpet squares and planks. Organizing services by the space gives each buyer a useful starting point, even before they know which material to order. The domain names the trade itself. Our [domain acquisition service](domain-acquisition) explains how to weigh a descriptive address against other names.'],
+        ['Start with the space', 'We organized the site so buyers can start with the space they need to finish. Someone planning a shower can go straight to waterproofing and tile preparation. An office manager can compare carpet squares and planks. Our [domain acquisition service](domain-acquisition) explains how we weigh a trade name like Tiling.ca against other options.'],
         ['Show what a price includes', 'The pricing guides identify the source and scope of each benchmark. A buyer comparing two shower projects can check whether waterproofing, surface preparation and tile are included before asking for a quote.'],
       ],
     },
     fr: {
       searchLabel: 'Site de vente et de pose de carrelage',
       sector: 'Vente et pose de carrelage',
-      intro: 'Tiling.ca nomme le métier en un mot. Les acheteurs peuvent y commander du carrelage, en confier la pose ou demander une soumission pour les deux.',
+      intro: 'High Intent a choisi et acquis Tiling.ca, conçu l’identité de marque et créé le site Web. Ce nom anglais désigne le métier en un mot et convient autant à la vente de carrelage qu’à sa pose.',
       details: [
-        ['Partir de la pièce', 'Pour rénover une douche, on accède directement aux explications sur l’étanchéité et la préparation de la surface. Pour un bureau, on peut comparer les carreaux et les lames de tapis. L’acheteur trouve ainsi le bon service avant même d’avoir choisi son matériau. Le domaine nomme le métier en anglais. Notre service d’[acquisition de noms de domaine](domain-acquisition) explique comment comparer une adresse descriptive à d’autres noms.'],
+        ['Partir de la pièce', 'Nous avons organisé le site pour que la recherche commence par l’espace à aménager. Pour une douche, on accède directement aux explications sur l’étanchéité et la préparation de la surface. Pour un bureau, on peut comparer les carreaux et les lames de tapis. Notre service d’[acquisition de noms de domaine](domain-acquisition) explique comment nous évaluons un nom de métier comme Tiling.ca.'],
         ['Préciser ce que couvre le prix', 'Les guides de prix indiquent la source des montants publiés et les travaux qu’ils couvrent. Avant de demander une soumission, un acheteur peut comparer deux projets de douche et vérifier si le prix comprend l’étanchéité, la préparation de la surface et le carrelage.'],
       ],
     },
@@ -29,7 +31,7 @@ export const projectContent = {
       intro: 'A flag display can involve a custom flag, a pole and someone to install it. Waving.ca brings those choices together for property managers and event organizers.',
       details: [
         ['Buy, rent or repair', 'The homepage offers a starting point for each job, from renting portable poles for a festival to replacing a rope on an existing display.'],
-        ['One quote list', 'Visitors can add both products and services to one list, then include the quantities, city and timing in a single request. Our [inquiry management service](lead-management) covers what happens once a request like this reaches a sales team.'],
+        ['One quote for the whole display', 'An event organizer can put flags, portable poles and setup on the same quote list, adjust quantities and describe sizes or finishes in the notes. The team then has one brief for the equipment and the work. Our [inquiry management service](lead-management) covers how the sales team follows up.'],
       ],
     },
     fr: {
@@ -38,7 +40,7 @@ export const projectContent = {
       intro: 'Pour installer un drapeau, il faut parfois une impression sur mesure, un mât et une équipe de pose. Waving.ca réunit ces choix pour les gestionnaires d’immeubles et les organisateurs d’événements.',
       details: [
         ['Acheter, louer ou réparer', 'L’accueil propose un parcours pour chaque besoin, de la location de mâts portatifs pour un festival au remplacement de la corde d’un mât existant.'],
-        ['Une seule demande de prix', 'Le visiteur ajoute les produits et les services à la même liste, puis précise les quantités, la ville et l’échéance dans sa demande. Notre service de [gestion des demandes](lead-management) porte sur le suivi d’une telle demande par l’équipe des ventes.'],
+        ['Une soumission pour toute l’installation', 'Pour un événement, on peut réunir les drapeaux, les mâts portatifs et le montage dans une même demande, ajuster les quantités et préciser les dimensions ou les finis. L’équipe reçoit ainsi les besoins en matériel et en main-d’œuvre dans un seul document. Notre service de [gestion des demandes](lead-management) explique comment en assurer le suivi.'],
       ],
     },
   },
@@ -69,7 +71,7 @@ export const projectContent = {
       intro: 'EventPhoto.ca helps organizers turn a run of show into a photography brief, whether they are planning a short reception or a multi-day conference.',
       details: [
         ['Match coverage to the schedule', 'Three sample schedules show what changes as an event grows. One reception might need arrivals and a presentation, while concurrent sessions call for a plan for several rooms.'],
-        ['Plan where the photos will go', 'Examples connect specific shots to their audience, including speaker photos for the press, booth photos for sponsors and crowd shots for next year’s invitation.'],
+        ['Set a deadline for each use', 'The coverage guide separates the first photos needed by the press from the final edited gallery. An organizer can put both deadlines in the brief and confirm which images sponsors may publish before booking.'],
       ],
     },
     fr: {
@@ -78,7 +80,7 @@ export const projectContent = {
       intro: 'EventPhoto.ca aide les organisateurs à transformer le programme d’une réception ou d’un congrès de plusieurs jours en mandat photo.',
       details: [
         ['Adapter la couverture à l’horaire', 'Trois exemples montrent comment les besoins évoluent. Pour une réception, on peut cibler les arrivées et une remise de prix. Des séances simultanées exigent une répartition entre les salles.'],
-        ['Prévoir l’usage des images', 'Les exemples associent chaque photo à son public, des portraits de conférenciers pour la presse aux photos de kiosques pour les commanditaires et aux vues d’ensemble pour l’invitation de l’an prochain.'],
+        ['Fixer les délais de livraison', 'Le guide distingue les premières photos à remettre aux médias de la galerie finale de photos retouchées. L’organisateur peut inscrire les deux échéances dans son mandat et préciser, avant la réservation, quelles images les commanditaires pourront publier.'],
       ],
     },
   },
@@ -209,7 +211,7 @@ export const projectContent = {
       intro: 'ScaffoldServices.ca helps contractors plan access to storefronts, stairwells and atriums before requesting a scaffold rental.',
       details: [
         ['Start with the work area', 'A glazier can explore exterior platforms for a storefront. A painter working over a stairwell can go directly to interior access, where stairs and occupied rooms shape the setup.'],
-        ['Prepare the rental brief', 'Planning guides prompt the contractor to record the working height, delivery route, permitted work hours and rental dates before asking about availability.'],
+        ['Prepare a storefront rental brief', 'The glazing guide asks the contractor to mark the pane on a photo and trace the route from the delivery truck to the opening. If the glass arrives before the glazier, the contractor can list both dates so the rental quote accounts for when the platform is needed.'],
       ],
     },
     fr: {
@@ -218,7 +220,7 @@ export const projectContent = {
       intro: 'ScaffoldServices.ca aide les entrepreneurs à prévoir l’accès à une devanture, à une cage d’escalier ou à un atrium avant de louer un échafaudage.',
       details: [
         ['Partir du lieu des travaux', 'Un vitrier peut consulter les options d’accès extérieur pour une devanture. Un peintre qui travaille au-dessus d’un escalier trouvera dans la section intérieure les contraintes propres aux marches et aux locaux occupés.'],
-        ['Préparer la demande de location', 'Les guides invitent à relever la hauteur de travail, le trajet de livraison, les heures d’accès permises et les dates de location avant de vérifier la disponibilité.'],
+        ['Préparer la location pour une devanture', 'Le guide de vitrerie invite l’entrepreneur à indiquer la vitre sur une photo et à décrire le trajet entre le camion et l’ouverture. Si la livraison précède la pose, il peut donner les deux dates pour que la soumission prévoie la plateforme au bon moment.'],
       ],
     },
   },
@@ -226,18 +228,18 @@ export const projectContent = {
     en: {
       searchLabel: 'Ontario community guide and directory',
       sector: 'Local directory and community guide',
-      intro: 'Nobleton.ca is an independent guide for residents and newcomers looking for businesses, events and everyday services in this Ontario village.',
+      intro: 'Nobleton.ca is an independent guide to Nobleton in King Township, Ontario. Residents and newcomers can find local businesses, community events and public services.',
       details: [
-        ['Find a place nearby', 'Visitors can browse local restaurants, shops and home services or search for a particular business. The events calendar links to organizers for details.'],
+        ['What counts as local?', 'The directory asks businesses based outside the village to state where they operate and how they serve Nobleton. Entries for public resources, such as Nobleton Library, point readers to the official source for details.'],
         ['Plan a move', 'The moving guide brings together schools, parks and library resources. Home listings and a mortgage calculator give prospective residents a separate starting point for their housing search.'],
       ],
     },
     fr: {
       searchLabel: 'Guide local et répertoire de Nobleton',
       sector: 'Répertoire local et guide communautaire',
-      intro: 'Nobleton.ca est un guide indépendant pour les résidents et les nouveaux arrivants qui cherchent un commerce, une activité ou un service dans ce village ontarien.',
+      intro: 'Nobleton.ca est un guide indépendant de Nobleton, un village du canton de King, en Ontario. Les résidents et les nouveaux arrivants y trouvent commerces, activités et services publics.',
       details: [
-        ['Trouver une adresse près de chez soi', 'Le répertoire se parcourt par catégorie, des restaurants aux services à domicile. On peut aussi chercher un commerce par son nom. Le calendrier renvoie aux organisateurs pour les détails des activités.'],
+        ['Quels commerces trouve-t-on au répertoire?', 'Les entreprises établies à l’extérieur du village doivent préciser où elles se trouvent et comment elles desservent Nobleton. Les fiches des services publics, dont celle de la bibliothèque, renvoient le lecteur à la source officielle.'],
         ['Préparer un déménagement', 'Le guide réunit des renseignements sur les écoles, les parcs et la bibliothèque. Les annonces immobilières et le calculateur hypothécaire aident les futurs résidents à amorcer leur recherche de logement.'],
       ],
     },
@@ -269,7 +271,7 @@ export const projectContent = {
       intro: 'Turfy.ca helps a homeowner planning a backyard and an organizer fitting out a temporary event choose artificial turf for different uses.',
       details: [
         ['Choose turf for the activity', 'Collections group landscape turf, pet areas, putting greens, sport and play surfaces by use. A separate rental option addresses temporary installations.'],
-        ['Estimate the area', 'An area calculator provides a starting point for a quote. Visitors can describe the existing surface and location, or add setup and removal dates for an event. Choosing a useful next step for the buyer is part of our [landing page design service](landing-pages).'],
+        ['Turn measurements into a quote request', 'The area calculator gives buyers a footprint in square feet and square metres. Someone measuring an L-shaped yard can add two rectangles, then discuss how roll widths, seams and offcuts will affect the order. Our [landing page design service](landing-pages) explains how to choose a next step that fits the buyer’s task.'],
       ],
     },
     fr: {
@@ -278,7 +280,7 @@ export const projectContent = {
       intro: 'Turfy.ca aide les propriétaires qui aménagent leur cour et les organisateurs qui préparent un événement à choisir un gazon synthétique adapté.',
       details: [
         ['Choisir selon l’activité', 'Les collections distinguent l’aménagement paysager, les espaces pour animaux, les verts de golf, les terrains de sport et les aires de jeu. La location répond aux besoins temporaires.'],
-        ['Estimer la superficie', 'Un calculateur de superficie aide à préparer une demande de prix. On peut préciser le revêtement en place et le lieu, puis ajouter les dates de montage et de démontage pour un événement. Le choix d’une prochaine étape utile à l’acheteur fait partie de notre service de [conception de pages de destination](landing-pages).'],
+        ['Passer des mesures à la demande de prix', 'Le calculateur donne la superficie en pieds carrés et en mètres carrés. Pour une cour en L, on peut additionner deux rectangles, puis tenir compte de la largeur des rouleaux, des joints et des retailles pour établir la quantité à commander. Notre service de [conception de pages de destination](landing-pages) explique comment choisir la prochaine étape selon la tâche de l’acheteur.'],
       ],
     },
   },
@@ -288,7 +290,7 @@ export const projectContent = {
       sector: 'CPR and first aid training equipment',
       intro: 'Manikins.ca gives instructors a way to plan CPR practice stations and find replacement supplies for the training equipment they already own.',
       details: [
-        ['Equip a class', 'Instructors can compare adult, child and infant manikins, calculate station quantities and account for equipment already on hand.'],
+        ['How many manikins does a class need?', 'The station planner uses class size, learners per station and equipment on hand. For example, an instructor teaching 16 people in groups of four needs four stations. If each uses one adult manikin and the instructor already has three, the quote needs just one more.'],
         ['Match a replacement part', 'A parts lookup uses the model and printed code to help identify compatible supplies. The catalogue also covers training pads for AED trainers and face shields for manikins.'],
       ],
     },
@@ -297,7 +299,7 @@ export const projectContent = {
       sector: 'Matériel de formation en RCR et en secourisme',
       intro: 'Manikins.ca aide les formateurs à équiper des postes de pratique en RCR et à trouver les fournitures de rechange adaptées au matériel qu’ils possèdent.',
       details: [
-        ['Équiper une classe', 'Les formateurs peuvent comparer les mannequins adulte, enfant et nourrisson, puis calculer les quantités nécessaires en tenant compte de leur matériel actuel.'],
+        ['Combien de mannequins faut-il pour un cours?', 'L’outil de planification tient compte de l’effectif, de la taille des groupes et du matériel disponible. Pour 16 personnes réparties en groupes de quatre, il faut quatre postes. Si chacun nécessite un mannequin adulte et que la formatrice en possède déjà trois, elle peut en demander un seul dans sa soumission.'],
         ['Repérer une pièce compatible', 'Un outil de recherche utilise le modèle et le code imprimé pour repérer les fournitures appropriées. Le catalogue présente aussi les électrodes pour DEA de formation et les écrans faciaux pour mannequins.'],
       ],
     },
@@ -329,7 +331,7 @@ export const projectContent = {
       intro: 'Vendors.ca helps workplace managers compare vending machines, self-checkout micro-markets and office coffee service for a break room.',
       details: [
         ['Match the service to the space', 'A compact machine can serve snacks and drinks. An open-shelf micro-market makes room for refrigerated meals, while the coffee service focuses on hot drinks.'],
-        ['Plan installation and refills', 'Managers can share their postal code, site type and headcount to check local coverage. The service plan covers product selection, installation and replenishment.'],
+        ['Compare bids for several facilities', 'The procurement guide asks buyers to describe each building separately. An arena may need meals after the concession closes, while a municipal depot needs snacks during shifts. An English or French workbook lets the buyer compare menu prices, fees and commissions across bids.'],
       ],
     },
     fr: {
@@ -338,15 +340,16 @@ export const projectContent = {
       intro: 'Vendors.ca aide les gestionnaires à comparer les distributrices, les micromarchés avec caisse libre-service et le service de café pour une salle de pause.',
       details: [
         ['Adapter le service à l’espace', 'Une distributrice compacte offre des collations et des boissons. Un micromarché combine des tablettes ouvertes et des repas réfrigérés, tandis que le service de café se concentre sur les boissons chaudes.'],
-        ['Prévoir l’installation et le réapprovisionnement', 'Le code postal, le type de lieu et le nombre de personnes sur place servent à vérifier la couverture locale. Le plan de service précise le choix des produits, l’installation et le remplissage.'],
+        ['Comparer les soumissions pour plusieurs bâtiments', 'Le guide d’approvisionnement invite à décrire chaque bâtiment. Un aréna peut avoir besoin de repas après la fermeture du casse-croûte, un garage municipal de collations pendant les quarts de travail. Un classeur en français ou en anglais permet de comparer les prix, les frais et les commissions d’une soumission à l’autre.'],
       ],
     },
   },
   dronepatrol: {
+    websiteByHighIntent: true,
     en: {
       searchLabel: 'Commercial drone inspection website',
       sector: 'Commercial drone inspections',
-      intro: 'On DronePatrol.ca, a property manager can request a one-time roof or façade inspection, or plan a series of flights to track changes at a site.',
+      intro: 'High Intent designed the DronePatrol brand, chose and acquired DronePatrol.ca, and built the inspection website. The name suggests the repeated flights a property manager can book to track changes at a site.',
       details: [
         ['Describe the inspection', 'The roof inspection page names drainage, flashing and rooftop equipment. A property manager can use that detail to specify which part of the roof needs a closer look. A contractor documenting construction can go directly to the progress photography service. Our [B2B website service](digital-presence) explains how to plan pages around distinct buying needs like these.'],
         ['Make the patrol plans comparable', 'The site distinguishes scheduled visits to one property from a program covering several locations. The plans explain how dated images taken from the same viewpoints let a team compare the site at two points in time.'],
@@ -355,7 +358,7 @@ export const projectContent = {
     fr: {
       searchLabel: 'Site d’inspection commerciale par drone',
       sector: 'Inspections commerciales par drone',
-      intro: 'DronePatrol.ca propose au gestionnaire immobilier une inspection ponctuelle de toiture ou de façade, ou des vols périodiques pour suivre l’évolution d’un site.',
+      intro: 'High Intent a conçu l’identité de DronePatrol, choisi et acquis DronePatrol.ca, puis créé le site d’inspection. Le nom évoque les vols qu’un gestionnaire immobilier peut planifier pour suivre l’évolution d’un bâtiment.',
       details: [
         ['Préciser l’objet de l’inspection', 'La page consacrée aux toitures mentionne les drains, les solins et les équipements sur le toit. Le gestionnaire peut ainsi préciser la zone à examiner. L’entrepreneur qui souhaite documenter l’avancement des travaux accède directement à la photographie de chantier. Notre service de [création de sites Web B2B](digital-presence) explique comment organiser les pages selon ces différents besoins d’achat.'],
         ['Comparer les forfaits de suivi', 'Le site distingue les visites périodiques à une même adresse du programme qui couvre plusieurs propriétés. Les forfaits expliquent comment des photos datées, prises du même point de vue, permettent de comparer l’état du site à deux moments précis.'],
@@ -403,10 +406,11 @@ export const projectContent = {
     },
   },
   glassservices: {
+    websiteByHighIntent: true,
     en: {
       searchLabel: 'Glazing and glass repair website',
       sector: 'Commercial and residential glass services',
-      intro: 'GlassServices.ca brings commercial and residential glazing under one name. Property managers looking for storefront repairs and homeowners planning a glass shower each have their own starting point on the homepage.',
+      intro: 'For GlassServices.ca, High Intent chose and acquired a domain that names the glazing trade, designed the brand and built the website. The homepage gives storefront repairs and residential glasswork their own starting points.',
       details: [
         ['Let buyers name the job', 'The service menu uses terms a buyer can put in a brief, including storefront entrances, office partitions and shower enclosures. It also gives someone dealing with broken glass a direct route to an urgent inquiry.'],
         ['Prepare the request', 'The site asks buyers to describe the glass, give approximate dimensions if known and explain how the installer can reach it. A manager can flag an entrance that tenants need to keep using before arranging a site assessment.'],
@@ -415,7 +419,7 @@ export const projectContent = {
     fr: {
       searchLabel: 'Site de services de vitrerie',
       sector: 'Vitrerie commerciale et résidentielle',
-      intro: 'GlassServices.ca réunit la vitrerie commerciale et résidentielle sous un même nom. Dès l’accueil, le gestionnaire qui doit faire réparer une devanture et le propriétaire qui prépare une douche vitrée trouvent chacun leur point de départ.',
+      intro: 'Pour GlassServices.ca, High Intent a choisi et acquis un domaine qui nomme le métier de vitrier en anglais, conçu l’identité de marque et créé le site Web. Dès l’accueil, on peut choisir entre les travaux commerciaux et résidentiels.',
       details: [
         ['Nommer les travaux', 'Le menu reprend des termes qu’un acheteur peut utiliser dans son devis, comme une entrée de commerce, une cloison de bureau ou une paroi de douche. Une personne aux prises avec une vitre cassée peut accéder directement aux demandes urgentes.'],
         ['Préparer la demande', 'Le site invite l’acheteur à décrire le vitrage, à donner ses dimensions approximatives s’il les connaît et à préciser les conditions d’accès. Avant la visite sur place, le gestionnaire peut ainsi signaler une entrée qui doit rester accessible aux locataires.'],

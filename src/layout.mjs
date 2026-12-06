@@ -118,6 +118,81 @@ function breadcrumbNav(nodes, lang) {
     ? `<nav class="wrap breadcrumbs" aria-label="${labels[lang].crumbs}"><ol>${nodes.map((n, i) => `<li>${i === nodes.length - 1 ? `<span aria-current="page">${esc(n.name)}</span>` : `<a href="${n.path}">${esc(n.name)}</a>`}</li>`).join('')}</ol></nav>`
     : '';
 }
+function pageGraph(id, lang, page, url, name, description, nodes) {
+  const orgId = abs('/#organization');
+  const siteId = abs('/#website');
+  const country = { '@type': 'Country', name: 'Canada' };
+  const pageType = { about: 'AboutPage', contact: 'ContactPage', services: 'CollectionPage' }[id] ?? 'WebPage';
+  const pageNode = {
+    '@type': pageType,
+    '@id': url + '#webpage',
+    url, name, description,
+    inLanguage: locales[lang],
+    isPartOf: { '@id': siteId },
+  };
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: 'High Intent',
+      legalName: 'High Intent Inc.',
+      url: abs('/'),
+      logo: abs('/brand/bubble.svg?v=flat'),
+      email: config.email,
+      areaServed: country,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: config.email,
+        availableLanguage: Object.values(locales),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': siteId,
+      name: 'High Intent',
+      alternateName: 'HighIntent.ca',
+      url: abs('/'),
+      inLanguage: Object.values(locales),
+      publisher: { '@id': orgId },
+    },
+    pageNode,
+  ];
+  if (nodes.length) {
+    const trailId = url + '#breadcrumb';
+    pageNode.breadcrumb = { '@id': trailId };
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': trailId,
+      itemListElement: nodes.map((n, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: n.name,
+        item: abs(n.path),
+      })),
+    });
+  }
+  if (Object.hasOwn(serviceSlugs, id)) {
+    // Both language pages describe the same service.
+    const serviceId = abs(href('en', id)) + '#service';
+    pageNode.mainEntity = { '@id': serviceId };
+    graph.push({
+      '@type': 'Service',
+      '@id': serviceId,
+      name: page.title,
+      description: page.description,
+      provider: { '@id': orgId },
+      areaServed: country,
+      url,
+    });
+  } else if (projectById.has(id)) {
+    const { site, liveUrls, profile } = projectById.get(id);
+    pageNode.about = { '@type': 'WebSite', name: site.name, url: liveUrls[lang] ?? liveUrls.en };
+    if (profile.websiteByHighIntent) pageNode.about.creator = { '@id': orgId };
+  } else if (['home', 'about', 'contact'].includes(id)) {
+    pageNode.about = { '@id': orgId };
+  }
+  return graph;
+}
 export function layout(id, lang, page, {
   homeStyle = 'studio-home.css',
   includeDemoStyles = true,
@@ -129,40 +204,13 @@ export function layout(id, lang, page, {
 } = {}) {
   const other = lang === 'en' ? 'fr' : 'en';
   const defaultTitle = page.benefit ? `${page.title} – ${page.benefit}` : page.title;
+  const pageName = page.seo?.title ?? defaultTitle;
+  const description = page.seo?.description ?? page.description;
   const url = abs(href(lang, id)),
-    title = (page.seo?.title ?? defaultTitle) + ' | ' + (page.seo?.titleBrand ?? 'High Intent'),
-    desc = esc(page.seo?.description ?? page.description),
+    title = pageName + ' | ' + (page.seo?.titleBrand ?? 'High Intent'),
+    desc = esc(description),
     nodes = crumbs(id, lang, page.title, page.parentCrumb);
-  const orgId = abs('/#organization');
-  const graph = [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: 'High Intent Inc.',
-      url: abs('/'),
-      logo: abs('/brand/bubble.svg?v=flat'),
-      email: config.email,
-    },
-  ];
-  if (nodes.length)
-    graph.push({
-      '@type': 'BreadcrumbList',
-      itemListElement: nodes.map((n, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: n.name,
-        item: abs(n.path),
-      })),
-    });
-  if (Object.hasOwn(serviceSlugs, id))
-    graph.push({
-      '@type': 'Service',
-      name: page.title,
-      description: page.description,
-      provider: { '@id': orgId },
-      areaServed: { '@type': 'Country', name: 'Canada' },
-      url,
-    });
+  const graph = pageGraph(id, lang, page, url, pageName, description, nodes);
   const servicePage = isServicePage(id);
   const style = (file) => `<link rel="stylesheet" href="/assets/${file}">`;
   const pageStyles = [style('site.css')];
@@ -187,7 +235,7 @@ export function layout(id, lang, page, {
   return `<!doctype html>
 <html lang="${locales[lang]}"${config.analyticsEnabled ? ' data-analytics="enabled"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${desc}"><meta name="robots" content="${config.production ? 'index, follow' : 'noindex, nofollow'}"><link rel="canonical" href="${url}">
-${['en', 'fr'].map((l) => `<link rel="alternate" hreflang="${locales[l]}" href="${abs(href(l, id))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(id === 'home' ? '/' : href('en', id))}">
+${['en', 'fr'].map((l) => `<link rel="alternate" hreflang="${locales[l]}" href="${abs(href(l, id))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(href('en', id))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="High Intent"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locales[lang].replace('-', '_')}"><meta property="og:locale:alternate" content="${locales[other].replace('-', '_')}"><meta property="og:image" content="${imageURL}"><meta property="og:image:width" content="${page.socialImage?.width ?? 1200}"><meta property="og:image:height" content="${page.socialImage?.height ?? 630}"><meta property="og:image:alt" content="${esc(imageAlt)} | High Intent"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/brand/bubble.svg?v=flat" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>${pageStyles.join('')}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script><script type="module" src="/assets/inquiry.js?v=chat-form"></script>${pageScript ? `<script type="module" src="${esc(pageScript)}"></script>` : ''}</head>
