@@ -1,0 +1,56 @@
+:root {
+  --paper: #0a0a0a;
+  --surface: #161616;
+  --ink: #fff;
+  --muted: #c3c3c3;
+  --rule: #383838;
+}
+
+::selection {
+  background: #e2e2e2;
+  color: #151515;
+}
+
+.site-header {
+  background: var(--paper);
+  border-bottom-color: #232323;
+}
+.main-nav a,
+.mobile-nav a {
+  color: var(--ink);
+}
+.locale span {
+  color: #b4b4b4;
+}
+.header-contact {
+  background: transparent;
+  border-color: #757575;
+  color: var(--ink);
+}
+.header-contact:hover {
+  background: #323232;
+  border-color: #dedede;
+}
+.mobile-nav {
+  background: var(--surface);
+  border-color: #535353;
+}
+
+.button {
+  background: #ededed;
+  color: var(--surface);
+  box-shadow: none;
+}
+.button:hover {
+  background: white;
+  color: var(--surface);
+  box-shadow: none;
+}
+
+.footer {
+  background: var(--paper);
+  color: var(--ink);
+}
+.foot-base {
+  border-color: #373737;
+}

@@ -1,0 +1,109 @@
+/* The live Folvora theme uses the same palette on every page. */
+main {
+  --paper: #101010;
+  --ink: #f5f5f5;
+  --muted: #c2c2c2;
+  --surface: #1a1a1a;
+  --rule: #666;
+  --inside-accent: var(--ink);
+  --folio-focus: var(--ink);
+  background-color: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+/* Services overview and service-detail links. */
+main:has(> .discipline-index--hub),
+.discipline-index--hub {
+  background: var(--paper);
+}
+main .breadcrumbs:has(+ .discipline-index--hub) {
+  --ink: inherit;
+  --muted: inherit;
+  --folio-focus: inherit;
+}
+.discipline-index--hub {
+  --folio-focus: var(--ink);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.discipline-index--hub ::selection { color: var(--paper); background: var(--ink); }
+.discipline-index--hub :is(.discipline-intro, .discipline-number, .discipline-body > p) {
+  color: var(--muted);
+}
+.discipline-index--hub :is(.discipline-list, .service-discipline, .discipline-toggle, .discipline-study > *) {
+  border-color: var(--rule);
+}
+.discipline-index--hub .discipline-swatch { color: var(--paper); background-color: var(--muted); }
+.discipline-index--hub .discipline-swatch--identity { background-color: var(--surface); }
+.discipline-index--hub .discipline-body a,
+.discipline-index--hub summary:focus-visible .discipline-toggle {
+  color: var(--paper);
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+.discipline-index--hub .discipline-body a:focus-visible {
+  color: var(--ink);
+  background-color: var(--surface);
+}
+.discipline-index--hub :is(a, summary):focus-visible { outline-color: var(--folio-focus); }
+@media (hover: hover) and (pointer: fine) {
+  .discipline-index--hub summary:hover .discipline-toggle {
+    color: var(--paper);
+    background-color: var(--ink);
+    border-color: var(--ink);
+  }
+  .discipline-index--hub .discipline-body a:hover {
+    color: var(--ink);
+    background-color: var(--surface);
+    border-color: var(--ink);
+  }
+}
+.service-hero ~ .inside-related a { text-decoration-color: var(--muted); }
+.service-hero ~ .inside-related a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  main:has(> :is(.discipline-index--hub, .service-hero)) .button[data-consultation-cta] { transition: none; }
+}
+@media (forced-colors: active) {
+  .discipline-index--hub :is(a, summary):focus-visible { outline-color: Highlight; }
+  .discipline-index--hub :is(.discipline-body a, .discipline-toggle) { border-color: currentColor; }
+}
+
+main ::selection { color: var(--paper); background: var(--ink); }
+:where(body:not([data-page="home"])) main .button[data-consultation-cta],
+main .domain-acquire a {
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+:where(body:not([data-page="home"])) main .button[data-consultation-cta]:is(:hover, :focus-visible),
+main .domain-acquire a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.domain-market .domain-guide {
+  --market-rule: var(--rule);
+  color: var(--ink);
+  background: var(--surface);
+}
+.domain-acquire { border-top: 1px solid var(--rule); }
+.domain-acquire a { margin-top: 1rem; padding: .7rem 1.1rem; text-decoration: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (-webkit-text-fill-color: color-mix(in srgb, currentColor 50%, transparent)) {
+    main :is(h1, h2)[data-scroll-outline] {
+      --heading-fill: calc(100% - var(--outline-progress, 0) * 100%);
+      -webkit-text-fill-color: color-mix(in srgb, currentColor var(--heading-fill), transparent);
+      -webkit-text-stroke: calc(var(--outline-progress, 0) * clamp(1px, .025em, 1.6px)) currentColor;
+      paint-order: stroke fill;
+    }
+  }
+  /* Keep the confirmation legible at the scroll position where the form was sent. */
+  main [data-inquiry-heading]:has(+ [data-inquiry-content][hidden]) {
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke-width: 0;
+  }
+}
+
+main .project-summary .button { color: var(--paper); }

@@ -1,0 +1,96 @@
+:root {
+  --frame-line: #484946;
+  --frame-soft-line: #393a37;
+  --rule: var(--frame-soft-line);
+  --shadow-panel: 0 2px 4px -1px rgb(0 0 0 / 50%), 0 16px 30px -14px rgb(0 0 0 / 72%);
+}
+
+.site-header,
+.broadside-notes,
+.work {
+  border-color: var(--frame-line);
+}
+
+/* Each shared edge has one owner, including the band above the footer. */
+.consultation-invite { border-block: 1px solid var(--frame-line); border-bottom: 0; }
+.footer { border-top: 1px solid var(--frame-line); }
+.foot-base { border-color: var(--frame-soft-line); }
+
+.service-hero,
+.secondary-hero,
+.inquiry-policy .secondary-hero {
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.inside-section + .inside-section,
+.inside-related,
+.domain-story > section + section {
+  border-top: 1px solid var(--frame-line);
+}
+
+.inside-rows > *,
+.inside-rows,
+.domain-directions-list li,
+.domain-value-guide,
+.domain-value-notes > *,
+.domain-value-example,
+.domain-value-offer,
+.inquiry-follow,
+.inquiry-policy > section {
+  border-color: var(--frame-soft-line);
+}
+
+.domain-story > section + section {
+  padding-top: clamp(1.35rem, 2.4vw, 2.3rem);
+}
+.domain-story .domain-example {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.domain-directory-card {
+  border-color: var(--frame-line);
+  box-shadow: var(--shadow-panel);
+}
+
+.demo-preview, .purchase-panel {
+  box-shadow: var(--shadow-panel);
+}
+.domain-directory-action {
+  width: 100%;
+  padding-top: .75rem;
+  border-top: 1px solid var(--frame-soft-line);
+}
+
+.domain-offer-footer {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--frame-soft-line);
+}
+
+/* Place column rules in the existing gutters, clear of text and controls. */
+@media (min-width: 801px) {
+  .inside-columns {
+    --inside-gap: clamp(2.25rem, 7vw, 7rem);
+    column-gap: var(--inside-gap);
+  }
+  .inside-columns .inside-rows {
+    position: relative;
+  }
+  .inside-columns .inside-rows::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--inside-gap) / -2);
+    border-inline-start: 1px solid var(--frame-soft-line);
+    content: '';
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 601px) {
+  .foot-grid {
+    column-gap: 0;
+  }
+  .foot-links {
+    border-inline-start: 1px solid var(--frame-soft-line);
+    padding-inline-start: clamp(1.25rem, 3.2vw, 3rem);
+  }
+}

@@ -1,0 +1,86 @@
+.purchase-panel {
+  min-width: 0;
+  container-type: inline-size;
+  border: 1px solid #444;
+  border-radius: .8rem;
+  background: var(--surface);
+}
+
+.purchase-guide {
+  padding: clamp(1.15rem, 2.6vw, 2.5rem);
+  border-bottom: 1px solid #454545;
+  border-radius: .75rem .75rem 0 0;
+  background: #1c1c1b;
+  color: var(--ink);
+}
+
+.purchase-guide h2 {
+  margin: 0 0 1.2rem;
+  font: 400 clamp(1.8rem, 2.6vw, 2.55rem)/1.06 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.purchase-guide ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: purchase-step;
+}
+
+.purchase-guide li {
+  counter-increment: purchase-step;
+  min-width: 0;
+  border-top: 1px solid #676762;
+}
+
+.purchase-guide li::before {
+  display: block;
+  margin: .65rem 0 .85rem;
+  color: var(--muted);
+  font: 500 .82rem/1 var(--mono);
+  content: counter(purchase-step, decimal-leading-zero);
+  content: counter(purchase-step, decimal-leading-zero) / "";
+}
+
+.purchase-guide h3 {
+  margin: 0;
+  font: 550 1rem/1.24 var(--sans);
+  letter-spacing: -.018em;
+}
+
+.purchase-guide p {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font: 400 .9rem/1.48 var(--sans);
+}
+
+.purchase-panel .domain-offer {
+  border: 0;
+}
+
+@container (max-width: 30rem) {
+  .purchase-guide ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+  }
+
+  .purchase-guide li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    padding-top: .8rem;
+  }
+
+  .purchase-guide li::before {
+    grid-row: 1 / 3;
+    margin: .18rem 0 0;
+  }
+
+  .purchase-guide p {
+    grid-column: 2;
+    margin-top: .2rem;
+  }
+}

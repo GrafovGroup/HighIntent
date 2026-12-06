@@ -1,0 +1,204 @@
+const consultationFields = { name: 120, company: 160, email: 254, services: 400, area: 250, desired: 1400, phone: 50, website: 500 };
+const chatFields = { name: consultationFields.name, email: consultationFields.email, message: 1400 };
+const fieldSets = { chat: chatFields, consultation: consultationFields };
+const required = new Set(['name', 'company', 'email', 'services', 'area', 'message']);
+const messages = {
+  en: {
+    required: 'Complete this field.',
+    length: 'Shorten this entry.',
+    email: 'Enter a valid email address.',
+    website: 'Enter a complete website address beginning with https:// or http://.',
+    invalid: 'Review the marked fields.',
+    waiting: 'Sending your request…',
+    error: 'We couldn’t confirm receipt. Your entries are still here. Try again or email us.',
+    rateLimited: 'Too many requests came in at once. Please wait a minute before trying again.',
+    received: 'Message received',
+    success: 'Thank you. We’ve received your message.',
+    retry: 'Retry sending',
+  },
+  fr: {
+    required: 'Remplissez ce champ.',
+    length: 'Raccourcissez votre réponse.',
+    email: 'Entrez une adresse courriel valide.',
+    website: 'Entrez une adresse Web complète commençant par https:// ou http://.',
+    invalid: 'Vérifiez les champs indiqués.',
+    waiting: 'Envoi de votre demande…',
+    error:
+      'Nous n’avons pas pu confirmer la réception. Vos réponses sont toujours là. Réessayez ou écrivez-nous.',
+    rateLimited: 'Trop de demandes sont arrivées en même temps. Attendez une minute avant de réessayer.',
+    received: 'Message reçu',
+    success: 'Merci. Nous avons reçu votre message.',
+    retry: 'Réessayer l’envoi',
+  },
+};
+
+export function validateInquiry(data, kind = 'consultation') {
+  const errors = {};
+  for (const [name, limit] of Object.entries(fieldSets[kind])) {
+    const value = data[name];
+    if (typeof value !== 'string' || (required.has(name) && !value.trim())) errors[name] = 'required';
+    else if (value.length > limit) errors[name] = 'length';
+  }
+  if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'email';
+  if (!errors.website && data.website) {
+    try {
+      const url = new URL(data.website);
+      if (!['https:', 'http:'].includes(url.protocol) || !url.hostname) errors.website = 'website';
+    } catch {
+      errors.website = 'website';
+    }
+  }
+  return errors;
+}
+
+export function createSubmission(endpoint, lang, fetcher = fetch, kind = 'consultation') {
+  let pending = false;
+  let complete = false;
+  return async function send(data) {
+    if (complete || pending) return { state: 'ignored' };
+    const errors = validateInquiry(data, kind);
+    if (Object.keys(errors).length) return { state: 'invalid', errors };
+    if (data._gotcha) return { state: 'error' };
+    pending = true;
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), 15000);
+    try {
+      const response = await fetcher(endpoint, {
+        method: 'POST',
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin',
+        redirect: 'error',
+        headers: { Accept: 'application/json', 'Accept-Language': lang },
+        body: new URLSearchParams(data),
+        signal: timeout.signal,
+      });
+      if (response.status === 429) return { state: 'rateLimited' };
+      if (!response.ok) return { state: 'error' };
+      const result = await response.json();
+      if (result?.error || result?.errors?.length || result?.ok === false || typeof result?.next !== 'string')
+        return { state: 'error' };
+      complete = true;
+      return { state: 'success' };
+    } catch {
+      return { state: 'error' };
+    } finally {
+      clearTimeout(timer);
+      pending = false;
+    }
+  };
+}
+
+const events = new Set([
+  'consultation_click',
+  'consultation_start',
+  'consultation_submit_success',
+  'contact_email_click',
+]);
+export function signal(name) {
+  if (
+    !events.has(name) ||
+    document.documentElement.dataset.analytics !== 'enabled' ||
+    window.highIntentConsent?.analytics !== true
+  )
+    return;
+  const language = document.documentElement.lang.startsWith('fr') ? 'fr-CA' : 'en-CA';
+  window.dispatchEvent(new CustomEvent('highintent:measure', { detail: { event: name, language } }));
+}
+
+function attachForm(form) {
+  const lang = form.dataset.lang;
+  const copy = messages[lang];
+  const kind = form.dataset.inquiry === 'chat' ? 'chat' : 'consultation';
+  const send = createSubmission(form.action, lang, fetch, kind);
+  const status = form.querySelector('[data-inquiry-status]');
+  const button = form.querySelector('button[type=submit]');
+  // When the enhancement is unavailable, the browser validates and submits the same fields.
+  form.noValidate = true;
+  form.addEventListener('input', () => signal('consultation_start'), { once: true });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const data = Object.fromEntries(
+      [...new FormData(form)].map(([key, value]) => [key, String(value).trim()]),
+    );
+    const errors = validateInquiry(data, kind);
+    for (const name of Object.keys(fieldSets[kind])) {
+      const input = form.elements.namedItem(name);
+      const message = errors[name] ? copy[errors[name]] : '';
+      document.getElementById('error-' + name).textContent = message;
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+    if (Object.keys(errors).length) {
+      status.textContent = copy.invalid;
+      form.elements.namedItem(Object.keys(errors)[0]).focus();
+      return;
+    }
+    button.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    // Keep the submitted snapshot and visible values aligned until receipt.
+    const controls = form.querySelectorAll('input,textarea');
+    controls.forEach((input) => {
+      input.readOnly = true;
+    });
+    status.textContent = copy.waiting;
+    const result = await send(data);
+    form.removeAttribute('aria-busy');
+    if (result.state === 'success') {
+      form.reset();
+      form.querySelector('[data-inquiry-content]').hidden = true;
+      form.querySelector('[data-inquiry-heading]').textContent = copy.received;
+      status.textContent = copy.success;
+      signal('consultation_submit_success');
+    } else {
+      controls.forEach((input) => {
+        input.readOnly = false;
+      });
+      button.disabled = false;
+      button.textContent = copy.retry;
+      status.textContent = result.state === 'rateLimited' ? copy.rateLimited : copy.error;
+    }
+    status.focus();
+  });
+}
+
+if (typeof document !== 'undefined') {
+  const menu = document.querySelector('.mobile-menu');
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      menu.open = false;
+      if (link.pathname === location.pathname && link.hash) {
+        document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+    const closeOutsideMenu = (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    };
+    document.addEventListener('click', closeOutsideMenu);
+    document.addEventListener('focusin', closeOutsideMenu);
+  }
+  const languageLink = document.querySelector('.locale a');
+  if (languageLink) {
+    const pairedSections = new Set(['perspective', 'work', 'brand-cards', 'services', 'service-demo', 'make-offer', 'buying-steps', 'consultation']);
+    const matchSection = () => {
+      const id = window.location.hash.slice(1);
+      languageLink.hash = pairedSections.has(id) && document.getElementById(id) ? id : '';
+    };
+    matchSection();
+    window.addEventListener('hashchange', matchSection);
+  }
+  document.querySelectorAll('form[data-inquiry]').forEach(attachForm);
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a');
+    if (!link) return;
+    if (link.hasAttribute('data-consultation-cta')) signal('consultation_click');
+    else if (link.protocol === 'mailto:') signal('contact_email_click');
+  });
+}

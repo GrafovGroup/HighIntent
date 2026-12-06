@@ -1,0 +1,251 @@
+/* The shared shell supplies the outer black frame. */
+main {
+  --frame-line: var(--rule);
+  --frame-soft-line: var(--rule);
+  --shadow-panel: none;
+  --inside-width: 96rem;
+  --gutter: clamp(1rem, 2.25vw, 2rem);
+  --inside-inset: max(var(--gutter), calc((100% - var(--inside-width)) / 2));
+  display: flow-root;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main .wrap { max-width: var(--inside-width); }
+
+main .breadcrumbs {
+  width: auto;
+  margin-inline: var(--inside-inset);
+  padding-block: calc(clamp(2.75rem, 7.25vw, 7.5rem) - .8rem) 0;
+  font: 500 .78rem/1.5 var(--sans);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+main .breadcrumbs ol { align-items: center; gap: .3rem; }
+main .breadcrumbs li { display: flex; align-items: center; }
+main .breadcrumbs ol::before {
+  display: inline-block;
+  align-self: center;
+  width: .4rem;
+  height: .4rem;
+  margin-right: .3rem;
+  background: var(--ink);
+  content: '';
+}
+main .breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+}
+main .breadcrumbs li + li::before { color: var(--muted); }
+
+main :is(.inside-hero, .secondary-hero, .inquiry-policy .secondary-hero) {
+  padding: clamp(1.6rem, 3.5vw, 3.75rem) var(--inside-inset) clamp(3rem, 5.8vw, 6rem);
+  border: 0;
+  background: var(--paper);
+}
+
+main :is(.service-hero h1, .secondary-hero h1, .domain-sale-head.secondary-hero h1, .project-introduction h1) {
+  max-width: 16ch;
+  color: var(--ink);
+  font: 530 clamp(2.55rem, 7.25vw, 7rem)/.98 var(--sans);
+  letter-spacing: -.076em;
+  text-wrap: pretty;
+}
+
+main .service-benefit {
+  margin: .8rem 0 0;
+  max-width: 30ch;
+  color: var(--muted);
+  font: 470 clamp(1.3rem, 2.1vw, 2rem)/1.14 var(--sans);
+  letter-spacing: -.045em;
+}
+
+main :is(.inside-deck, .secondary-hero .deck, .domain-sale-intro, .project-summary > p) {
+  max-width: 54ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+}
+
+main :is(.inside-kicker, .domain-sale-head .eyebrow, .project-introduction .eyebrow, .inside-related > span, .project-next span) {
+  color: var(--muted);
+  font: 510 .82rem/1.4 var(--sans);
+  letter-spacing: .02em;
+}
+
+main :is(.secondary-hero .inside-kicker, .domain-sale-head .eyebrow, .project-introduction .eyebrow) { gap: .65rem; }
+main :is(.secondary-hero .inside-kicker, .domain-sale-head .eyebrow, .project-introduction .eyebrow)::before {
+  flex: none;
+  width: .4rem;
+  height: .4rem;
+  background: var(--ink);
+}
+
+main :is(.button, .domain-sale-actions .domain-browse-link, .inquiry-submit) {
+  min-height: 3rem;
+  gap: .6rem;
+  padding: .8rem 1.3rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: white;
+  box-shadow: none;
+}
+main :is(.button, .domain-sale-actions .domain-browse-link, .inquiry-submit)::before {
+  display: inline-block;
+  flex: none;
+  width: .36rem;
+  height: .36rem;
+  background: currentColor;
+  content: '';
+}
+main .domain-sale-actions .domain-browse-link { color: var(--ink); background: white; }
+main :is(.button, .domain-sale-actions .domain-browse-link, .inquiry-submit:not(:disabled)):is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+main :is(a, button, [tabindex], input, select, textarea):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+main a:hover { text-decoration-color: currentColor; }
+main .inside-rows > a h3 {
+  text-decoration: underline solid var(--muted) 1px;
+  text-underline-offset: .15em;
+}
+main :is(.inside-rows > a, .project-next):is(:hover, :focus-visible) :is(h3, strong) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+
+main .inside-section {
+  width: auto;
+  max-width: none;
+  margin-inline: var(--inside-inset);
+  padding: clamp(2.8rem, 5.8vw, 5.5rem) 0;
+  border-top: 1px solid var(--rule);
+}
+main :is(.inside-section-intro h2, .domain-value-intro h2, .project-details h2, .inside-example h2) {
+  font-weight: 520;
+  letter-spacing: -.062em;
+}
+main :is(.inside-example, .domain-directory-card, .purchase-panel, .inquiry-alternate, .domain-offer, .purchase-guide, .project-photo) {
+  border-radius: 0;
+  box-shadow: none;
+}
+main :is(.domain-directory-card, .inquiry-alternate, .purchase-panel) {
+  background: white;
+  border-color: var(--rule);
+}
+main .domain-directory-card:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+main .domain-directory-name { color: var(--ink); font-weight: 530; }
+main .domain-directory-action { color: var(--ink); }
+main :is(.domain-sale-head h1 span, .project-introduction .domain-ending) { color: inherit; }
+main .purchase-guide li::before { color: var(--muted); }
+main :is(.purchase-guide, .purchase-guide li, .domain-offer-footer) { border-color: var(--rule); }
+main .domain-story .domain-example h2 { font: 540 clamp(1.75rem, 2.75vw, 2.85rem)/1.08 var(--sans); letter-spacing: -.05em; }
+
+main .inquiry-contact .inquiry-panel {
+  gap: clamp(2.5rem, 3.25vw, 3.5rem);
+  margin-block: 0 clamp(3rem, 6vw, 6rem);
+  padding-top: clamp(1rem, 1.8vw, 2rem);
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+main .inquiry-contact .secondary-hero h1 { max-width: 13ch; }
+main .inquiry-alternate h2 { font-size: clamp(1.35rem, 2vw, 2.15rem); }
+main .inquiry-grid { margin-top: 1.5rem; gap: 1.2rem 1rem; }
+main :is(.inquiry-field, .domain-fields) :is(input, textarea) {
+  min-height: 3rem;
+  padding: .8rem 1rem;
+  border: 1px solid #858585;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  color-scheme: inherit;
+}
+main .domain-amount-input input { padding-right: 4rem; }
+main .domain-amount-input > span { right: 1rem; }
+main :is(.inquiry-field, .domain-fields) :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+main :is(.inquiry-field, .domain-fields) :is(input, textarea):focus-visible {
+  border-color: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+main :is(.inquiry-field, .domain-fields) [aria-invalid='true'],
+main .domain-fields :user-invalid { border: 1px dashed var(--ink); }
+main .inquiry-error { color: var(--ink); font-weight: 600; }
+main .inquiry-submit:disabled { color: white; background: #575757; border-color: #575757; opacity: 1; }
+main .inquiry-policy > section:last-child { padding-bottom: clamp(3rem, 7vw, 7rem); }
+
+main .project-story { width: min(calc(100% - 2 * var(--gutter)), var(--inside-width)); }
+main .project-heading { padding-bottom: clamp(1.5rem, 3.5vw, 3.75rem); }
+main .project-introduction { padding-top: clamp(1.25rem, 3vw, 3rem); }
+main .project-introduction h1 {
+  max-width: 100%;
+  font-size: clamp(2rem, 6.55vw, 6.6rem);
+  letter-spacing: -.067em;
+  text-transform: uppercase;
+}
+main .project-screen-mat {
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 0;
+  background: var(--surface);
+}
+main .project-screen-mat img { width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; }
+main :is(.project-screen-mat, .project-photo) img { filter: grayscale(1); }
+main .project-screen figcaption a { text-decoration-color: var(--muted); }
+main .project-back { color: var(--ink); }
+main .project-next strong { color: var(--ink); font-weight: 520; }
+main table { color: var(--ink); border-collapse: collapse; }
+main :is(th, td) { text-align: start; border-bottom: 1px solid var(--rule); }
+main th { background: var(--surface); }
+
+body[data-page="not-found"] { background: var(--folio-black); }
+main.missing-page {
+  min-height: calc(100svh - 2 * var(--folio-edge));
+  padding: clamp(3rem, 7vw, 7rem) var(--inside-inset);
+  text-align: start;
+}
+main.missing-page > img { margin-inline: 0; }
+main.missing-page h1,
+main.missing-page section h2 {
+  color: var(--ink);
+  font: 530 clamp(2.55rem, 7.25vw, 7rem)/.98 var(--sans);
+  letter-spacing: -.076em;
+}
+main.missing-page p:not(.eyebrow) { margin-inline: 0; }
+
+@media (min-width: 56rem) {
+  main .inside-hero.secondary-hero,
+  main .service-hero-copy,
+  main .domain-directory > .secondary-hero,
+  main .project-introduction {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 0 clamp(2rem, 4vw, 4rem);
+    align-items: end;
+  }
+  main .inside-hero.secondary-hero .inside-deck,
+  main .service-hero-copy .inside-deck,
+  main .domain-directory > .secondary-hero .deck { margin: 0; }
+  main .service-hero-copy h1 { grid-area: 1 / 1; }
+  main .service-hero-copy .service-benefit { grid-area: 2 / 1; align-self: start; }
+  main .service-hero-copy .inside-deck { grid-area: 1 / 2; }
+  main .service-hero-copy .actions { grid-area: 2 / 2; align-self: start; }
+  main .domain-directory > .secondary-hero .domain-guide-jump { grid-column: 2; justify-self: start; }
+  main .project-introduction { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
+  main .project-introduction .eyebrow { grid-column: 1 / -1; }
+  main .project-summary { display: grid; gap: 1rem; margin: 0; justify-items: start; }
+}

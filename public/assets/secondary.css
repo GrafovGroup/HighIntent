@@ -1,0 +1,158 @@
+.breadcrumbs {
+  padding-block: 1rem 0.6rem;
+  color: var(--muted);
+}
+
+.secondary-hero,
+body[data-page="not-found"] {
+  background: #0b0b0b url('/images/low-light-horizon.webp') center bottom / 100% 100% no-repeat;
+}
+
+.secondary-hero,
+.inquiry-policy .secondary-hero {
+  padding: clamp(2.75rem, 5.5vw, 5.5rem) var(--gutter) clamp(4rem, 7vw, 7.25rem);
+  border: 0;
+  text-align: center;
+}
+
+.secondary-hero-compact {
+  padding-block: clamp(1.6rem, 3vw, 3rem) clamp(2.8rem, 5vw, 4.75rem);
+}
+
+.secondary-hero h1 {
+  max-width: 23ch;
+  margin: 0 auto;
+  color: var(--ink);
+  font-size: clamp(2.45rem, 4.75vw, 5.1rem);
+  font-weight: 415;
+  line-height: 1.01;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.secondary-hero .inside-kicker,
+.domain-sale-head .eyebrow {
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+}
+
+.secondary-hero :is(.inside-deck, .domain-sale-intro, .deck) {
+  max-width: 54ch;
+  margin: 1.05rem auto 0;
+  color: #cecece;
+  font-size: clamp(1rem, 1.22vw, 1.15rem);
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.secondary-hero .actions {
+  justify-content: center;
+  margin-top: 1.45rem;
+}
+
+.inside-section {
+  width: 100%;
+  padding: clamp(3rem, 5.5vw, 6rem) max(var(--gutter), calc((100% - 84rem) / 2));
+  background: #171717;
+}
+
+.inside-rows {
+  border-bottom: 1px solid var(--rule);
+}
+
+.inside-section-intro h2,
+.inquiry-follow h2 {
+  font-weight: 430;
+}
+
+.inquiry-contact {
+  display: block;
+  padding: 0;
+}
+
+.inquiry-policy {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+
+.inquiry-contact .inquiry-panel {
+  width: min(calc(100% - 2 * var(--gutter)), 48rem);
+  margin: clamp(1.75rem, 4vw, 4rem) auto;
+  padding: clamp(1.15rem, 3.4vw, 3.25rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  background: var(--surface);
+}
+
+.inquiry-field :is(input, textarea) {
+  border-color: #717171;
+  border-radius: 0.45rem;
+  background: #101010;
+}
+
+.inquiry-submit:hover:not(:disabled) {
+  background: white;
+}
+
+.inquiry-follow,
+.inquiry-policy > section {
+  width: min(calc(100% - 2 * var(--gutter)), 64rem);
+  margin-inline: auto;
+}
+
+.inquiry-policy > header + section {
+  border-top: 0;
+}
+
+body[data-page="not-found"] {
+  min-height: 100vh;
+  min-height: 100svh;
+  align-content: center;
+}
+
+.missing-page {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  text-align: center;
+}
+
+.missing-page > img {
+  margin: 0 auto clamp(1.6rem, 4vw, 3rem);
+}
+
+.missing-page h1 {
+  font-size: clamp(2.7rem, 6vw, 6rem);
+  font-weight: 415;
+}
+
+.missing-page section {
+  margin-top: clamp(1.7rem, 4vw, 3rem);
+}
+
+.missing-page section h2 {
+  color: var(--ink);
+  font: italic 400 clamp(2rem, 4vw, 4rem)/1.07 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.05em;
+}
+
+.missing-page p:not(.eyebrow) {
+  margin: 0.8rem auto 0;
+  color: var(--muted);
+}
+
+.missing-page a {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .secondary-hero,
+  body[data-page="not-found"] {
+    background-position: 67% bottom;
+    background-size: cover;
+  }
+}

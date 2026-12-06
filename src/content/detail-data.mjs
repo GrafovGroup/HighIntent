@@ -1,0 +1,622 @@
+// The homepage and Services directory use the same order in both languages.
+export const serviceGroups = {
+  brand: ['brand-positioning', 'brand-naming', 'domain-acquisition', 'digital-presence', 'bilingual-market-expansion'],
+  demand: ['paid-search', 'organic-search', 'landing-pages', 'lead-management', 'reporting'],
+};
+
+// Service keys are shared with the route map and both language versions.
+export const services = {
+  'brand-positioning': {
+    related: 'digital-presence',
+    en: {
+      title: 'Brand strategy and positioning',
+      seo: {
+        title: 'B2B Brand Positioning That Sets You Apart',
+        description:
+          'Give B2B buyers a reason to shortlist you. We turn customer feedback into sales messages that explain what sets you apart and give buyers evidence to share.',
+      },
+      benefit: 'Give buyers a reason to put you on the shortlist',
+      description:
+        'A buyer who recommends you has to explain that choice to colleagues. We help you put into words who you serve, what you do particularly well and what evidence backs it up.',
+      heading: 'A message your sales team can use',
+      steps: [
+        [
+          'Find out why customers choose you',
+          'We review recent proposals with your sales team and, where possible, interview customers about a specific purchase. We look for what triggered their search, which alternatives they considered and what settled the decision.',
+        ],
+        [
+          'Write your positioning statement',
+          'We map the categories buyers already use and decide where your offer belongs. If the familiar labels fall short, we test a new description in buyer conversations. The final statement names the buyer, the alternative and the difference you can prove.',
+        ],
+        [
+          'Put the message to work',
+          'You receive a short messaging guide with a company introduction, talking points and examples for your homepage and proposals. A salesperson and a buyer can use the same language to explain your offer.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Stratégie et positionnement de marque',
+      seo: {
+        title: 'Positionnement de marque pour se démarquer en B2B',
+        description:
+          'Donnez aux acheteurs qui comparent des fournisseurs des arguments concrets pour expliquer ce qui vous distingue et recommander votre entreprise à leurs collègues.',
+      },
+      benefit: 'Donnez aux acheteurs une raison de retenir votre entreprise',
+      description:
+        'La personne qui vous recommande doit pouvoir expliquer son choix à ses collègues. Nous vous aidons à préciser à qui s’adresse votre offre, ce que vous faites particulièrement bien et comment le démontrer.',
+      heading: 'Un message utile à votre équipe des ventes',
+      steps: [
+        [
+          'Comprendre le choix de vos clients',
+          'Nous examinons des propositions récentes avec votre équipe et, si possible, discutons d’un achat précis avec des clients. Qu’est-ce qui a déclenché leur recherche? Quelles options ont-ils envisagées? Qu’est-ce qui a fait pencher la balance?',
+        ],
+        [
+          'Formuler votre positionnement',
+          'Nous recensons les catégories que vos clients utilisent pour situer votre offre. Si aucune ne convient, nous leur soumettons une nouvelle façon de la décrire. L’énoncé final précise à qui vous vous adressez, quelles options ces acheteurs envisagent et ce qui vous distingue, preuves à l’appui.',
+        ],
+        [
+          'Donner des repères à votre équipe',
+          'Vous recevez un guide de messages clés avec une courte présentation de l’entreprise, des arguments de vente et des exemples pour votre page d’accueil et vos propositions. Votre équipe et vos clients ont ainsi les mots pour présenter votre offre.',
+        ],
+      ],
+    },
+  },
+  'brand-naming': {
+    related: 'domain-acquisition',
+    en: {
+      title: 'Brand naming and architecture',
+      seo: {
+        title: 'Brand Naming for B2B Buyers in Canada',
+        description:
+          'Choose a name buyers can recall after a referral. Compare English and French options, map your brands and services, and identify domains for your shortlist.',
+      },
+      benefit: 'Choose a name buyers can ask for',
+      description:
+        'A distributor recommends one of your products by name. Can the buyer find it and tell who makes it? We help you name your company, divisions or offers and show how each fits under the brand your customers know.',
+      heading: 'From name to brand identity',
+      steps: [
+        [
+          'Decide what needs its own name',
+          'We lay out your company, product lines and services using the names on your site, quotes and price lists. Together we decide where a distinct brand helps the buyer and where a plain description is easier to use.',
+        ],
+        [
+          'Compare a shortlist in both languages',
+          'For each candidate, we review pronunciation, spelling and meaning in English and French. We try the name in a spoken referral and on a quote, then compare likely search results and relevant .ca and .com addresses.',
+        ],
+        [
+          'Develop the look and voice',
+          'We put the shortlisted name on a wordmark, a website header and a sales proposal. Seeing it in use helps us choose the typography, imagery and tone of voice that make the same business recognizable in each setting.',
+        ],
+        [
+          'Give your team a naming guide',
+          'You receive a recommended name, the reasons behind it and a map showing how the names work together. We record the preferred spelling in each language, examples for sales materials and the domains to pursue.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Création de noms et architecture de marque',
+      seo: {
+        title: 'Création de noms de marque pour le marché B2B',
+        description:
+          'Choisissez un nom que vos acheteurs retiendront. Comparez les options en français et en anglais, organisez vos marques et repérez les noms de domaine utiles.',
+      },
+      benefit: 'Choisissez un nom que les acheteurs retiendront',
+      description:
+        'Un distributeur recommande un de vos produits par son nom. L’acheteur saura-t-il le retrouver et reconnaître le fabricant? Nous vous aidons à nommer votre entreprise, vos divisions ou vos offres et à préciser leur lien avec votre marque.',
+      heading: 'Du nom à l’identité de marque',
+      steps: [
+        [
+          'Déterminer ce qui mérite un nom distinct',
+          'Nous recensons les noms de votre entreprise, de vos gammes et de vos services tels qu’ils figurent sur votre site, dans vos soumissions et dans vos listes de prix. Ensemble, nous déterminons où une marque distincte aiderait les acheteurs et où un terme descriptif suffirait.',
+        ],
+        [
+          'Comparer les noms dans les deux langues',
+          'Nous examinons le sens, l’orthographe et la prononciation de chaque nom en français et en anglais. Nous l’essayons dans une recommandation à voix haute et sur une soumission, puis examinons les résultats de recherche et les adresses en .ca et en .com.',
+        ],
+        [
+          'Donner un visage et une voix à la marque',
+          'Nous déclinons le nom retenu sur un logo typographique, un en-tête de site Web et une proposition commerciale. Ces essais guident le choix des caractères, des images et du ton qui permettront de reconnaître votre marque d’un support à l’autre.',
+        ],
+        [
+          'Fournir un guide à votre équipe',
+          'Vous recevez le nom recommandé, les raisons du choix et un schéma qui précise les liens entre vos marques. Le guide indique la graphie retenue dans chaque langue, donne des exemples pour vos documents de vente et répertorie les noms de domaine à envisager.',
+        ],
+      ],
+    },
+  },
+  'domain-acquisition': {
+    related: 'brand-positioning',
+    en: {
+      title: 'Domain acquisition',
+      seo: {
+        title: 'Acquire a Domain Name B2B Buyers Remember',
+        description:
+          'Make it easy for a referred buyer to find you by name. We shortlist domains, approach owners with your approval and coordinate the transfer to your account.',
+      },
+      benefit: 'Give your brand a domain buyers remember',
+      description:
+        'Some brands take their name from the trade they represent. Others need a name of their own. We help you find an address that fits, compare alternatives and approach the owner with your approval.',
+      heading: 'From a shortlist to a domain you control',
+      buyingGuide: {
+        heading: 'What makes a domain worth pursuing?',
+        body: 'A name like Tiling.ca tells buyers the trade at a glance. A name that is distinctive to your business can travel by word of mouth as your offer grows. Which matters more depends on what you want buyers to remember.',
+        guideLabel: 'Explore what gives a domain value',
+        guideText: 'Try saying your preferred address and a lower-cost alternative to a customer. Can they spell each one after hearing it once? Their answer can help you decide how much to spend.',
+      },
+      steps: [
+        [
+          'Compare names and addresses',
+          'We shortlist domains against your brand name, markets and budget. You see how each option sounds aloud, where the spelling could cause confusion and whether it is available to register or already held.',
+        ],
+        [
+          'Decide what an address is worth to you',
+          'We review alternatives with you and agree on a spending limit. With your approval, we ask whether the owner would consider selling. You decide what to offer and whether to proceed on the terms discussed.',
+        ],
+        [
+          'Take control of the domain',
+          'For an agreed purchase, we coordinate the transfer to your company’s registrar account, confirm access and record who handles renewal. We also identify what needs to happen to connect the address to your website or email.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Acquisition de noms de domaine',
+      seo: {
+        title: 'Acquisition d’un nom de domaine facile à retenir',
+        description:
+          'Aidez les acheteurs B2B à vous retrouver après une recommandation. Nous comparons les noms de domaine et, avec votre accord, contactons le propriétaire.',
+      },
+      benefit: 'Donnez à votre marque une adresse facile à retenir',
+      description:
+        'Certaines marques portent le nom de leur métier. D’autres se font connaître sous un nom bien à elles. Nous vous aidons à trouver une adresse qui convient, à comparer les options et, avec votre accord, à joindre le propriétaire.',
+      heading: 'Du choix du nom au transfert du domaine',
+      buyingGuide: {
+        heading: 'Qu’est-ce qui justifie le choix d’un domaine?',
+        body: 'Un nom comme Tiling.ca annonce le métier à la clientèle anglophone. Un nom propre à votre entreprise peut se transmettre de bouche à oreille à mesure que votre offre évolue. Le choix dépend de ce que vos clients doivent retenir.',
+        guideLabel: 'Comprendre la valeur d’un nom de domaine',
+        guideText: 'Dites à un client l’adresse que vous préférez, puis une option moins chère. Arrive-t-il à écrire chacune après l’avoir entendue une seule fois? Sa réponse peut vous aider à fixer votre budget.',
+      },
+      steps: [
+        [
+          'Comparer les noms et les adresses',
+          'Nous préparons une courte liste selon votre marque, vos marchés et votre budget. Pour chaque nom, nous examinons la prononciation, les risques de confusion à l’écrit et la possibilité de l’enregistrer ou de l’acheter à son propriétaire.',
+        ],
+        [
+          'Fixer vos conditions d’achat',
+          'Nous évaluons ensemble les autres options et fixons un plafond de dépenses. Avec votre accord, nous demandons au propriétaire s’il envisage de vendre. Vous décidez du montant à proposer et des conditions d’achat qui vous conviennent.',
+        ],
+        [
+          'Prendre le contrôle du domaine',
+          'Si vous concluez une entente, nous coordonnons le transfert vers le compte de votre entreprise chez le registraire. Nous vérifions vos accès, consignons la responsabilité du renouvellement et précisons les étapes pour relier le domaine à votre site ou à votre messagerie.',
+        ],
+      ],
+    },
+  },
+  'digital-presence': {
+    related: 'organic-search',
+    en: {
+      title: 'Website and digital presence',
+      seo: {
+        title: 'B2B Websites That Show Buyers What You Can Do',
+        description:
+          'Help buyers vet your company before they ask for a quote. We build pages with specifications and project examples, and update the profiles buyers check.',
+      },
+      benefit: 'Help buyers verify what you can deliver',
+      description:
+        'A referral often sends a buyer to your website, then to a company profile or a project example. We make those sources tell a consistent story and give buyers something useful to share with their team.',
+      heading: 'What a buyer finds when they look you up',
+      steps: [
+        [
+          'Audit the buyer’s first stops',
+          'We follow your company name from search results to your site, business profiles and industry directories. You get a prioritized list of gaps, from outdated descriptions to missing specifications or contact details.',
+        ],
+        [
+          'Build pages buyers can pass along',
+          'We build or revise pages that explain your capabilities, markets served and scope of work. We use material you approve, such as a project brief, specification sheet or work sample, so a buyer can evaluate your offer with colleagues.',
+        ],
+        [
+          'Bring the details into agreement',
+          'We align your company introduction, service descriptions and contact information across the profiles you control. Your team gets an inventory of those profiles and a clear record of what to update when an offer changes.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Site Web et présence en ligne',
+      seo: {
+        title: 'Un site Web qui aide les acheteurs B2B à choisir',
+        description:
+          'Aidez les acheteurs à vérifier votre savoir-faire avant de demander un prix. Nous présentons vos réalisations sur votre site et harmonisons vos profils en ligne.',
+      },
+      benefit: 'Montrez aux acheteurs ce que vous pouvez réaliser',
+      description:
+        'Après une recommandation, un acheteur peut consulter votre site, puis une fiche d’entreprise ou un exemple de projet. Nous veillons à ce qu’il y trouve des renseignements cohérents qu’il peut partager avec son équipe.',
+      heading: 'Ce que les acheteurs trouvent à votre sujet',
+      steps: [
+        [
+          'Examiner les premiers résultats',
+          'Nous cherchons votre entreprise par son nom, puis consultons votre site, vos profils et les répertoires de votre secteur. Vous recevez une liste de correctifs par ordre de priorité, qu’il s’agisse d’une description périmée, d’une fiche technique manquante ou de coordonnées incomplètes.',
+        ],
+        [
+          'Créer des pages à partager',
+          'Nous créons ou révisons les pages qui présentent votre savoir-faire, vos marchés et la portée de vos services. Nous utilisons des documents que vous approuvez, comme une fiche de projet, des spécifications ou un exemple de réalisation, pour que l’acheteur puisse examiner votre offre avec ses collègues.',
+        ],
+        [
+          'Harmoniser vos profils',
+          'Nous harmonisons la présentation de votre entreprise, la description de vos services et vos coordonnées sur les profils que vous gérez. Votre équipe reçoit la liste de ces profils et sait quoi mettre à jour lorsque votre offre change.',
+        ],
+      ],
+    },
+  },
+  'bilingual-market-expansion': {
+    related: 'digital-presence',
+    en: {
+      title: 'Bilingual market expansion',
+      seo: {
+        title: 'Reach B2B Buyers in Québec and English Canada',
+        description:
+          'Enter a new Canadian market in the language your buyers use. Adapt your offer, search terms and quote process for Québec or English-speaking Canada.',
+      },
+      benefit: 'Reach buyers in their own language',
+      description:
+        'A Québec supplier entering English-speaking Canada and an Ontario supplier entering Québec face a similar question. What will local buyers call the service when they need a quote? We adapt one offer for the new market, from the first search to the sales reply.',
+      heading: 'Launch one offer in a new market',
+      steps: [
+        [
+          'Learn how local buyers ask for the work',
+          'We choose a region and an offer your team can deliver there. We compare search terms with the wording in local buyers’ questions, recent quote requests and sales conversations, then agree on the terms to use.',
+        ],
+        [
+          'Adapt the offer for that region',
+          'We write a page in the buyer’s language that explains what you supply, where you deliver or provide service, and how to get pricing. You review the terminology and any project examples before the page goes live.',
+        ],
+        [
+          'Follow a quote request through to sales',
+          'We test the form, confirmation and first reply in the same language as the page. Your team gets a shared glossary, reply templates and a record of who handles inquiries from the region.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Développement de marchés en français et en anglais',
+      seo: {
+        title: 'Vendre en B2B au Québec et au Canada anglais',
+        description:
+          'Abordez un nouveau marché au Québec ou au Canada anglais. Adaptez votre offre, vos termes de recherche et vos demandes de prix à la langue de vos acheteurs.',
+      },
+      benefit: 'Joignez les acheteurs dans leur langue',
+      description:
+        'Un fournisseur québécois qui vise le Canada anglais et un fournisseur ontarien qui entre au Québec ont une question en commun. Quels mots les acheteurs du nouveau marché emploient-ils pour demander un prix? Nous adaptons une de vos offres, de la recherche initiale à la réponse de votre équipe.',
+      heading: 'Lancer une offre dans un nouveau marché',
+      steps: [
+        [
+          'Cerner les mots qu’emploient les acheteurs',
+          'Nous choisissons une région et un produit ou un service que vous pouvez y offrir. Nous comparons les termes de recherche avec les mots employés lors des échanges avec les clients et dans les demandes de prix de la région. Nous convenons ensuite avec vous du vocabulaire à employer.',
+        ],
+        [
+          'Adapter l’offre à la région',
+          'Nous rédigeons une page dans la langue de vos acheteurs. Elle précise ce que vous offrez, votre territoire de livraison ou de service et la façon d’obtenir un prix. Vous validez les termes et les exemples de projets avant la mise en ligne.',
+        ],
+        [
+          'Vérifier le suivi des demandes de prix',
+          'Nous testons le formulaire, l’accusé de réception et la première réponse dans la langue de la page. Votre équipe reçoit un lexique commun, des modèles de réponse et la liste des personnes responsables des demandes de la région.',
+        ],
+      ],
+    },
+  },
+  'paid-search': {
+    related: 'landing-pages',
+    en: {
+      title: 'Paid search',
+      seo: {
+        title: 'B2B Paid Search for Buyers Ready to Get a Quote',
+        description:
+          'Reach buyers searching for prices, availability or a local supplier. We match each search ad to a relevant offer and refine targeting using your sales feedback.',
+      },
+      benefit: 'Reach buyers already searching for what you offer',
+      description:
+        'A search for a price, availability or a local supplier signals buying intent. We target those searches with ads that take buyers straight to the relevant offer on your site.',
+      heading: 'How we manage your ad spend',
+      steps: [
+        [
+          'Choose the audience',
+          'We agree on an offer, market and monthly budget. Together we define which inquiries your team would pursue.',
+        ],
+        [
+          'Match the search',
+          'We group queries by intent and connect each ad to a relevant page. A pricing search, for example, should lead to a clear explanation of costs or a way to request an estimate.',
+        ],
+        [
+          'Adjust with sales feedback',
+          'We review the actual search terms and the inquiries they produced. Your team’s feedback helps us exclude poor matches and direct spend toward better opportunities.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Publicité sur les moteurs de recherche',
+      seo: {
+        title: 'Publicité B2B sur les moteurs de recherche',
+        description:
+          'Joignez les acheteurs qui cherchent un prix, un produit en stock ou un fournisseur local. Vos annonces les dirigent vers la page qui répond à leur demande.',
+      },
+      benefit: 'Joignez les acheteurs qui cherchent déjà ce que vous offrez',
+      description:
+        'Une recherche de prix, de disponibilité ou de fournisseurs locaux signale une intention d’achat. Nous ciblons ces recherches avec des annonces qui mènent directement à l’offre sur votre site.',
+      heading: 'Comment nous gérons votre budget publicitaire',
+      steps: [
+        [
+          'Définir le public',
+          'Nous convenons avec vous d’une offre, d’un marché et d’un budget mensuel. Ensemble, nous précisons quelles demandes méritent un suivi de votre équipe.',
+        ],
+        [
+          'Répondre à l’intention de recherche',
+          'Nous regroupons les requêtes par intention et dirigeons chaque annonce vers la page pertinente. Une recherche de prix, par exemple, devrait mener à des renseignements sur les tarifs ou à une demande d’estimation.',
+        ],
+        [
+          'Ajuster les campagnes',
+          'Nous examinons les recherches réelles et les demandes reçues. Les observations de votre équipe nous aident à écarter les requêtes peu pertinentes et à mieux répartir le budget.',
+        ],
+      ],
+    },
+  },
+  'organic-search': {
+    related: 'landing-pages',
+    en: {
+      title: 'Organic search',
+      seo: {
+        title: 'B2B SEO for Buyers Comparing Suppliers',
+        description:
+          'Reach B2B buyers researching costs, specifications and supplier options. We turn the questions your sales team hears into pages that help buyers decide who to contact.',
+      },
+      benefit: 'Get found when buyers compare their options',
+      description:
+        'Buyers comparing suppliers want to know what’s included and how the options differ. We turn the questions your sales team hears into pages buyers can find in search.',
+      heading: 'What your customers want to know',
+      steps: [
+        [
+          'Find the recurring questions',
+          'We review search data, customer inquiries and sales conversations to learn what people ask before they buy.',
+        ],
+        [
+          'Publish answers you can support',
+          'We build or improve pages about the offer, its scope and the trade-offs buyers face. We use your documented experience and cite the original source where a claim needs evidence.',
+        ],
+        [
+          'Follow the next step',
+          'We make relevant pages easy to find and give readers a useful next action. Search visibility and qualified inquiries help us decide which pages to improve next.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Référencement naturel',
+      seo: {
+        title: 'Référencement naturel pour les acheteurs B2B',
+        description:
+          'Joignez les acheteurs qui comparent des fournisseurs. Nous créons des pages qui répondent aux questions sur les prix et les services inclus dans votre offre.',
+      },
+      benefit: 'Gagnez en visibilité quand les acheteurs comparent leurs options',
+      description:
+        'Les acheteurs qui comparent des fournisseurs veulent savoir ce qui est inclus et ce qui distingue les offres. Nous partons des questions reçues par votre équipe des ventes pour créer des pages faciles à trouver dans les résultats de recherche.',
+      heading: 'Ce que votre clientèle cherche à savoir',
+      steps: [
+        [
+          'Repérer les questions fréquentes',
+          'Nous examinons les données de recherche, les demandes reçues et les conversations de vente pour comprendre ce que les gens veulent savoir avant d’acheter.',
+        ],
+        [
+          'Publier des réponses étayées',
+          'Nous améliorons les pages qui présentent votre offre, sa portée et les choix qui s’offrent à l’acheteur. Nous nous appuyons sur votre expérience documentée et citons les sources pertinentes.',
+        ],
+        [
+          'Suivre le parcours',
+          'Nous facilitons l’accès aux pages pertinentes et proposons une prochaine étape utile. La visibilité dans les résultats et les demandes qualifiées orientent les prochaines améliorations.',
+        ],
+      ],
+    },
+  },
+  'landing-pages': {
+    related: 'lead-management',
+    en: {
+      title: 'Landing pages',
+      seo: {
+        title: 'B2B Landing Pages for Quote and Demo Requests',
+        description:
+          'Give buyers who click your ad the offer they came for. We build pages that explain what’s included and make it easy to request pricing or book a demo.',
+      },
+      benefit: 'Turn high-intent clicks into inquiries',
+      description:
+        'When buyers click an ad for a quote, they expect to find that offer. We build a page that explains what’s included and makes it easy to request pricing or book a consultation.',
+      heading: 'A page built around one decision',
+      steps: [
+        [
+          'Make the promise clear',
+          'We match the page to the offer in the ad or search result. Visitors can see who the offer suits, what it includes and what happens next.',
+        ],
+        [
+          'Choose the right action',
+          'A buyer comparing options may want a consultation. Someone ready to proceed may want pricing. We build the page around the action that fits your sales process.',
+        ],
+        [
+          'Improve the response',
+          'We check the experience on mobile and desktop, test forms and calls, and compare completed inquiries with the opportunities your team accepts.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Pages de destination',
+      seo: {
+        title: 'Pages de destination pour les demandes de prix',
+        description:
+          'Après un clic sur votre annonce, montrez aux acheteurs B2B ce qui est inclus et donnez-leur un moyen simple de demander une soumission ou une démo.',
+      },
+      benefit: 'Transformez les clics des acheteurs intéressés en demandes',
+      description:
+        'Les acheteurs qui cliquent sur une annonce pour obtenir une soumission s’attendent à retrouver cette offre. Nous créons une page qui la présente clairement et facilite la prise de contact.',
+      heading: 'Une page conçue pour une décision précise',
+      steps: [
+        [
+          'Clarifier l’offre',
+          'La page reprend l’offre de l’annonce ou du résultat de recherche. Les visiteurs voient à qui elle s’adresse, ce qu’elle comprend et la prochaine étape.',
+        ],
+        [
+          'Choisir l’action utile',
+          'Une personne qui compare les options peut vouloir une consultation. Une autre, prête à acheter, peut souhaiter un prix. Nous adaptons la page à votre processus de vente.',
+        ],
+        [
+          'Améliorer les résultats',
+          'Nous vérifions le parcours sur téléphone et sur ordinateur, testons les formulaires et les appels, puis comparons les demandes reçues aux occasions retenues par votre équipe.',
+        ],
+      ],
+    },
+  },
+  'lead-management': {
+    related: 'reporting',
+    en: {
+      title: 'Inquiry management',
+      seo: {
+        title: 'B2B Inquiry Management and Quote Follow-Up',
+        description:
+          'Route quote requests to the right salesperson while buyers are still deciding. We set up your CRM to track who owns each inquiry and when to follow up.',
+      },
+      benefit: 'Follow up while buyers are still deciding',
+      description:
+        'When a buyer asks for pricing or shares a deadline, the right person needs to hear about it. We route each inquiry to your sales team and agree on who will reply and when.',
+      heading: 'How inquiries reach the right person',
+      steps: [
+        [
+          'Define a qualified inquiry',
+          'We agree on which needs, markets and buying timelines your team can serve. We ask for the details that help someone decide how to respond.',
+        ],
+        [
+          'Assign and follow up',
+          'We connect calls and forms to your CRM or shared tracker. Your team agrees on an owner, a response window and a way to flag unanswered calls.',
+        ],
+        [
+          'Keep one opportunity record',
+          'Repeated contacts about the same need belong in one record. Sales records the outcome or reason for declining so the next campaign can use that feedback.',
+        ],
+      ],
+    },
+    fr: {
+      title: 'Gestion des demandes',
+      seo: {
+        title: 'Suivi des demandes de prix des acheteurs B2B',
+        description:
+          'Acheminez chaque demande de prix à la bonne personne et fixez un délai de réponse pour joindre l’acheteur pendant qu’il choisit son fournisseur.',
+      },
+      benefit: 'Faites le suivi pendant que les acheteurs évaluent leurs options',
+      description:
+        'Quand un acheteur demande un prix ou précise son échéance, sa demande doit parvenir à la bonne personne. Avec votre équipe des ventes, nous déterminons qui répondra à chaque demande et dans quel délai.',
+      heading: 'Comment les demandes arrivent à la bonne personne',
+      steps: [
+        [
+          'Définir une demande qualifiée',
+          'Nous précisons les besoins, les marchés et les délais que votre équipe peut prendre en charge. Les questions du formulaire servent à décider comment répondre.',
+        ],
+        [
+          'Attribuer le suivi',
+          'Nous relions les appels et les formulaires à votre outil de gestion de la clientèle ou à un tableau partagé. Votre équipe fixe les responsabilités, les délais et le suivi des appels manqués.',
+        ],
+        [
+          'Tenir un dossier par occasion',
+          'Nous regroupons les prises de contact qui concernent un même besoin. Les ventes consignent le résultat ou le motif du refus pour éclairer la prochaine campagne.',
+        ],
+      ],
+    },
+  },
+  reporting: {
+    related: 'paid-search',
+    en: {
+      title: 'Campaign reporting',
+      seo: {
+        title: 'B2B Campaign Reporting From Inquiry to Sale',
+        description:
+          'See which searches bring buyers who request quotes and become customers. We connect campaign spend to sales records so you can decide where to invest next.',
+      },
+      benefit: 'See which searches lead to sales',
+      description:
+        'We match search campaign data with the inquiries, quotes and sales your team records. See where paying customers came from and use those results to guide your next investment.',
+      heading: 'What goes into your monthly report',
+      steps: [
+        [
+          'Follow the buying cycle',
+          'We reconcile unique inquiries with sales-accepted opportunities, proposals and outcomes. Pending decisions stay open so longer buying cycles are visible.',
+        ],
+        [
+          'Separate spend and value',
+          'Your report shows setup costs, monthly management fees and ad spend separately. Cost per qualified opportunity is attributable media spend divided by accepted opportunities for the same campaign and period. With zero accepted opportunities, we report the count and leave the ratio blank.',
+        ],
+        [
+          'Decide what changes',
+          'We review proposed value and confirmed sales separately when your records support them. Each report ends with specific changes to targeting, pages or follow-up.',
+        ],
+      ],
+      example: [
+        'An opportunity in the tracker',
+        'On 30 September, inquiry A-01 came from a paid search ad. Sales accepted it and sent a proposal. The decision is pending, so the proposed value stays out of confirmed revenue until the buyer signs.',
+      ],
+    },
+    fr: {
+      title: 'Rapports de rendement',
+      seo: {
+        title: 'Rapports de campagne B2B, de la demande à la vente',
+        description:
+          'Reliez vos dépenses aux demandes de prix, aux soumissions et aux ventes conclues pour voir quelles campagnes attirent les acheteurs prêts à passer commande.',
+      },
+      benefit: 'Découvrez quelles recherches mènent à des ventes',
+      description:
+        'Nous relions vos campagnes de recherche aux demandes, aux soumissions et aux ventes consignées par votre équipe. Vous voyez ainsi quelles campagnes vous ont amené des clients et où investir ensuite.',
+      heading: 'Le contenu de votre rapport mensuel',
+      steps: [
+        [
+          'Suivre le cycle d’achat',
+          'Nous rapprochons les demandes uniques des occasions retenues, des propositions et des résultats. Les décisions en attente restent ouvertes pour tenir compte des cycles de vente plus longs.',
+        ],
+        [
+          'Distinguer les dépenses et les ventes',
+          'Votre rapport présente séparément les frais de mise en place, les frais de gestion mensuels et les dépenses publicitaires. Le coût par occasion qualifiée correspond aux dépenses publicitaires attribuables divisées par le nombre d’occasions retenues pour la même campagne et la même période. Si ce nombre est nul, le rapport indique zéro occasion et laisse le ratio vide.',
+        ],
+        [
+          'Choisir les prochains ajustements',
+          'Lorsque vos dossiers le permettent, nous présentons séparément la valeur des propositions et celle des ventes conclues. Chaque rapport précise les ajustements de ciblage, de pages ou de suivi.',
+        ],
+      ],
+      example: [
+        'Une occasion dans le tableau de suivi',
+        'Le 30 septembre, la demande A-01 provenait d’une annonce de recherche. Les ventes ont retenu l’occasion et envoyé une proposition. La décision est en attente. La valeur proposée comptera dans les ventes conclues une fois la proposition signée.',
+      ],
+    },
+  },
+};
+
+// Add an entry only after reviewing the source and the two language versions.
+// Each entry has id, type, paths.{en,fr}, verification and en/fr content objects.
+// A location also has a level. Verification references stay in source.
+export const editorialRecords = [];
+const locationLevels = ['province', 'territory', 'city', 'metro'];
+const fields = {
+  'case-study': ['title', 'description', 'market', 'period', 'scope', 'method', 'result', 'attribution'],
+  location: ['title', 'description', 'market', 'localContext', 'territory', 'buyingSituation'],
+};
+const nonempty = (value) => typeof value === 'string' && value.trim().length > 0;
+
+export function publishedEditorialPages(records = editorialRecords) {
+  return records.filter((entry) => {
+    if (!entry || !Object.hasOwn(fields, entry.type)) return false;
+    const v = entry.verification;
+    if (!v || v.ownerApproved !== true || !nonempty(v.sourceReference) || !nonempty(v.approvedBy))
+      return false;
+    if (entry.type === 'case-study' && v.attributionApproved !== true) return false;
+    if (entry.type === 'location' && !locationLevels.includes(entry.level)) return false;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id || '')) return false;
+    return ['en', 'fr'].every((lang) => {
+      const directory =
+        entry.type === 'location' ? 'canada' : lang === 'en' ? 'case-studies' : 'etudes-de-cas';
+      const prefix = '/' + lang + '/' + directory + '/';
+      const path = entry.paths?.[lang];
+      return (
+        typeof path === 'string' &&
+        path.startsWith(prefix) &&
+        /^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/.test(path.slice(prefix.length)) &&
+        fields[entry.type].every((field) => nonempty(entry[lang]?.[field]))
+      );
+    });
+  });
+}

@@ -1,0 +1,67 @@
+import { href } from './routes.mjs';
+import { esc } from './ui.mjs';
+
+export function domainType(name) {
+  const dot = name.lastIndexOf('.');
+  if (dot < 0) return esc(name);
+  return `${esc(name.slice(0, dot))}<span class="domain-ending">${esc(name.slice(dot))}</span>`;
+}
+
+const words = {
+  en: {
+    all: 'All projects', visit: 'Visit', breakdown: 'Inside the project',
+    homepage: 'English homepage', expand: 'View full size',
+  },
+  fr: {
+    all: 'Tous les projets', visit: 'Visiter', breakdown: 'Le projet en détail',
+    homepage: 'Page d’accueil en français', expand: 'Voir en grand',
+  },
+};
+
+export function projectPage(project, lang, imageVersion = '') {
+  const { site, key, profile, photoAlt } = project;
+  const content = profile[lang];
+  const liveUrl = lang === 'en' ? site.url : new URL('/fr/', site.url).href;
+  const suffix = imageVersion ? '?v=' + encodeURIComponent(imageVersion) : '';
+  const screenSrc = `/images/projects/${key}-${lang}.webp${suffix}`;
+  const photoSrc = `/images/projects/${key}-photo.webp${suffix}`;
+  const portfolio = href(lang, 'home') + '#brand-cards';
+  const t = words[lang];
+  const screenWidth = lang === 'en' && key !== 'tiling' ? 1152 : 1160;
+  const screenAlt = lang === 'fr'
+    ? `Capture de la page d’accueil de ${site.name} en français.`
+    : `Screenshot of the English homepage of ${site.name}.`;
+  const rows = content.details.map(([heading, body]) =>
+    `<section class="project-note"><h3>${esc(heading)}</h3><p>${esc(body)}</p></section>`
+  ).join('');
+  const html = `<article class="project-story wrap" aria-labelledby="project-name">
+    <header class="project-heading">
+      <div class="project-introduction">
+        <p class="eyebrow">${esc(content.sector)}</p>
+        <h1 id="project-name">${domainType(site.name)}</h1>
+        <div class="project-summary">
+          <p>${esc(content.intro)}</p>
+          <a class="button" href="${esc(liveUrl)}">${t.visit} ${esc(site.name)}</a>
+        </div>
+      </div>
+    </header>
+    <figure class="project-screen">
+      <div class="project-screen-mat"><img src="${esc(screenSrc)}" alt="${esc(screenAlt)}" width="${screenWidth}" height="720" decoding="async"></div>
+      <figcaption><span>${t.homepage}</span><a href="${esc(screenSrc)}">${t.expand}</a></figcaption>
+    </figure>
+    <section class="project-breakdown" aria-labelledby="project-details">
+      <div class="project-photo"><img src="${esc(photoSrc)}" alt="${esc(photoAlt[lang === 'fr' ? 1 : 0])}" width="740" height="402" loading="lazy" decoding="async"></div>
+      <div class="project-details">
+        <h2 id="project-details">${t.breakdown}</h2>${rows}
+      </div>
+    </section>
+    <nav class="project-return" aria-label="${t.all}"><a class="project-back" href="${portfolio}">${t.all}</a></nav>
+  </article>`;
+  return {
+    title: site.name,
+    parentCrumb: { name: t.all, path: portfolio },
+    description: content.intro,
+    seo: { title: lang === 'en' ? `${site.name} Project` : `Projet ${site.name}` },
+    html,
+  };
+}

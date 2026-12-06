@@ -1,0 +1,114 @@
+/* Primary and secondary actions share a height. The header action is quieter. */
+:where(.button, .broadside-link, .domain-browse-link, .inquiry-submit, .header-contact) {
+  --shadow-button: inset 0 1px 0 var(--button-edge, #ffffff70), 0 1px 2px #0006, 0 4px 8px -3px #0009;
+  --shadow-button-hover: inset 0 1px 0 var(--button-edge, #ffffff70), 0 2px 4px #0006, 0 8px 15px -4px #000b;
+}
+.button, .broadside-actions .button, .consultation-invite .button,
+.broadside-link, .domain-sale-actions .domain-browse-link, .inquiry-submit {
+  min-height: 44px;
+  padding: .68rem 1.25rem;
+  border: 1px solid #d3d5d6;
+  border-radius: 999px;
+  background: #d3d5d6;
+  color: #131416;
+  box-shadow: var(--shadow-button);
+  font: 570 .93rem/1.25 var(--sans);
+  text-decoration: none;
+}
+.broadside-actions, .domain-sale-actions { gap: .65rem; }
+.broadside-link, .button-quiet, .domain-sale-actions .domain-browse-link {
+  --button-edge: #ffffff14;
+  background: #171819;
+  border-color: #45484a;
+  color: var(--ink);
+}
+.button:hover, .broadside-actions .button:hover, .consultation-invite .button:hover,
+.inquiry-submit:not(:disabled):hover {
+  background: #e6e8e9;
+  border-color: #e6e8e9;
+  color: #121314;
+  box-shadow: var(--shadow-button-hover);
+}
+.broadside-link:is(:hover, :focus-visible), .button-quiet:hover,
+.domain-sale-actions .domain-browse-link:is(:hover, :focus-visible) {
+  background: #262829;
+  border-color: #73777a;
+  color: white;
+  box-shadow: var(--shadow-button-hover);
+}
+.inquiry-submit:disabled { box-shadow: none; }
+.site-header .header-contact {
+  min-height: 2.15rem;
+  padding: .4rem .9rem;
+  border: 1px solid #4c4f52;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  --button-edge: #ffffff0d;
+  box-shadow: var(--shadow-button);
+}
+.site-header .header-contact:is(:hover, :focus-visible) {
+  color: white;
+  border-color: #797d81;
+  background: #202122;
+  box-shadow: var(--shadow-button-hover);
+}
+.site-header .header-contact[aria-current="page"] { border-color: #797d81; }
+
+:where(.button, .broadside-link, .domain-browse-link, .inquiry-submit, .header-contact):active {
+  --shadow-button: inset 0 1px 3px #0004;
+  --shadow-button-hover: var(--shadow-button);
+}
+
+/* Keep the light services band and group the two service lists on one grid. */
+.home-service-groups {
+  --group-rule: #bcbcb4;
+  gap: 0;
+  border: 1px solid var(--group-rule);
+}
+.home-service-groups > [role="group"] { min-width: 0; }
+.home-service-groups > [role="group"] + [role="group"] { border-inline-start: 1px solid var(--group-rule); }
+.home-service-groups .eyebrow {
+  margin: 0;
+  padding: 1rem clamp(1rem, 2.1vw, 1.8rem);
+  border: 0;
+  color: #55554f;
+}
+.service-band .home-service-groups .link-list { border-bottom: 0; }
+.service-band .home-service-groups .link-list > a {
+  position: relative;
+  padding: 1rem clamp(2.2rem, 3.8vw, 3.3rem) 1rem clamp(1rem, 2.1vw, 1.8rem);
+  border-top-color: var(--group-rule);
+}
+.home-service-groups .link-list > a::after {
+  content: '';
+  position: absolute;
+  right: clamp(1rem, 2vw, 1.6rem);
+  top: 1.65rem;
+  width: .42rem;
+  height: .42rem;
+  border: solid #666862;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.home-service-groups .link-list > a:is(:hover, :focus-visible) { background: #00000009; }
+.home-service-groups .link-list > a:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 42rem) {
+  .home-service-groups > [role="group"] + [role="group"] {
+    border-inline-start: 0;
+    border-top: 1px solid var(--group-rule);
+  }
+  .broadside-actions { justify-content: start; }
+}
+@media (forced-colors: active) {
+  .button, .broadside-actions .button, .consultation-invite .button,
+  .broadside-link, .domain-sale-actions .domain-browse-link, .site-header .header-contact {
+    color: LinkText;
+    border-color: LinkText;
+  }
+  .domain-offer button[type="submit"], .inquiry-submit {
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+}

@@ -1,0 +1,66 @@
+import { href } from './routes.mjs';
+import { chatLabels } from './ui.mjs';
+
+const copy = {
+  en: {
+    title: 'Domains',
+    headline: 'The right domain for your brand',
+    seo: {
+      title: 'Domain Strategy and Acquisition for Category-Defining Brands',
+      description: 'We help B2B companies define their brand, choose a name buyers will remember and acquire the right domain for launch.',
+    },
+    intro: 'We help you build a category-defining brand. We start with what you want buyers to know you for, then help you choose a name and secure the web address that makes it easy to find you.',
+    guideTitle: 'From brand strategy to a web address',
+    guideIntro: 'The right address might name your category or carry a distinctive brand name. We look at how your customers search, how they recommend a supplier and what they’ll remember when they need you again.',
+    steps: [
+      ['Define your place in the market', 'We talk through the buyers you serve, the alternatives they consider and the reason they choose you. That gives us a brief for naming the brand.'],
+      ['Test the shortlist', 'We say each name aloud and ask what a buyer would expect to find there. Then we check spelling, English and French usage, and which domain options fit your budget.'],
+      ['Secure the name for launch', 'If someone already holds the right address, we can approach them on your behalf. You approve the terms and control the registrar account. We coordinate the handoff with your website launch.'],
+    ],
+    closing: 'What should buyers know you for?',
+    closingText: 'Tell us about the brand you’re building, whether you’re starting with an idea, a shortlist or a name you already own.',
+    acquisition: 'How we handle domain acquisition',
+  },
+  fr: {
+    title: 'Noms de domaine',
+    headline: 'Le bon domaine pour votre marque',
+    seo: {
+      title: 'Stratégie et acquisition de domaines pour les marques B2B',
+      description: 'Nous aidons les entreprises B2B à bâtir une marque de référence, à choisir un nom que les acheteurs retiendront et à obtenir le bon domaine pour le lancement.',
+    },
+    intro: 'Nous vous aidons à bâtir une marque de référence dans votre secteur. Nous partons de ce que vos clients devraient retenir de vous pour choisir un nom et obtenir une adresse Web où ils vous retrouveront facilement.',
+    guideTitle: 'De la stratégie de marque à l’adresse Web',
+    guideIntro: 'L’adresse peut reprendre le nom de votre métier ou celui de votre marque. Pour la choisir, nous regardons comment vos clients cherchent un fournisseur, le recommandent à un collègue et le retrouvent pour leur prochaine commande.',
+    steps: [
+      ['Préciser votre place sur le marché', 'Nous examinons votre clientèle, les autres fournisseurs qu’elle envisage et ce qui lui fait choisir votre entreprise. Ces réponses guident la recherche du nom.'],
+      ['Mettre les noms à l’essai', 'Nous prononçons chaque nom à voix haute et demandons ce qu’un acheteur s’attendrait à y trouver. Nous examinons aussi l’orthographe, l’usage en français et en anglais et les domaines qui respectent votre budget.'],
+      ['Obtenir le domaine pour le lancement', 'Si l’adresse appartient déjà à quelqu’un, nous pouvons contacter le propriétaire en votre nom. Vous approuvez les conditions et gardez le contrôle du compte chez le registraire. Nous coordonnons le transfert avec le lancement du site.'],
+    ],
+    closing: 'Pourquoi vos clients devraient-ils se souvenir de vous?',
+    closingText: 'Parlez-nous de la marque que vous bâtissez, que vous en soyez à la première idée, à quelques noms possibles ou à un domaine qui vous appartient déjà.',
+    acquisition: 'Notre service d’acquisition de domaines',
+  },
+};
+
+export function domainDirectoryPage(lang) {
+  const c = copy[lang];
+  const contact = href(lang, 'contact') + '#consultation';
+  return {
+    title: c.title, description: c.seo.description, seo: c.seo, socialImage: { alt: c.headline },
+    html: `<div class="domain-market">
+      <header class="domain-mast domain-columns">
+        <h1>${c.headline}</h1><div><p>${c.intro}</p>
+          <a class="domain-primary" data-consultation-cta href="${contact}">${chatLabels[lang]}</a>
+        </div>
+      </header>
+      <section id="domain-value" class="domain-guide" aria-labelledby="domain-value-title">
+        <header class="domain-columns"><h2 id="domain-value-title">${c.guideTitle}</h2><p>${c.guideIntro}</p></header>
+        <div class="domain-principles" id="buying-steps">${c.steps.map(([title, text]) => `<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
+        <a href="${href(lang, 'domain-acquisition')}">${c.acquisition}</a>
+      </section>
+      <section class="domain-acquire domain-columns" id="listed-domains" aria-labelledby="domain-acquire-title">
+        <h2 id="domain-acquire-title">${c.closing}</h2><div id="make-offer"><p>${c.closingText}</p><a data-consultation-cta href="${contact}">${chatLabels[lang]}</a></div>
+      </section>
+    </div>`,
+  };
+}

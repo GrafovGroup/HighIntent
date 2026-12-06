@@ -1,0 +1,212 @@
+.domain-sale-head.secondary-hero h1 {
+  font-size: clamp(2.85rem, 7.8vw, 7.5rem);
+  letter-spacing: -0.072em;
+}
+
+.domain-sale-head h1 span {
+  font: italic 400 0.96em/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.065em;
+}
+
+.domain-sale-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.3rem;
+  margin-top: 1.5rem;
+}
+
+.domain-browse-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: 0.94rem;
+  text-decoration-color: #929292;
+  text-underline-offset: 0.3em;
+}
+
+.domain-browse-link:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+.domain-sale-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+  width: min(calc(100% - 2 * var(--gutter)), 78rem);
+  margin: clamp(2.75rem, 5vw, 5.5rem) auto clamp(4rem, 7vw, 7.5rem);
+}
+
+.domain-story {
+  display: grid;
+  gap: clamp(2.2rem, 4vw, 3.75rem);
+}
+
+.domain-story h2,
+.domain-offer h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.75rem, 2.75vw, 2.85rem);
+  font-weight: 440;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.domain-story p,
+.domain-offer-intro {
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.domain-directions-list {
+  display: grid;
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+}
+
+.domain-directions-list li {
+  padding: 1.15rem 0 1.3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.domain-directions-list li:last-child {
+  padding-bottom: 0;
+}
+
+.domain-directions-list h3 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  font-weight: 500;
+}
+
+.domain-example {
+  padding-inline-start: clamp(1rem, 2vw, 1.6rem);
+  border-inline-start: 2px solid #747474;
+}
+
+.domain-example h2 {
+  font: italic 400 clamp(1.8rem, 2.9vw, 2.85rem)/1.12 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.05em;
+}
+
+.domain-offer {
+  container-type: inline-size;
+  padding: clamp(1.15rem, 2.6vw, 2.5rem);
+  border: 1px solid #444;
+  border-radius: 0.8rem;
+  background: var(--surface);
+}
+
+.domain-offer-intro {
+  margin-bottom: 1.55rem;
+  font-size: 1rem;
+}
+
+.domain-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1rem;
+}
+
+.domain-fields label {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  min-width: 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.domain-fields small {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.domain-wide {
+  grid-column: 1 / -1;
+}
+
+.domain-fields :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #717171;
+  border-radius: 0.45rem;
+  background: #101010;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.domain-fields input {
+  min-height: 3.1rem;
+}
+
+.domain-fields textarea {
+  resize: vertical;
+}
+
+.domain-amount-input {
+  position: relative;
+}
+
+.domain-amount-input input {
+  min-height: 3.7rem;
+  padding-right: 4.5rem;
+  font: 500 1.45rem/1.2 var(--sans);
+}
+
+.domain-amount-input input::placeholder,
+.domain-amount-input > span {
+  color: var(--muted);
+}
+
+.domain-amount-input > span {
+  position: absolute;
+  inset: 50% 1rem auto auto;
+  transform: translateY(-50%);
+  font: 500 0.8rem/1 var(--mono);
+  pointer-events: none;
+}
+
+.domain-offer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.domain-offer-footer p {
+  flex: 1 1 18ch;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.domain-offer-footer a {
+  color: var(--ink);
+}
+
+@container (max-width: 23rem) {
+  .domain-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .domain-offer-footer {
+    display: grid;
+  }
+}
+
+@media (max-width: 59rem) {
+  .domain-sale-body {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 46rem;
+    gap: 2.75rem;
+  }
+}

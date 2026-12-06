@@ -1,0 +1,7 @@
+dist/
+.env
+.env.local
+.DS_Store
+node_modules/
+public/google*.html
+public/[0-9a-f]*.txt

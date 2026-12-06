@@ -1,0 +1,136 @@
+.talk-section {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: -.5rem;
+  padding: clamp(3.75rem, 7.5vw, 8rem) var(--folio-gutter);
+  border-block: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+.talk-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.talk-scene img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); opacity: .24; }
+.talk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  grid-template-areas: 'form intro' 'form aside';
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: clamp(2rem, 3.5vw, 4.1rem) clamp(2.2rem, 9vw, 10.75rem);
+  max-width: 96rem;
+  margin-inline: auto;
+}
+.talk-intro { grid-area: intro; }
+main .talk-section:focus-visible { outline: none; }
+.talk-section:focus-visible .talk-intro :is(h1, h2) { position: relative; }
+.talk-section:focus-visible .talk-intro :is(h1, h2)::before {
+  content: ''; position: absolute; left: -.15em; top: .16em; height: .62em; border-left: 3px solid currentColor;
+}
+.talk-intro :is(h1, h2) {
+  margin: 0;
+  color: var(--ink);
+  font: 480 clamp(4.1rem, 8.4vw, 9rem)/.95 var(--sans);
+  letter-spacing: -.075em;
+}
+.talk-intro p { max-width: 32ch; margin-top: clamp(1.3rem, 2.8vw, 3.2rem); color: var(--ink); font: 470 clamp(1.42rem, 2vw, 2.2rem)/1.19 var(--sans); letter-spacing: -.042em; text-wrap: pretty; }
+.talk-aside { grid-area: aside; }
+.talk-prompts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); margin: 0; border-top: 1px solid var(--rule); padding-top: clamp(1.25rem, 2.25vw, 2.4rem); }
+.talk-prompts dt { margin-bottom: .55rem; font: 560 1.05rem/1.24 var(--sans); letter-spacing: -.025em; }
+.talk-prompts dd { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.48; }
+.talk-direct { margin-top: clamp(2rem, 4.2vw, 4.7rem); }
+.talk-direct > span { display: block; color: var(--muted); font-size: .87rem; }
+.talk-direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font: 490 clamp(1.4rem, 2.2vw, 2.4rem)/1.2 var(--sans);
+  letter-spacing: -.044em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+.talk-direct a:focus-visible { outline: 2px solid var(--folio-focus); outline-offset: 4px; }
+.talk-panel {
+  grid-area: form;
+  width: 100%;
+  max-width: 34rem;
+  padding: clamp(1.4rem, 2.7vw, 2.85rem);
+  border: 1px solid var(--rule);
+  border-radius: .9rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.talk-emblem { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 1.4rem; }
+.talk-panel [data-inquiry-heading] { margin: 0; color: var(--ink); font: 500 clamp(1.8rem, 2.6vw, 2.75rem)/1.03 var(--sans); letter-spacing: -.055em; text-wrap: pretty; }
+.talk-panel .inquiry-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.6rem; }
+.talk-panel .inquiry-field { gap: .4rem; }
+.talk-panel .inquiry-field label { color: var(--ink); font: 550 .88rem/1.35 var(--sans); }
+.talk-panel .inquiry-field :is(input, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+  font: 440 1rem/1.42 var(--sans);
+}
+.talk-panel .inquiry-field textarea { display: block; min-height: 6rem; resize: vertical; }
+.talk-panel .inquiry-field :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+.talk-panel .inquiry-field :is(input, textarea):focus-visible { border-color: var(--ink); outline: 2px solid var(--folio-focus); outline-offset: 2px; }
+.talk-panel .inquiry-field :is([aria-invalid='true'], :user-invalid) { border: 2px dashed var(--ink); }
+.talk-panel .inquiry-error { color: var(--ink); font-weight: 580; }
+.talk-panel .inquiry-privacy { margin: 1rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.talk-panel .inquiry-privacy a { color: var(--ink); text-decoration: underline; text-underline-offset: .16em; }
+.talk-panel :is(.inquiry-privacy a, [data-inquiry-status]):focus-visible { outline: 2px solid var(--folio-focus); outline-offset: 3px; }
+.talk-panel .inquiry-form .inquiry-submit {
+  width: 100%;
+  min-height: 3.15rem;
+  margin-top: 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 2rem;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+  font: 550 1rem/1.35 var(--sans);
+}
+.talk-panel .inquiry-form .inquiry-submit::before { content: none; }
+.talk-panel .inquiry-form .inquiry-submit:focus-visible { background: var(--paper); color: var(--ink); outline: 2px solid var(--folio-focus); outline-offset: 3px; }
+.talk-panel .inquiry-form .inquiry-submit:disabled { border-color: var(--rule); background: var(--surface); color: var(--muted); opacity: 1; }
+.talk-panel [data-inquiry-status]:not(:empty) { margin: 1rem 0 0; color: var(--ink); line-height: 1.5; }
+body[data-page='contact'] main:has(> .talk-section) { background: var(--paper); }
+main .breadcrumbs:has(+ .talk-section) {
+  margin-inline: var(--folio-gutter);
+  padding: clamp(.8rem, 2vw, 2rem) 0 0;
+  color: var(--muted);
+}
+.breadcrumbs + .talk-section { border-top: 0; padding-top: clamp(1.5rem, 3.6vw, 4rem); }
+@media (hover: hover) and (pointer: fine) {
+  .talk-panel .inquiry-form .inquiry-submit:not(:disabled):hover { border-color: var(--ink); background: var(--paper); color: var(--ink); }
+  .talk-direct a:hover, .talk-panel .inquiry-privacy a:hover { text-decoration-thickness: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk-panel .inquiry-form .inquiry-submit { transition: none; }
+}
+@media (max-width: 58rem) {
+  .talk-layout { column-gap: 2rem; }
+  .talk-prompts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 46rem) {
+  .talk-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'form' 'aside'; grid-template-rows: auto; gap: 2.1rem; }
+  .talk-intro :is(h1, h2) { font-size: clamp(3.6rem, 13vw, 5.5rem); }
+  .talk-intro p { max-width: 32ch; font-size: clamp(1.3rem, 4.8vw, 1.7rem); }
+  .talk-panel { max-width: none; }
+  .talk-prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (max-width: 24rem) {
+  .talk-prompts { grid-template-columns: minmax(0, 1fr); }
+  .talk-panel { padding: 1.1rem; }
+}
+@media (forced-colors: active) {
+  .talk-section { --folio-focus: Highlight; }
+  .talk-scene { display: none; }
+  .talk-panel { border: 1px solid CanvasText; }
+  .talk-panel .inquiry-form .inquiry-submit:disabled { border-color: GrayText; color: GrayText; }
+}

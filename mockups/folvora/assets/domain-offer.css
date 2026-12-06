@@ -1,0 +1,31 @@
+.domain-sale-body {
+  width: auto;
+  max-width: none;
+  margin-inline: var(--inside-inset);
+  margin-top: 0;
+}
+
+.purchase-panel .purchase-guide {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (width > 59rem) {
+  .domain-sale-head,
+  .domain-sale-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+  .domain-sale-head {
+    display: grid;
+    grid-template-areas:
+      "eyebrow ."
+      "name intro"
+      "name actions";
+    align-items: start;
+  }
+  .domain-sale-head .eyebrow { grid-area: eyebrow; }
+  .domain-sale-head h1 { grid-area: name; }
+  .domain-sale-head .domain-sale-intro { grid-area: intro; margin: 0; }
+  .domain-sale-head .domain-sale-actions { grid-area: actions; margin-top: 1rem; }
+}
