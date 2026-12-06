@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createSubmission, domainOfferAmountPattern, signal, validateInquiry } from '../public/assets/inquiry.js';
+import { createSubmission, domainOfferAmountPattern, formatDomainOffer, signal, validateInquiry } from '../public/assets/inquiry.js';
 
 // Fixtures use an injected fetch function; no request leaves the process.
 const fields = {
@@ -71,7 +71,7 @@ test('the compact chat accepts a project message with a name and reply address',
   }
 });
 
-test('domain inquiries accept contact-only requests and send the selected domain, language and optional offer', async () => {
+test('domain inquiries from previously published forms keep their split names and CAD offers', async () => {
   for (const lang of ['en', 'fr']) {
     const directory = lang === 'fr' ? '/fr/domaines/' : '/domains/';
     const data = {
@@ -101,7 +101,24 @@ test('domain inquiries accept contact-only requests and send the selected domain
   }
 });
 
-test('enhanced and native CAD offer validation accept English and French formats', () => {
+test('a buyer can ask for pricing with a full name and email, or include a CAD or USD offer', async () => {
+  const contact = { name: 'Camille Dubois', email: 'buyer@example.test', domain: 'Morning.ca' };
+  assert.deepEqual(validateInquiry(contact, 'domain'), {});
+  assert.deepEqual(validateInquiry({ ...contact, name: '' }, 'domain'), { name: 'required' });
+  assert.deepEqual(validateInquiry({ ...contact, name: 'x'.repeat(121) }, 'domain'), { name: 'length' });
+  assert.deepEqual(validateInquiry({ ...contact, offer: '52' }, 'domain'), { currency: 'currency' });
+  for (const currency of ['CAD', 'USD']) {
+    const body = { ...contact, currency, offer: '5 800,25' };
+    const send = createSubmission(endpoint, 'fr', async (_url, request) => {
+      assert.deepEqual(Object.fromEntries(request.body), body);
+      return accepted();
+    }, 'domain');
+    assert.deepEqual(await send({ ...body, currency: 'EUR' }), { state: 'invalid', errors: { currency: 'currency' } });
+    assert.equal((await send(body)).state, 'success');
+  }
+});
+
+test('enhanced and native offer validation accept English and French formats', () => {
   const data = { firstName: 'Jean', lastName: 'Exemple', email: 'buyer@example.test' };
   const native = new RegExp('^(?:' + domainOfferAmountPattern + ')$', 'v');
   for (const value of ['0.01', '1', '25.50', '25,50', '12,000.00', '12 000,00', '1\u00a0000', '1\u202f000,75']) {
@@ -113,6 +130,17 @@ test('enhanced and native CAD offer validation accept English and French formats
     assert.deepEqual(validateInquiry({ ...data, offer: value }, 'domain'), { offer: 'offer' }, value);
   }
   assert.deepEqual(validateInquiry({ ...data, offer: '1'.repeat(33) }, 'domain'), { offer: 'length' });
+});
+
+test('the offer preview uses the selected currency, locale and exact digits before sending', () => {
+  const normalize = text => text.replace(/[\u00a0\u202f]/g, ' ');
+  assert.equal(normalize(formatDomainOffer('12,500.75', 'CAD', 'en')), 'Your offer: CAD 12,500.75');
+  assert.equal(normalize(formatDomainOffer('12 500,75', 'USD', 'fr')), 'Votre offre : 12 500,75 USD');
+  assert.equal(normalize(formatDomainOffer('1,250', 'USD', 'en')), 'Your offer: USD 1,250.00');
+  assert.equal(normalize(formatDomainOffer('0,1', 'CAD', 'fr')), 'Votre offre : 0,10 CAD');
+  assert.equal(normalize(formatDomainOffer('9007199254740993.01', 'CAD', 'en')), 'Your offer: CAD 9,007,199,254,740,993.01');
+  for (const amount of ['', '0', '-50', '1,23,4', '1'.repeat(33)]) assert.equal(formatDomainOffer(amount, 'CAD', 'en'), '');
+  assert.equal(formatDomainOffer('50', 'XXX', 'fr'), '');
 });
 
 test('simultaneous and post-success taps send only one request', async () => {

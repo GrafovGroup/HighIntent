@@ -55,7 +55,7 @@ const words = {
       ],
       [
         'Asking about a domain',
-        'The domain inquiry form asks for your first name, last name and email address. You can also include your company, phone number, message and an offer in Canadian dollars. We use this information and the selected domain name to reply to your inquiry.',
+        'The domain inquiry form asks for your name and email address. You can also include your company, phone number, message and an offer in Canadian or US dollars. We use this information and the selected domain name to reply to your inquiry.',
       ],
       [
         'Contacting us by email',
@@ -128,7 +128,7 @@ const words = {
       ],
       [
         'Demandes au sujet d’un nom de domaine',
-        'Le formulaire demande votre prénom, votre nom de famille et votre adresse courriel. Vous pouvez aussi indiquer votre entreprise, votre téléphone, un message ou une offre en dollars canadiens. Nous utilisons ces renseignements et le nom de domaine choisi pour répondre à votre demande.',
+        'Le formulaire demande votre nom et votre adresse courriel. Vous pouvez aussi indiquer votre entreprise, votre numéro de téléphone, un message ou une offre en dollars canadiens ou américains. Nous utilisons ces renseignements et le nom de domaine choisi pour répondre à votre demande.',
       ],
       [
         'Échanges par courriel',

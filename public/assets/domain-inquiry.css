@@ -10,8 +10,8 @@
 body {margin: 0; background: #0b0b0b; color: #f7f7f7; font: 400 1rem/1.5 'DM Sans', Arial, sans-serif}
 main:focus {outline: none}
 a {color: inherit; text-underline-offset: .22em}
-button, input, textarea {font: inherit}
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+button, input, textarea, select {font: inherit}
+:is(a, button, input, textarea, select, summary):focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
@@ -32,25 +32,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .listing-cta:hover {background: #e0e0e0}
 .listing-cta:disabled {opacity: .65; cursor: wait}
 .listing-form {margin: 0; border-top: 1px solid #383838; padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter); background: #0b0b0b; text-align: left}
-.listing-form > :is(h2, div, p), .listing-form > .listing-email {max-width: 46rem; margin-inline: auto}
+.listing-form > :is(h2, div, p) {max-width: 46rem; margin-inline: auto}
 .listing-form h2 {margin-block: 0; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -.04em}
 .listing-intro {margin: .5rem 0; color: #c7c7c7}
 .listing-fields {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem 1.125rem; margin-block: 1.375rem}
 .listing-fields label {display: grid; align-content: start; gap: .375rem; min-width: 0; color: #eee; font-size: .875rem}
-.listing-message {grid-column: 1 / -1}
-.listing-fields input, .listing-fields textarea {width: 100%; min-height: 44px; border: 1px solid #666; border-radius: 4px; background: #151515; color: #fff; padding: .625rem .75rem; font-size: 1rem}
+.listing-message, .listing-offer, .listing-extra {grid-column: 1 / -1}
+.listing-fields :is(input, textarea, select) {width: 100%; min-width: 0; min-height: 44px; border: 1px solid #666; border-radius: 0; background: #151515; color: #fff; padding: .625rem .75rem; font-size: 1rem}
 .listing-fields textarea {resize: vertical}
-.listing-fields input[aria-invalid=true], .listing-fields textarea[aria-invalid=true] {border: 2px solid #fff}
+.listing-fields [aria-invalid=true] {border: 2px solid #fff}
 .listing-fields small {font-size: .8125rem}
 .listing-fields small:empty, .listing-status:empty {display: none}
-.listing-amount {position: relative}
-.listing-amount input {padding-right: 3.5rem}
-.listing-amount > span {position: absolute; top: 50%; right: .75rem; transform: translateY(-50%); color: #c7c7c7; font-size: .8125rem; pointer-events: none}
+.listing-offer {display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5rem, max-content); gap: .375rem 1rem}
+.listing-offer-preview {grid-column: 1 / -1; margin: 0; color: #ccc; font-size: .875rem; font-variant-numeric: tabular-nums}
+.listing-message small, .listing-extra summary {color: #c7c7c7}
+.listing-extra summary {width: fit-content; min-height: 44px; padding-block: .65rem; font-size: .875rem; cursor: pointer}
+.listing-extra summary:hover {color: #fff}
+.listing-extra .listing-fields {margin-block: .4rem 0}
 .listing-form-actions {display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem}
-.listing-form-actions a, .listing-email {font-size: .8125rem; color: #c7c7c7}
-.listing-email {display: none}
+.listing-form-actions a {display: inline-flex; align-items: center; min-height: 44px; font-size: .8125rem; color: #c7c7c7}
 .listing-status {padding: .5rem .75rem; border-left: 2px solid #fff}
-.listing-status:not(:empty) + .listing-email {display: block; width: fit-content}
 @media (max-width: 480px) {
   .listing-fields {grid-template-columns: minmax(0, 1fr)}
 }

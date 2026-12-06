@@ -155,15 +155,26 @@ function checkForm(source, id, lang, url) {
   if (domain) {
     assert.equal(form['data-inquiry'], 'domain', url + ' domain inquiry handler');
     assert.equal(hidden.domain, domainDisplayName(domain), url + ' prefilled domain');
-    assert.equal(hidden.currency, 'CAD', url + ' offer currency');
     assert(hidden.subject.toLowerCase().includes(domain), url + ' domain in message subject');
-    const visible = [...inputs, ...tags(body, 'textarea')].filter(t => t.type !== 'hidden' && t.name !== '_gotcha');
+    const visible = [...inputs, ...tags(body, 'textarea'), ...tags(body, 'select')].filter(t => t.type !== 'hidden' && t.name !== '_gotcha');
     assert.deepEqual(visible.map(t => t.name).sort(),
-      ['company', 'email', 'firstName', 'lastName', 'message', 'offer', 'phone'], url + ' buyer fields');
+      ['company', 'currency', 'email', 'message', 'name', 'offer', 'phone'], url + ' buyer fields');
     const requiredFields = [...body.matchAll(/<(?:input|textarea)\b[^>]*>/gi)]
       .map(match => match[0]).filter(tag => /\srequired(?=[\s=>])/i.test(tag));
-    assert.deepEqual(requiredFields.map(tag => attrs(tag).name).sort(), ['email','firstName','lastName'], url + ' required buyer fields');
-    assert(inputs.find(t => t.name === 'offer')?.pattern, url + ' native CAD amount validation');
+    assert.deepEqual(requiredFields.map(tag => attrs(tag).name).sort(), ['email', 'name'], url + ' required buyer fields');
+    const currency = body.match(/<select\b([^>]*)>([\s\S]*?)<\/select>/i);
+    assert.equal(currency && attrs(currency[1]).name, 'currency', url + ' offer currency control');
+    const options = [...currency[2].matchAll(/<option\b[^>]*>/gi)].map(match => match[0]);
+    assert.deepEqual(options.map(tag => attrs(tag).value), ['CAD', 'USD'], url + ' supported offer currencies');
+    const selected = options.find(tag => /\sselected(?=[\s=>])/i.test(tag)) ?? options[0];
+    assert.equal(attrs(selected).value, 'CAD', url + ' default offer currency');
+    assert(inputs.find(t => t.name === 'offer')?.pattern, url + ' native offer amount validation');
+    assert.match(body, /\sdata-offer-preview(?=[\s=>])/, url + ' offer preview');
+    const details = body.match(/<details\b[^>]*>([\s\S]*?)<\/details>/i);
+    assert.deepEqual(tags(details?.[1] ?? '', 'input').map(t => t.name).sort(), ['company', 'phone'], url + ' optional contact details');
+    const links = tags(body, 'a');
+    assert(links.some(t => t.href.startsWith('mailto:' + config.email)), url + ' direct email alternative');
+    assert(links.some(t => t.href === href(lang, 'privacy')), url + ' privacy link');
   }
   if (compact) {
     assert.equal(form['data-inquiry'], 'chat', url + ' compact project form');
@@ -301,7 +312,7 @@ function checkDirectoryLinks(source, id, lang, path) {
     const heading = source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
     assert.equal(heading?.[1].replace(/<[^>]+>/g, '').trim(), domainDisplayName(domainById.get(id)), path + ' domain name heading');
     assert(source.indexOf('<form') > heading.index, path + ' contact form below the domain name');
-    assert.equal(tags(source, 'details').length, 0, path + ' form available on arrival');
+    assert(![...source.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/gi)].some(([, body]) => /<form\b/i.test(body)), path + ' form available on arrival');
     const header = source.match(/<header\b[^>]*>([\s\S]*?)<\/header>/i)?.[1] ?? '';
     const home = [...header.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].find(([, attributes]) => attrs(attributes).href === href(lang, 'home'));
     assert(home, path + ' header link to agency home');

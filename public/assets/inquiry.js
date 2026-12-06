@@ -1,21 +1,30 @@
 const consultationFields = { name: 120, company: 160, email: 254, services: 400, area: 250, desired: 1400, phone: 50, website: 500 };
 const chatFields = { name: consultationFields.name, email: consultationFields.email, message: 1400 };
-const domainFields = { firstName: 100, lastName: 100, email: 254, phone: 50, company: 160, offer: 32, message: 3000 };
-const fieldSets = { chat: chatFields, consultation: consultationFields, domain: domainFields };
+const domainFields = { email: 254, offer: 32, currency: 3, message: 3000, company: 160, phone: 50 };
+const fieldSets = {
+  chat: chatFields,
+  consultation: consultationFields,
+  domain: { name: 120, ...domainFields },
+  legacyDomain: { firstName: 100, lastName: 100, ...domainFields },
+};
 const requiredFields = {
   consultation: ['name', 'company', 'email', 'services', 'area'],
   chat: ['name', 'email', 'message'],
-  domain: ['firstName', 'lastName', 'email'],
+  domain: ['name', 'email'],
+  legacyDomain: ['firstName', 'lastName', 'email'],
 };
-// The same pattern also validates the optional CAD field on a native HTML submission.
+// The same pattern validates the amount on a native HTML submission.
 export const domainOfferAmountPattern = String.raw`\s*(?=.*[1-9])(?:[0-9]+(?:[.,][0-9]{1,2})?|[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+(?:[.,][0-9]{1,2})?)\s*`;
 const domainOfferAmount = new RegExp('^' + domainOfferAmountPattern + '$', 'u');
+const offerCurrencies = ['CAD', 'USD'];
 const messages = {
   en: {
     required: 'Complete this field.',
     length: 'Shorten this entry.',
     email: 'Enter a valid email address.',
-    offer: 'Enter a positive amount in CAD with up to two decimal places.',
+    offer: 'Enter a positive amount with up to two decimal places.',
+    currency: 'Choose CAD or USD.',
+    offerPreview: amount => 'Your offer: ' + amount,
     website: 'Enter a complete website address beginning with https:// or http://.',
     invalid: 'Review the marked fields.',
     waiting: 'Sending your request…',
@@ -30,7 +39,9 @@ const messages = {
     required: 'Remplissez ce champ.',
     length: 'Raccourcissez votre réponse.',
     email: 'Entrez une adresse courriel valide.',
-    offer: 'Indiquez un montant positif en dollars canadiens avec au plus deux décimales.',
+    offer: 'Indiquez un montant positif avec au plus deux décimales.',
+    currency: 'Choisissez CAD ou USD.',
+    offerPreview: amount => 'Votre offre : ' + amount,
     website: 'Entrez une adresse Web complète commençant par https:// ou http://.',
     invalid: 'Vérifiez les champs indiqués.',
     waiting: 'Envoi de votre demande…',
@@ -44,16 +55,37 @@ const messages = {
   },
 };
 
+function fieldProfile(data, kind) {
+  // Previously published domain forms send separate first and last names.
+  if (kind === 'domain' && !Object.hasOwn(data, 'name') && ('firstName' in data || 'lastName' in data)) return 'legacyDomain';
+  return kind;
+}
+
+export function formatDomainOffer(value, currency, lang) {
+  if (!value || value.length > domainFields.offer || !domainOfferAmount.test(value) || !offerCurrencies.includes(currency)) return '';
+  const amount = value.trim();
+  const fraction = amount.match(/[.,]([0-9]{1,2})$/);
+  const whole = (fraction ? amount.slice(0, fraction.index) : amount).replace(/[,\s]/g, '');
+  const cents = (fraction?.[1] ?? '').padEnd(2, '0');
+  const formatter = new Intl.NumberFormat(lang + '-CA', { style: 'currency', currency, currencyDisplay: 'code' });
+  // Formatting the integer as a BigInt preserves every digit of large offers.
+  const formatted = formatter.formatToParts(BigInt(whole)).map(part => part.type === 'fraction' ? cents : part.value).join('');
+  return messages[lang].offerPreview(formatted);
+}
+
 export function validateInquiry(data, kind = 'consultation') {
   const errors = {};
-  for (const [name, limit] of Object.entries(fieldSets[kind])) {
+  const profile = fieldProfile(data, kind);
+  for (const [name, limit] of Object.entries(fieldSets[profile])) {
     const value = kind === 'domain' ? data[name] ?? '' : data[name];
-    if (typeof value !== 'string' || (requiredFields[kind].includes(name) && !value.trim())) errors[name] = 'required';
+    if (typeof value !== 'string' || (requiredFields[profile].includes(name) && !value.trim())) errors[name] = 'required';
     else if (value.length > limit) errors[name] = 'length';
   }
   if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'email';
-  if (kind === 'domain' && !errors.offer && data.offer?.trim() && !domainOfferAmount.test(data.offer))
-    errors.offer = 'offer';
+  if (kind === 'domain') {
+    if (!errors.offer && data.offer?.trim() && !domainOfferAmount.test(data.offer)) errors.offer = 'offer';
+    if ((data.currency || (profile === 'domain' && data.offer)) && !offerCurrencies.includes(data.currency)) errors.currency = 'currency';
+  }
   if (!errors.website && data.website) {
     try {
       const url = new URL(data.website);
@@ -126,6 +158,18 @@ function attachForm(form) {
   const send = createSubmission(form.action, lang, fetch, kind);
   const status = form.querySelector('[data-inquiry-status]');
   const button = form.querySelector('button[type=submit]');
+  const currency = kind === 'domain' ? form.querySelector('select[name="currency"]') : null;
+  const preview = form.querySelector('[data-offer-preview]');
+  function updateOfferPreview() {
+    const text = formatDomainOffer(form.elements.offer.value, currency.value, lang);
+    preview.textContent = text;
+    preview.hidden = !text;
+  }
+  if (currency && preview) {
+    form.elements.offer.addEventListener('input', updateOfferPreview);
+    currency.addEventListener('change', updateOfferPreview);
+    updateOfferPreview();
+  }
   // When the enhancement is unavailable, the browser validates and submits the same fields.
   form.noValidate = true;
   if (kind !== 'domain') form.addEventListener('input', () => signal('consultation_start'), { once: true });
@@ -136,16 +180,21 @@ function attachForm(form) {
       [...new FormData(form)].map(([key, value]) => [key, String(value).trim()]),
     );
     const errors = validateInquiry(data, kind);
-    for (const name of Object.keys(fieldSets[kind])) {
+    for (const name of Object.keys(fieldSets[fieldProfile(data, kind)])) {
       const input = form.elements.namedItem(name);
+      const hint = form.querySelector('#error-' + name);
+      if (!input || !hint) continue;
       const message = errors[name] ? copy[errors[name]] : '';
-      document.getElementById('error-' + name).textContent = message;
+      hint.textContent = message;
       if (message) input.setAttribute('aria-invalid', 'true');
       else input.removeAttribute('aria-invalid');
     }
     if (Object.keys(errors).length) {
       status.textContent = copy.invalid;
-      form.elements.namedItem(Object.keys(errors)[0]).focus();
+      const firstInvalid = form.elements.namedItem(Object.keys(errors)[0]);
+      const disclosure = firstInvalid.closest('details:not([open])');
+      if (disclosure) disclosure.open = true;
+      firstInvalid.focus();
       return;
     }
     button.disabled = true;
@@ -155,11 +204,13 @@ function attachForm(form) {
     controls.forEach((input) => {
       input.readOnly = true;
     });
+    if (currency) currency.disabled = true;
     status.textContent = copy.waiting;
     const result = await send(data);
     form.removeAttribute('aria-busy');
     if (result.state === 'success') {
       form.reset();
+      if (currency && preview) updateOfferPreview();
       form.querySelector('[data-inquiry-content]').hidden = true;
       form.querySelector('[data-inquiry-heading]').textContent = copy.received;
       status.textContent = kind === 'domain' ? copy.domainSuccess(data.domain) : copy.success;
@@ -168,6 +219,7 @@ function attachForm(form) {
       controls.forEach((input) => {
         input.readOnly = false;
       });
+      if (currency) currency.disabled = false;
       button.disabled = false;
       button.textContent = copy.retry;
       status.textContent = result.state === 'rateLimited' ? copy.rateLimited : copy.error;
