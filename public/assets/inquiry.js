@@ -1,12 +1,21 @@
 const consultationFields = { name: 120, company: 160, email: 254, services: 400, area: 250, desired: 1400, phone: 50, website: 500 };
 const chatFields = { name: consultationFields.name, email: consultationFields.email, message: 1400 };
-const fieldSets = { chat: chatFields, consultation: consultationFields };
-const required = new Set(['name', 'company', 'email', 'services', 'area', 'message']);
+const domainFields = { firstName: 100, lastName: 100, email: 254, phone: 50, company: 160, offer: 32, message: 3000 };
+const fieldSets = { chat: chatFields, consultation: consultationFields, domain: domainFields };
+const requiredFields = {
+  consultation: ['name', 'company', 'email', 'services', 'area'],
+  chat: ['name', 'email', 'message'],
+  domain: ['firstName', 'lastName', 'email'],
+};
+// The same pattern also validates the optional CAD field on a native HTML submission.
+export const domainOfferAmountPattern = String.raw`\s*(?=.*[1-9])(?:[0-9]+(?:[.,][0-9]{1,2})?|[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+(?:[.,][0-9]{1,2})?)\s*`;
+const domainOfferAmount = new RegExp('^' + domainOfferAmountPattern + '$', 'u');
 const messages = {
   en: {
     required: 'Complete this field.',
     length: 'Shorten this entry.',
     email: 'Enter a valid email address.',
+    offer: 'Enter a positive amount in CAD with up to two decimal places.',
     website: 'Enter a complete website address beginning with https:// or http://.',
     invalid: 'Review the marked fields.',
     waiting: 'Sending your request…',
@@ -14,12 +23,14 @@ const messages = {
     rateLimited: 'Too many requests came in at once. Please wait a minute before trying again.',
     received: 'Message received',
     success: 'Thank you. We’ve received your message.',
+    domainSuccess: (domain) => 'Thank you. We’ve received your inquiry about ' + domain + '.',
     retry: 'Retry sending',
   },
   fr: {
     required: 'Remplissez ce champ.',
     length: 'Raccourcissez votre réponse.',
     email: 'Entrez une adresse courriel valide.',
+    offer: 'Indiquez un montant positif en dollars canadiens avec au plus deux décimales.',
     website: 'Entrez une adresse Web complète commençant par https:// ou http://.',
     invalid: 'Vérifiez les champs indiqués.',
     waiting: 'Envoi de votre demande…',
@@ -28,6 +39,7 @@ const messages = {
     rateLimited: 'Trop de demandes sont arrivées en même temps. Attendez une minute avant de réessayer.',
     received: 'Message reçu',
     success: 'Merci. Nous avons reçu votre message.',
+    domainSuccess: (domain) => 'Merci. Nous avons reçu votre demande au sujet de ' + domain + '.',
     retry: 'Réessayer l’envoi',
   },
 };
@@ -35,11 +47,13 @@ const messages = {
 export function validateInquiry(data, kind = 'consultation') {
   const errors = {};
   for (const [name, limit] of Object.entries(fieldSets[kind])) {
-    const value = data[name];
-    if (typeof value !== 'string' || (required.has(name) && !value.trim())) errors[name] = 'required';
+    const value = kind === 'domain' ? data[name] ?? '' : data[name];
+    if (typeof value !== 'string' || (requiredFields[kind].includes(name) && !value.trim())) errors[name] = 'required';
     else if (value.length > limit) errors[name] = 'length';
   }
   if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'email';
+  if (kind === 'domain' && !errors.offer && data.offer?.trim() && !domainOfferAmount.test(data.offer))
+    errors.offer = 'offer';
   if (!errors.website && data.website) {
     try {
       const url = new URL(data.website);
@@ -108,13 +122,13 @@ export function signal(name) {
 function attachForm(form) {
   const lang = form.dataset.lang;
   const copy = messages[lang];
-  const kind = form.dataset.inquiry === 'chat' ? 'chat' : 'consultation';
+  const kind = Object.hasOwn(fieldSets, form.dataset.inquiry) ? form.dataset.inquiry : 'consultation';
   const send = createSubmission(form.action, lang, fetch, kind);
   const status = form.querySelector('[data-inquiry-status]');
   const button = form.querySelector('button[type=submit]');
   // When the enhancement is unavailable, the browser validates and submits the same fields.
   form.noValidate = true;
-  form.addEventListener('input', () => signal('consultation_start'), { once: true });
+  if (kind !== 'domain') form.addEventListener('input', () => signal('consultation_start'), { once: true });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (button.disabled) return;
@@ -148,8 +162,8 @@ function attachForm(form) {
       form.reset();
       form.querySelector('[data-inquiry-content]').hidden = true;
       form.querySelector('[data-inquiry-heading]').textContent = copy.received;
-      status.textContent = copy.success;
-      signal('consultation_submit_success');
+      status.textContent = kind === 'domain' ? copy.domainSuccess(data.domain) : copy.success;
+      if (kind !== 'domain') signal('consultation_submit_success');
     } else {
       controls.forEach((input) => {
         input.readOnly = false;

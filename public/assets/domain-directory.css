@@ -107,6 +107,12 @@ body[data-page="domains"] main .breadcrumbs {
 .domain-guide > a { margin-top: 1.25rem; }
 .domain-acquire { padding-block: var(--market-space); }
 
+.domain-portfolio { background: #101010; color: #fff; padding-block: 1.5rem 2rem; border-top: 1px solid #383838; }
+.domain-portfolio h2 { font-size: 1.05rem; letter-spacing: -.02em; }
+.domain-portfolio ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.domain-portfolio a { display: grid; place-items: center; min-height: 2.8rem; padding: .5rem; border: 1px solid #444; border-radius: 3px; background: #191919; color: #fff; text-decoration: none; }
+.domain-portfolio a:is(:hover, :focus-visible) { border-color: #aaa; background: #242424; }
+
 @media (max-width: 49rem) {
   .domain-columns,
   .domain-principles { grid-template-columns: minmax(0, 1fr); }
@@ -118,4 +124,5 @@ body[data-page="domains"] main .breadcrumbs {
 
 @media (max-width: 32rem) {
   .domain-mast a.domain-primary { padding-inline: .75rem; }
+  .domain-portfolio ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

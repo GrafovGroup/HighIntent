@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createSubmission, signal } from '../public/assets/inquiry.js';
+import { createSubmission, domainOfferAmountPattern, signal, validateInquiry } from '../public/assets/inquiry.js';
 
 // Fixtures use an injected fetch function; no request leaves the process.
 const fields = {
@@ -69,6 +69,50 @@ test('the compact chat accepts a project message with a name and reply address',
     assert.equal((await send(data)).state, 'success');
     assert.equal(sent, 1);
   }
+});
+
+test('domain inquiries accept contact-only requests and send the selected domain, language and optional offer', async () => {
+  for (const lang of ['en', 'fr']) {
+    const directory = lang === 'fr' ? '/fr/domaines/' : '/domains/';
+    const data = {
+      firstName: 'Jean', lastName: 'Exemple', email: 'buyer@example.test',
+      form_type: 'domain_inquiry', domain: 'Morning.ca', currency: 'CAD', _gotcha: '',
+      locale: lang + '-CA', _language: lang, subject: 'Morning.ca', source: 'https://highintent.ca' + directory + 'morning.ca/',
+    };
+    assert.deepEqual(validateInquiry(data, 'domain'), {});
+    const missing = await createSubmission(endpoint, lang, () => assert.fail('invalid form was sent'), 'domain')(
+      { ...data, firstName: ' ', lastName: '', email: 'broken' },
+    );
+    assert.deepEqual(missing, { state: 'invalid', errors: { firstName: 'required', lastName: 'required', email: 'email' } });
+    const body = lang === 'en' ? data : { ...data, offer: '12 500,50', message: 'Je souhaite acquérir ce domaine.' };
+    let calls = 0;
+    const send = createSubmission(endpoint, lang, async (url, request) => {
+      calls++;
+      assert.equal(url, endpoint);
+      assert.equal(request.headers['Accept-Language'], lang);
+      assert.deepEqual(Object.fromEntries(request.body), body);
+      return calls === 1 ? new Response(null, { status: 429 }) : accepted();
+    }, 'domain');
+    assert.equal((await send({ ...body, _gotcha: 'spam' })).state, 'error');
+    assert.equal((await send(body)).state, 'rateLimited');
+    assert.equal((await send(body)).state, 'success');
+    assert.equal((await send(body)).state, 'ignored');
+    assert.equal(calls, 2);
+  }
+});
+
+test('enhanced and native CAD offer validation accept English and French formats', () => {
+  const data = { firstName: 'Jean', lastName: 'Exemple', email: 'buyer@example.test' };
+  const native = new RegExp('^(?:' + domainOfferAmountPattern + ')$', 'v');
+  for (const value of ['0.01', '1', '25.50', '25,50', '12,000.00', '12 000,00', '1\u00a0000', '1\u202f000,75']) {
+    assert(native.test(value), value);
+    assert.deepEqual(validateInquiry({ ...data, offer: value }, 'domain'), {}, value);
+  }
+  for (const value of ['-1', '0', '0,00', 'CAD 50', '1234.567', '1e4', '2,2,2', '12 34']) {
+    assert(!native.test(value), value);
+    assert.deepEqual(validateInquiry({ ...data, offer: value }, 'domain'), { offer: 'offer' }, value);
+  }
+  assert.deepEqual(validateInquiry({ ...data, offer: '1'.repeat(33) }, 'domain'), { offer: 'length' });
 });
 
 test('simultaneous and post-success taps send only one request', async () => {

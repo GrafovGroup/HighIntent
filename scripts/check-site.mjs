@@ -7,6 +7,7 @@ import { routes, languages, locales, serviceSlugs, redirects, redirectTarget, hr
 import { publishedEditorialPages, services } from '../src/content/detail-data.mjs';
 import { chatLabels, esc, linkedCopy } from '../src/ui.mjs';
 import { projectById } from '../src/content/projects.mjs';
+import { domainById, domainDisplayName } from '../src/content/domains.mjs';
 
 const site = config.origin;
 const routeMap = { ...routes };
@@ -133,7 +134,8 @@ function jpegSize(bytes) {
 function checkForm(source, id, lang, url) {
   const forms = [...source.matchAll(/(<form\b[^>]*>)([\s\S]*?)<\/form>/gi)];
   const compact = folvora && (id === 'home' || id === 'contact');
-  assert.equal(forms.length, id === 'contact' || compact ? 1 : 0, url + ' form count');
+  const domain = domainById.get(id);
+  assert.equal(forms.length, id === 'contact' || compact || domain ? 1 : 0, url + ' form count');
   if (!forms.length) return;
   const [, opening, body] = forms[0];
   const form = attrs(opening);
@@ -143,13 +145,26 @@ function checkForm(source, id, lang, url) {
   assert(tags(body, 'button').some((t) => t.type === 'submit'), url + ' submission control');
   const inputs = tags(body, 'input');
   const hidden = Object.fromEntries(inputs.filter((t) => t.type === 'hidden').map((t) => [t.name, t.value]));
-  assert.equal(hidden.form_type, 'consultation', url + ' submission type');
+  assert.equal(hidden.form_type, domain ? 'domain_inquiry' : 'consultation', url + ' submission type');
   assert.equal(hidden._language, lang, url + ' submission language');
   assert.equal(hidden.source, url, url + ' submission source');
   assert(hidden.subject?.trim(), url + ' submission subject');
   assert(inputs.some((t) => t.name === 'email' && t.type === 'email'), url + ' reply address');
   assert(inputs.some((t) => t.name === '_gotcha'), url + ' spam filter');
-  assert.equal(hidden.locale, locales[lang], url + ' consultation locale');
+  assert.equal(hidden.locale, locales[lang], url + ' form locale');
+  if (domain) {
+    assert.equal(form['data-inquiry'], 'domain', url + ' domain inquiry handler');
+    assert.equal(hidden.domain, domainDisplayName(domain), url + ' prefilled domain');
+    assert.equal(hidden.currency, 'CAD', url + ' offer currency');
+    assert(hidden.subject.toLowerCase().includes(domain), url + ' domain in message subject');
+    const visible = [...inputs, ...tags(body, 'textarea')].filter(t => t.type !== 'hidden' && t.name !== '_gotcha');
+    assert.deepEqual(visible.map(t => t.name).sort(),
+      ['company', 'email', 'firstName', 'lastName', 'message', 'offer', 'phone'], url + ' buyer fields');
+    const requiredFields = [...body.matchAll(/<(?:input|textarea)\b[^>]*>/gi)]
+      .map(match => match[0]).filter(tag => /\srequired(?=[\s=>])/i.test(tag));
+    assert.deepEqual(requiredFields.map(tag => attrs(tag).name).sort(), ['email','firstName','lastName'], url + ' required buyer fields');
+    assert(inputs.find(t => t.name === 'offer')?.pattern, url + ' native CAD amount validation');
+  }
   if (compact) {
     assert.equal(form['data-inquiry'], 'chat', url + ' compact project form');
     const visibleFields = [...inputs.filter(input => input.type !== 'hidden' && input.name !== '_gotcha'), ...tags(body, 'textarea')];
@@ -281,6 +296,20 @@ function checkPortfolio(source, id, lang, path) {
 
 function checkDirectoryLinks(source, id, lang, path) {
   const directory = href(lang, 'domains');
+  const listingPaths = [...domainById].map(([key, domain]) => [href(lang, key), domainDisplayName(domain)]);
+  if (domainById.has(id)) {
+    assert.equal(source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g,'').trim(),
+      domainDisplayName(domainById.get(id)), path + ' domain name heading');
+    const portfolio = linksWithText(navigationBody(source, 'listing-portfolio'));
+    assert.deepEqual(portfolio.map(link => [link.href, link.text]), listingPaths, path + ' localized listing choices');
+    assert.deepEqual(portfolio.filter(link => link['aria-current'] === 'page').map(link => link.href),
+      [path], path + ' current domain');
+    const inquiry = source.match(/<details\b([^>]*)>([\s\S]*?)<\/details>/gi)?.find(item => tags(item, 'form').length);
+    assert(inquiry && tags(inquiry, 'summary').length === 1, path + ' inquiry opens without JavaScript');
+    assert(!tags(source, 'nav').some(tag => tag.class === 'main-nav'), path + ' standalone listing header');
+    assert(linksWithText(source).some(link => link.href === href(lang, 'home')), path + ' link to agency home');
+    return;
+  }
   const label = lang === 'en' ? 'Domains' : 'Domaines';
   const active = id === 'domains' ? 'page' : undefined;
   for (const menu of ['main-nav', 'mobile-nav']) {
@@ -293,7 +322,12 @@ function checkDirectoryLinks(source, id, lang, path) {
   const market = source.match(/<div class="domain-market">([\s\S]*?)<\/main>/i)?.[1];
   assert(market, path + ' domain strategy content');
   const contact = href(lang, 'contact') + '#consultation';
-  assert.deepEqual(linksWithText(market).map(link => link.href),
+  const listingUrls = new Set(listingPaths.map(([url]) => url));
+  const marketLinks = linksWithText(market);
+  assert(targets.get(path).has('domain-portfolio'), path + ' listing portfolio section');
+  assert.deepEqual(marketLinks.filter(link => listingUrls.has(link.href)).map(link => [link.href, link.text]),
+    listingPaths, path + ' hub links to available domains');
+  assert.deepEqual(marketLinks.map(link => link.href).filter(link => !listingUrls.has(link)),
     [contact, href(lang, 'domain-acquisition'), contact], path + ' domain strategy calls to action');
   for (const anchor of ['domain-value', 'listed-domains', 'make-offer', 'buying-steps'])
     assert(targets.get(path).has(anchor), path + ' legacy bookmark #' + anchor);
@@ -309,10 +343,13 @@ assert.deepEqual(
 );
 const root = html.get('/'),
   missing = html.get('/404.html');
+const listingRoutes = new Set([...domainById.keys()].flatMap(id => Object.values(routeMap[id])));
 if (folvora) {
   for (const [path, source] of html) {
     assert(!tags(source, 'link').some(t => /^\/assets\/silver\.css(?:\?|$)/.test(t.href)), path + ' flat theme');
-    if (expected.has(path) || path === '/404.html') {
+    if (listingRoutes.has(path)) {
+      assert(tags(source, 'link').some(tag => tag.rel === 'stylesheet' && tag.href.split('?')[0] === '/assets/domain-inquiry.css'), path + ' listing styles');
+    } else if (expected.has(path) || path === '/404.html') {
       const outlines = tags(source, 'script').filter(tag => tag.src?.split('?')[0] === '/assets/folvora/scroll-outline.js');
       assert.equal(outlines.length, 1, path + ' heading outline script');
       const styles = tags(source, 'link').filter(link => link.rel === 'stylesheet');
@@ -384,11 +421,10 @@ for (const [path, target] of [['/en/projects/', '/en/#work'], ['/fr/projets/', '
   assert.equal(redirectTarget(path), target, path + ' portfolio index');
   assert(!permanentRules.some(rule => rule.pattern.test(path.slice(1) + 'tiling/')), path + ' project detail still reachable');
 }
-for (const directory of Object.values(routes.domains))
-  for (const name of ['morning.ca', 'cleanplus.ca', 'bioline.ca', 'supersafe.ca']) {
-    assert.equal(redirects.get(directory + name + '/'), directory, name + ' legacy listing destination');
-    const nearMatch = (directory + name.replace('.', '-') + '/').slice(1);
-    assert(!permanentRules.some(rule => rule.pattern.test(nearMatch)), name + ' literal hostname match');
+for (const listing of listingRoutes)
+  for (const variant of [listing, listing.slice(0,-1), listing+'index.html']) {
+    assert.equal(redirectTarget(variant), undefined, variant + ' listing preview route');
+    assert(!permanentRules.some(rule => rule.pattern.test(variant.slice(1))), variant + ' listing is not retired on the server');
   }
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
 assert.match(robots, /^User-agent:\s*\*$/m);
@@ -523,6 +559,9 @@ for (const [id, pair] of Object.entries(routeMap)) {
       check(breadcrumb?.['@id'] === url + '#breadcrumb' && pageNode.breadcrumb?.['@id'] === breadcrumb['@id'],
         'page points to its breadcrumb trail');
       const trail = breadcrumb.itemListElement;
+      if (domainById.has(id))
+        assert.deepEqual(trail.map(node => node.item), [absolute(href(lang, 'home')), absolute(href(lang, 'domains')), url],
+          path + ' domain hierarchy');
       check(
         trail?.[0]?.item === absolute(href(lang, 'home')) &&
           trail.at(-1)?.item === url,

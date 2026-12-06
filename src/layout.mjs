@@ -3,6 +3,7 @@ import { esc, menuIcon, wordmarkLetters } from './ui.mjs';
 import { href, locales, isServicePage, serviceSlugs } from './routes.mjs';
 import { projectById } from './content/projects.mjs';
 import { featuredWebsites } from './content/websites.mjs';
+import { domainById } from './content/domains.mjs';
 const labels = {
   en: {
     home: 'Home',
@@ -211,24 +212,27 @@ export function layout(id, lang, page, {
     desc = esc(description),
     nodes = crumbs(id, lang, page.title, page.parentCrumb);
   const graph = pageGraph(id, lang, page, url, pageName, description, nodes);
+  const listing = domainById.has(id);
   const servicePage = isServicePage(id);
   const style = (file) => `<link rel="stylesheet" href="/assets/${file}">`;
-  const pageStyles = [style('site.css')];
+  const pageStyles = [style(listing ? 'domain-inquiry.css?v=domain-inquiry' : 'site.css')];
   if (id === 'home') {
     if (includeDemoStyles) pageStyles.push(style('demo.css'));
-  } else {
+  } else if (!listing) {
     pageStyles.push(style('interior.css'), style('inquiry.css'), style('low-light.css'));
     if (servicePage) pageStyles.push(style('services.css'));
     else {
-      if (id === 'domains') pageStyles.push(style('domain-directory.css?v=streamlined-domains'));
+      if (id === 'domains') pageStyles.push(style('domain-directory.css?v=domain-portfolio'));
       pageStyles.push(style('secondary.css'));
     }
     if (includeSilverStyles) pageStyles.push(style('silver.css'));
     pageStyles.push(style('frame.css'));
     if (projectById.has(id)) pageStyles.push(style('projects.css?v=project-invitation'), style('domain-cards.css'));
   }
-  pageStyles.push(style('footer-legal.css'), style('studio.css'));
-  pageStyles.push(style(id === 'home' ? homeStyle : 'studio-interiors.css'), ...extraStyles.map(style));
+  if (!listing) {
+    pageStyles.push(style('footer-legal.css'), style('studio.css'));
+    pageStyles.push(style(id === 'home' ? homeStyle : 'studio-interiors.css'), ...extraStyles.map(style));
+  }
   const imageURL = new URL(page.socialImage?.path ?? ('/social/' + id + '-' + lang + '.jpg'), config.origin);
   if (socialImageVersion) imageURL.searchParams.set('v', socialImageVersion);
   const imageAlt = page.socialImage?.alt ?? page.title;
@@ -238,6 +242,6 @@ export function layout(id, lang, page, {
 ${['en', 'fr'].map((l) => `<link rel="alternate" hreflang="${locales[l]}" href="${abs(href(l, id))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(href('en', id))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="High Intent"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locales[lang].replace('-', '_')}"><meta property="og:locale:alternate" content="${locales[other].replace('-', '_')}"><meta property="og:image" content="${imageURL}"><meta property="og:image:width" content="${page.socialImage?.width ?? 1200}"><meta property="og:image:height" content="${page.socialImage?.height ?? 630}"><meta property="og:image:alt" content="${esc(imageAlt)} | High Intent"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/brand/bubble.svg?v=flat" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>${pageStyles.join('')}
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script><script type="module" src="/assets/inquiry.js?v=chat-form"></script>${pageScript ? `<script type="module" src="${esc(pageScript)}"></script>` : ''}</head>
-<body data-page="${esc(id)}">${shellHeader(id, lang)}<main id="main" tabindex="-1">${breadcrumbNav(nodes, lang)}${page.html}</main>${footer(id, lang, footerWordmark)}</body></html>\n`;
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script><script type="module" src="/assets/inquiry.js?v=${listing ? 'domain-inquiry' : 'chat-form'}"></script>${pageScript && !listing ? `<script type="module" src="${esc(pageScript)}"></script>` : ''}</head>
+<body data-page="${esc(id)}">${listing ? `<a href="#main" class="skip-link">${labels[lang].skip}</a>` : shellHeader(id, lang)}<main id="main" tabindex="-1">${listing ? '' : breadcrumbNav(nodes, lang)}${page.html}</main>${listing ? '' : footer(id, lang, footerWordmark)}</body></html>\n`;
 }

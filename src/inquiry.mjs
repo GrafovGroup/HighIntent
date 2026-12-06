@@ -41,17 +41,21 @@ const words = {
     followCopy:
       'We’ll look at how buyers find you and what they need to see before they contact sales. Together we’ll identify which part of your brand, website or campaign to work on first.',
     privacyTitle: 'Privacy',
-    privacyUpdated: 'Last updated November 29, 2026',
+    privacyUpdated: 'Last updated December 6, 2026',
     privacySeo: {
-      title: 'Privacy for Project Inquiries',
-      description: 'Learn how High Intent handles project inquiries, where form submissions are processed and how to request access to your personal information.',
+      title: 'Privacy for Project and Domain Inquiries',
+      description: 'Learn how High Intent handles project and domain inquiries, where form submissions are processed and how to request access to your personal information.',
     },
     privacyIntro:
-      'This policy explains how High Intent Inc. handles your personal information when you visit HighIntent.ca, send us a project inquiry or contact us by email.',
+      'This policy explains how High Intent Inc. handles your personal information when you visit HighIntent.ca, ask about a project or domain, or contact us by email.',
     sections: [
       [
         'Requesting a consultation',
         'The form asks for your name, company, email address, what your business offers and the markets you serve. Your phone number, company website and project goals are optional. We use these details to assess your request and reply. Please leave out personal information about your customers.',
+      ],
+      [
+        'Asking about a domain',
+        'The domain inquiry form asks for your first name, last name and email address. You can also include your company, phone number, message and an offer in Canadian dollars. We use this information and the selected domain name to reply to your inquiry.',
       ],
       [
         'Contacting us by email',
@@ -110,17 +114,21 @@ const words = {
     followCopy:
       'Nous verrons comment les acheteurs vous trouvent et ce qu’ils cherchent à savoir avant de joindre votre équipe des ventes. Nous pourrons ensuite déterminer quoi travailler en premier, qu’il s’agisse de votre marque, de votre site ou de vos campagnes.',
     privacyTitle: 'Confidentialité',
-    privacyUpdated: 'Mise à jour le 29 novembre 2026',
+    privacyUpdated: 'Mise à jour le 6 décembre 2026',
     privacySeo: {
-      title: 'Confidentialité des demandes de projet',
-      description: 'Découvrez comment High Intent traite vos demandes de projet, où sont traités les envois du formulaire et comment demander l’accès à vos renseignements personnels.',
+      title: 'Confidentialité des demandes de projet et de domaine',
+      description: 'Découvrez comment High Intent traite les demandes portant sur un projet ou un nom de domaine et comment demander l’accès à vos renseignements personnels.',
     },
     privacyIntro:
-      'Cette politique explique comment High Intent Inc. traite vos renseignements personnels lorsque vous visitez HighIntent.ca, nous présentez un projet ou communiquez avec nous par courriel.',
+      'Cette politique explique comment High Intent Inc. traite vos renseignements personnels lorsque vous visitez HighIntent.ca, nous écrivez au sujet d’un projet ou d’un nom de domaine, ou communiquez avec nous par courriel.',
     sections: [
       [
         'Demandes de consultation',
         'Le formulaire demande votre nom, le nom de votre entreprise, votre adresse courriel, ce que votre entreprise offre et les marchés que vous servez. Votre numéro de téléphone, le site Web de votre entreprise et les objectifs de votre projet sont facultatifs. Ces renseignements nous servent à évaluer votre demande et à vous répondre. Évitez d’inclure des renseignements personnels sur votre clientèle.',
+      ],
+      [
+        'Demandes au sujet d’un nom de domaine',
+        'Le formulaire demande votre prénom, votre nom de famille et votre adresse courriel. Vous pouvez aussi indiquer votre entreprise, votre téléphone, un message ou une offre en dollars canadiens. Nous utilisons ces renseignements et le nom de domaine choisi pour répondre à votre demande.',
       ],
       [
         'Échanges par courriel',
@@ -219,7 +227,7 @@ export function privacyPage(lang, { compact = false } = {}) {
     title: c.privacyTitle,
     description: c.privacySeo.description,
     seo: c.privacySeo,
-    html: `<section class="inquiry-policy"><header class="secondary-hero"><p class="inside-kicker"><time datetime="2026-11-29">${c.privacyUpdated}</time></p><h1>${c.privacyTitle}</h1><p class="inside-deck">${c.privacyIntro}</p></header>
+    html: `<section class="inquiry-policy"><header class="secondary-hero"><p class="inside-kicker"><time datetime="2026-12-06">${c.privacyUpdated}</time></p><h1>${c.privacyTitle}</h1><p class="inside-deck">${c.privacyIntro}</p></header>
       ${sections.map(([title, body, url, label]) => `<section><h2>${title}</h2><p>${body}</p>${url ? `<a href="${escape(url)}">${escape(label)}</a>` : ''}</section>`).join('')}
     </section>`,
   };

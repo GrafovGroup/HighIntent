@@ -1,4 +1,5 @@
 import { projectById } from './content/projects.mjs';
+import { domainById } from './content/domains.mjs';
 
 export const languages = ['en', 'fr'];
 export const locales = { en: 'en-CA', fr: 'fr-CA' };
@@ -34,6 +35,8 @@ export const routes = Object.fromEntries(
   Object.entries(paired).map(([id, [en, fr]]) => [id, { en: '/en/' + en, fr: '/fr/' + fr }]),
 );
 routes.domains = { en: '/domains/', fr: '/fr/domaines/' };
+for (const [id, domain] of domainById)
+  routes[id] = { en: routes.domains.en + domain + '/', fr: routes.domains.fr + domain + '/' };
 for (const [id, { key }] of projectById)
   routes[id] = { en: `/en/projects/${key}/`, fr: `/fr/projets/${key}/` };
 
@@ -67,11 +70,6 @@ export const redirects = new Map(
     oldSectorPaths[lang].map((path) => [`/${lang}/${path}`, href(lang, 'services')]),
   ),
 );
-
-// Preserve published listing URLs independently of the present-day domain portfolio.
-const retiredListings = ['morning.ca', 'cleanplus.ca', 'bioline.ca', 'supersafe.ca'];
-for (const directory of Object.values(routes.domains))
-  for (const name of retiredListings) redirects.set(directory + name + '/', directory);
 
 redirects.set('/en/projects/', href('en', 'home') + '#work');
 redirects.set('/fr/projets/', href('fr', 'home') + '#work');

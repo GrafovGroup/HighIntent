@@ -11,6 +11,8 @@ import { publishedEditorialPages } from '../src/content/detail-data.mjs';
 import { contactPage, privacyPage } from '../src/inquiry.mjs';
 import { termsPage } from '../src/terms.mjs';
 import { domainDirectoryPage } from '../src/domain-directory.mjs';
+import { domainById } from '../src/content/domains.mjs';
+import { domainOfferPage } from '../src/domain-offer.mjs';
 import { projectById } from '../src/content/projects.mjs';
 import { projectPage } from '../src/projects.mjs';
 
@@ -59,6 +61,7 @@ try {
       else if (id === 'privacy') page = privacyPage(lang, { compact: folvora });
       else if (id === 'terms') page = termsPage(lang);
       else if (id === 'domains') page = domainDirectoryPage(lang);
+      else if (domainById.has(id)) page = domainOfferPage(domainById.get(id), lang);
       else if (projectById.has(id)) page = projectPage(projectById.get(id), lang, theme?.projectImageVersion);
       else if (editorial.has(id)) page = editorialTemplate(editorial.get(id), lang);
       else page = detail(id, lang);

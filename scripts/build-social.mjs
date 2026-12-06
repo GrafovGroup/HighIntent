@@ -5,12 +5,14 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { isServicePage, languages, routes } from '../src/routes.mjs';
 import { publishedEditorialPages } from '../src/content/detail-data.mjs';
+import { domainById } from '../src/content/domains.mjs';
 import { wordmarkLetters } from '../src/ui.mjs';
 import { folvora, buildDirectory as builtSite } from './build-target.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = resolve(root, folvora ? 'mockups/folvora/social' : 'public/social');
+const sharedOutput = resolve(root, 'public/social');
 const routeMap = { ...routes };
 for (const entry of publishedEditorialPages()) routeMap[entry.id] = entry.paths;
 const requested = process.argv.slice(2).find(arg => arg !== '--folvora');
@@ -101,6 +103,35 @@ async function renderFolvoraHome(page, html, lang) {
   }, clauses);
 }
 
+async function renderDomainCard(page, html, lang) {
+  await page.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 1200px; height: 630px; overflow: hidden; color: #fafafa; font-family: "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(ellipse 760px 590px at 50% 690px, #151515, #0a0a0a); }
+    header { margin: 0 64px; padding-top: 38px; height: 107px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid #3a3a3a; font-size: 35px; font-weight: 500; }
+    header small { font-size: 21px; color: #c7c7c7; }
+    main { position: absolute; inset: 228px 70px auto; text-align: center; }
+    h1 { width: max-content; margin: 0 auto; font-size: 128px; line-height: 1.12; font-weight: 500; white-space: nowrap; }
+    h1 span { color: #aaa; }
+    p { margin: 8px 0 0; font-size: 32px; line-height: 1.3; color: #d7d7d7; }
+  </style><header><span></span><small>${lang.toUpperCase()}</small></header><main><h1></h1><p></p></main></html>`);
+  await page.evaluate(source => {
+    const listing = new DOMParser().parseFromString(source, 'text/html');
+    const name = listing.querySelector('.listing-hero h1');
+    const cta = listing.querySelector('summary.listing-cta');
+    const mark = listing.querySelector('.listing-wordmark');
+    if (!name?.querySelector('span') || !cta?.textContent || !mark?.textContent)
+      throw new Error('The built listing is missing its domain, inquiry action or wordmark.');
+    document.querySelector('header span').textContent = mark.textContent;
+    const heading = document.querySelector('h1');
+    heading.replaceChildren(...name.childNodes);
+    document.querySelector('p').textContent = cta.textContent;
+    const width = heading.getBoundingClientRect().width;
+    if (width > 1060) heading.style.fontSize = (128 * 1060 / width) + 'px';
+  }, html);
+}
+
 const template = `<!doctype html>
 <meta charset="utf-8">
 <style>
@@ -154,7 +185,7 @@ const browser = await chromium.launch({
 try {
   await mkdir(output, { recursive: true });
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
-  const homePage = folvora && cards.some(([id]) => id === 'home')
+  const focusedPage = cards.some(([id]) => (folvora && id === 'home') || domainById.has(id))
     ? await browser.newPage({ viewport, deviceScaleFactor: 1 }) : null;
   await page.setContent(template);
   await page.evaluate(async () => {
@@ -165,10 +196,12 @@ try {
   for (const [id, paths] of cards) {
     for (const lang of languages) {
       const html = await readFile(resolve(builtSite, paths[lang].slice(1), 'index.html'), 'utf8');
-      const capture = { path: resolve(output, id + '-' + lang + '.jpg'), type: 'jpeg', quality: 87 };
-      if (homePage && id === 'home') {
-        await renderFolvoraHome(homePage, html, lang);
-        await homePage.screenshot(capture);
+      const listing = domainById.has(id);
+      const capture = { path: resolve(listing ? sharedOutput : output, id + '-' + lang + '.jpg'), type: 'jpeg', quality: 87 };
+      if (listing || (folvora && id === 'home')) {
+        if (listing) await renderDomainCard(focusedPage, html, lang);
+        else await renderFolvoraHome(focusedPage, html, lang);
+        await focusedPage.screenshot(capture);
         continue;
       }
       const photo = await page.evaluate(

@@ -6,6 +6,7 @@ The English and French project inquiry forms POST to the owner's [Formspree form
 | --- | --- |
 | Folvora project inquiry | The homepage and contact page ask for a name, email address and project message. Both use the consultation submission type. |
 | Studio consultation | Buyer’s name, company, email, services and markets, plus any goals, phone or website supplied. |
+| Domain inquiry | First name, last name and email are required. Company, phone, message and a CAD offer are optional. Each submission includes the selected domain, language, source page and a domain-specific subject. |
 
 Each submission includes its form type, source page, language and notification subject. The Folvora homepage’s “Let’s chat” link jumps to its own form. Interior chat links open the localized contact page. The Domains page directs brand and acquisition inquiries to that same form.
 
