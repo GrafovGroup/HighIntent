@@ -74,15 +74,23 @@ try {
     : '';
   for (const [from, to] of redirects) {
     const lang = to.startsWith('/fr/') ? 'fr' : 'en';
+    const [targetPath, fragment] = to.split('#');
     const isDomain = to === href(lang, 'domains');
-    const title = isDomain ? (lang === 'fr' ? 'Domaines' : 'Domains') : 'Services';
-    const linkText = isDomain ? title : (lang === 'fr' ? 'Voir nos services' : 'Explore our services');
+    const title = fragment === 'work' ? (lang === 'fr' ? 'Nos réalisations' : 'Selected work')
+      : isDomain ? (lang === 'fr' ? 'Domaines' : 'Domains') : 'Services';
+    const linkText = isDomain || fragment ? title : (lang === 'fr' ? 'Voir nos services' : 'Explore our services');
     await write(
       join(from, 'index.html'),
-      `<!doctype html><html lang="${locales[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | High Intent</title><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${origin + to}">${redirectStyle}</head><body><a href="${to}">${linkText}</a></body></html>\n`,
+      `<!doctype html><html lang="${locales[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | High Intent</title><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${origin + targetPath}">${redirectStyle}</head><body><a href="${to}">${linkText}</a></body></html>\n`,
     );
     const literalPath = from.slice(1, -1).replaceAll('.', '\\.');
-    redirectRules.push(`RewriteRule ^${literalPath}(?:/index\\.html|/)?$ ${to} [R=301,L]`);
+    const pattern = `^${literalPath}(?:/index\\.html|/)?$`;
+    if (fragment) {
+      // Apache otherwise appends an incoming query after the redirect fragment.
+      redirectRules.push('RewriteCond %{QUERY_STRING} !^$',
+        `RewriteRule ${pattern} ${targetPath}?%{QUERY_STRING}#${fragment} [R=301,L,NE]`);
+    }
+    redirectRules.push(`RewriteRule ${pattern} ${to} [R=301,L${fragment ? ',NE' : ''}]`);
   }
   const xml = Object.values(routes).flatMap((pair) =>
     languages.map(

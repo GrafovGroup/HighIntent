@@ -33,7 +33,9 @@ const server = createServer(async (req, res) => {
     }
     const destination = redirectTarget(path);
     if (destination) {
-      res.writeHead(301, { Location: destination + url.search }).end();
+      const target = new URL(destination, url);
+      target.search = url.search;
+      res.writeHead(301, { Location: target.pathname + target.search + target.hash }).end();
       return;
     }
     if (path.split('/').some((s) => s.startsWith('.'))) throw new Error('unavailable');

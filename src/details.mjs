@@ -1,5 +1,5 @@
 import { href } from './routes.mjs';
-import { cta, esc } from './ui.mjs';
+import { cta, esc, linkedCopy } from './ui.mjs';
 import { services, serviceGroups, publishedEditorialPages } from './content/detail-data.mjs';
 
 const labels = {
@@ -224,16 +224,16 @@ function serviceHero(lang, page) {
   </section>`;
 }
 
-function sectionRows(content, rows, id = '') {
+function sectionRows(lang, content, rows, id = '') {
   return `<section class="wrap inside-section inside-columns"${id ? ` id="${id}"` : ''}>
     <div class="inside-section-intro"><h2>${esc(content.heading)}</h2>
-      ${content.body ? `<p>${esc(content.body)}</p>` : ''}</div>
+      ${content.body ? `<p>${linkedCopy(lang, content.body)}</p>` : ''}</div>
     <div class="inside-rows">${rows.join('')}</div>
   </section>`;
 }
 
-function rowsFor(steps) {
-  return steps.map(([title, body]) => `<article><h3>${esc(title)}</h3><p>${esc(body)}</p></article>`);
+function rowsFor(lang, steps) {
+  return steps.map(([title, body]) => `<article><h3>${esc(title)}</h3><p>${linkedCopy(lang, body)}</p></article>`);
 }
 
 function serviceDirectory(lang, page) {
@@ -242,7 +242,7 @@ function serviceDirectory(lang, page) {
       const { title, benefit } = services[id][lang];
       return `<a href="${href(lang, id)}"><h3>${esc(title)}</h3><p>${esc(benefit)}</p></a>`;
     });
-    return sectionRows(page[group], rows);
+    return sectionRows(lang, page[group], rows);
   }).join('');
 }
 
@@ -265,7 +265,7 @@ export function detail(id, lang) {
     ? serviceHero(lang, page)
     : `<section class="inside-hero secondary-hero">${introduction(lang, page)}</section>`;
   const html = `${hero}
-    ${id === 'services' ? serviceDirectory(lang, page) : sectionRows(page, rowsFor(page.steps || page.regions))}${guide ? '\n    ' + sectionRows(guide, [
+    ${id === 'services' ? serviceDirectory(lang, page) : sectionRows(lang, page, rowsFor(lang, page.steps || page.regions))}${guide ? '\n    ' + sectionRows(lang, guide, [
       `<article><p>${esc(guide.guideText)}</p><a href="${href(lang, 'domains')}#domain-value">${esc(guide.guideLabel)}</a></article>`,
     ], 'premium-ca') : ''}
     ${page.example ? examplePanel(lang, page.example) : ''}

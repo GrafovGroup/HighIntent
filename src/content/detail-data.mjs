@@ -26,7 +26,7 @@ export const services = {
         ],
         [
           'Write your positioning statement',
-          'We map the categories buyers already use and decide where your offer belongs. If the familiar labels fall short, we test a new description in buyer conversations. The final statement names the buyer, the alternative and the difference you can prove.',
+          'We map the categories buyers already use and decide where your offer belongs. If the familiar labels fall short, we test a new description in buyer conversations. The final statement names the buyer, the alternative and the difference you can prove. [Ventilators.ca](project-ventilators) directs plant operators to industrial fans and hospital buyers to medical equipment.',
         ],
         [
           'Put the message to work',
@@ -52,7 +52,7 @@ export const services = {
         ],
         [
           'Formuler votre positionnement',
-          'Nous recensons les catégories que vos clients utilisent pour situer votre offre. Si aucune ne convient, nous leur soumettons une nouvelle façon de la décrire. L’énoncé final précise à qui vous vous adressez, quelles options ces acheteurs envisagent et ce qui vous distingue, preuves à l’appui.',
+          'Nous recensons les catégories que vos clients utilisent pour situer votre offre. Si aucune ne convient, nous leur soumettons une nouvelle façon de la décrire. L’énoncé final précise à qui vous vous adressez, quelles options ces acheteurs envisagent et ce qui vous distingue, preuves à l’appui. [Ventilators.ca](project-ventilators) oriente les responsables d’usines vers la ventilation industrielle et les acheteurs hospitaliers vers les appareils médicaux.',
         ],
         [
           'Donner des repères à votre équipe',
@@ -77,7 +77,7 @@ export const services = {
       steps: [
         [
           'Decide what needs its own name',
-          'We lay out your company, product lines and services using the names on your site, quotes and price lists. Together we decide where a distinct brand helps the buyer and where a plain description is easier to use.',
+          'We lay out your company, product lines and services using the names on your site, quotes and price lists. Together we decide where a distinct brand helps the buyer and where a plain description is easier to use. [NiceRack.ca](project-nicerack) pairs a distinctive brand name with familiar product names such as pallet racks and industrial shelving.',
         ],
         [
           'Compare a shortlist in both languages',
@@ -107,7 +107,7 @@ export const services = {
       steps: [
         [
           'Déterminer ce qui mérite un nom distinct',
-          'Nous recensons les noms de votre entreprise, de vos gammes et de vos services tels qu’ils figurent sur votre site, dans vos soumissions et dans vos listes de prix. Ensemble, nous déterminons où une marque distincte aiderait les acheteurs et où un terme descriptif suffirait.',
+          'Nous recensons les noms de votre entreprise, de vos gammes et de vos services tels qu’ils figurent sur votre site, dans vos soumissions et dans vos listes de prix. Ensemble, nous déterminons où une marque distincte aiderait les acheteurs et où un terme descriptif suffirait. [NiceRack.ca](project-nicerack) associe un nom de marque distinctif à des termes de produit familiers, comme « palettiers » et « rayonnages industriels ».',
         ],
         [
           'Comparer les noms dans les deux langues',
@@ -139,7 +139,7 @@ export const services = {
       heading: 'From a shortlist to a domain you control',
       buyingGuide: {
         heading: 'What makes a domain worth pursuing?',
-        body: 'A name like Tiling.ca tells buyers the trade at a glance. A name that is distinctive to your business can travel by word of mouth as your offer grows. Which matters more depends on what you want buyers to remember.',
+        body: 'A name like [Tiling.ca](project-tiling) tells buyers the trade at a glance. A name that is distinctive to your business can travel by word of mouth as your offer grows. Which matters more depends on what you want buyers to remember.',
         guideLabel: 'Explore what gives a domain value',
         guideText: 'Try saying your preferred address and a lower-cost alternative to a customer. Can they spell each one after hearing it once? Their answer can help you decide how much to spend.',
       },
@@ -171,7 +171,7 @@ export const services = {
       heading: 'Du choix du nom au transfert du domaine',
       buyingGuide: {
         heading: 'Qu’est-ce qui justifie le choix d’un domaine?',
-        body: 'Un nom comme Tiling.ca annonce le métier à la clientèle anglophone. Un nom propre à votre entreprise peut se transmettre de bouche à oreille à mesure que votre offre évolue. Le choix dépend de ce que vos clients doivent retenir.',
+        body: 'Un nom comme [Tiling.ca](project-tiling) annonce le métier à la clientèle anglophone. Un nom propre à votre entreprise peut se transmettre de bouche à oreille à mesure que votre offre évolue. Le choix dépend de ce que vos clients doivent retenir.',
         guideLabel: 'Comprendre la valeur d’un nom de domaine',
         guideText: 'Dites à un client l’adresse que vous préférez, puis une option moins chère. Arrive-t-il à écrire chacune après l’avoir entendue une seule fois? Sa réponse peut vous aider à fixer votre budget.',
       },
@@ -211,7 +211,7 @@ export const services = {
         ],
         [
           'Build pages buyers can pass along',
-          'We build or revise pages that explain your capabilities, markets served and scope of work. We use material you approve, such as a project brief, specification sheet or work sample, so a buyer can evaluate your offer with colleagues.',
+          'We build or revise pages that explain your capabilities, markets served and scope of work. We use material you approve, such as a project brief, specification sheet or work sample, so a buyer can evaluate your offer with colleagues. The [DronePatrol.ca project](project-dronepatrol) shows how a property manager can compare roof inspection with construction photography before preparing a brief.',
         ],
         [
           'Bring the details into agreement',
@@ -237,7 +237,7 @@ export const services = {
         ],
         [
           'Créer des pages à partager',
-          'Nous créons ou révisons les pages qui présentent votre savoir-faire, vos marchés et la portée de vos services. Nous utilisons des documents que vous approuvez, comme une fiche de projet, des spécifications ou un exemple de réalisation, pour que l’acheteur puisse examiner votre offre avec ses collègues.',
+          'Nous créons ou révisons les pages qui présentent votre savoir-faire, vos marchés et la portée de vos services. Nous utilisons des documents que vous approuvez, comme une fiche de projet, des spécifications ou un exemple de réalisation, pour que l’acheteur puisse examiner votre offre avec ses collègues. Le [projet DronePatrol.ca](project-dronepatrol) montre comment un gestionnaire immobilier peut comparer l’inspection de toiture et la photographie de chantier avant de rédiger son mandat.',
         ],
         [
           'Harmoniser vos profils',
@@ -266,7 +266,7 @@ export const services = {
         ],
         [
           'Adapt the offer for that region',
-          'We write a page in the buyer’s language that explains what you supply, where you deliver or provide service, and how to get pricing. You review the terminology and any project examples before the page goes live.',
+          'We write a page in the buyer’s language that explains what you supply, where you deliver or provide service, and how to get pricing. You review the terminology and any project examples before the page goes live. The [Superclean.ca project](project-superclean) shows the English and French entry points for buyers looking for commercial cleaning.',
         ],
         [
           'Follow a quote request through to sales',
@@ -292,7 +292,7 @@ export const services = {
         ],
         [
           'Adapter l’offre à la région',
-          'Nous rédigeons une page dans la langue de vos acheteurs. Elle précise ce que vous offrez, votre territoire de livraison ou de service et la façon d’obtenir un prix. Vous validez les termes et les exemples de projets avant la mise en ligne.',
+          'Nous rédigeons une page dans la langue de vos acheteurs. Elle précise ce que vous offrez, votre territoire de livraison ou de service et la façon d’obtenir un prix. Vous validez les termes et les exemples de projets avant la mise en ligne. Le [projet Superclean.ca](project-superclean) présente les points d’entrée en français et en anglais pour les acheteurs de services de nettoyage commercial.',
         ],
         [
           'Vérifier le suivi des demandes de prix',
@@ -321,7 +321,7 @@ export const services = {
         ],
         [
           'Match the search',
-          'We group queries by intent and connect each ad to a relevant page. A pricing search, for example, should lead to a clear explanation of costs or a way to request an estimate.',
+          'We group queries by intent and connect each ad to a relevant page. Consider a search for warehouse beam cleaning. [HighDusting.ca](project-highdusting) shows the surfaces, access requirements and ceiling heights a buyer might need to discuss.',
         ],
         [
           'Adjust with sales feedback',
@@ -347,7 +347,7 @@ export const services = {
         ],
         [
           'Répondre à l’intention de recherche',
-          'Nous regroupons les requêtes par intention et dirigeons chaque annonce vers la page pertinente. Une recherche de prix, par exemple, devrait mener à des renseignements sur les tarifs ou à une demande d’estimation.',
+          'Nous regroupons les requêtes par intention et dirigeons chaque annonce vers la page pertinente. Prenons une recherche sur le nettoyage des poutres d’un entrepôt. [HighDusting.ca](project-highdusting) montre les surfaces, les conditions d’accès et la hauteur sous plafond à préciser.',
         ],
         [
           'Ajuster les campagnes',
@@ -376,7 +376,7 @@ export const services = {
         ],
         [
           'Publish answers you can support',
-          'We build or improve pages about the offer, its scope and the trade-offs buyers face. We use your documented experience and cite the original source where a claim needs evidence.',
+          'We build or improve pages about the offer, its scope and the trade-offs buyers face. We use your documented experience and cite the original source where a claim needs evidence. [BestSauna.ca](project-bestsauna) answers a common buying question by comparing equipment delivery, kit assembly and managed installation.',
         ],
         [
           'Follow the next step',
@@ -402,7 +402,7 @@ export const services = {
         ],
         [
           'Publier des réponses étayées',
-          'Nous améliorons les pages qui présentent votre offre, sa portée et les choix qui s’offrent à l’acheteur. Nous nous appuyons sur votre expérience documentée et citons les sources pertinentes.',
+          'Nous améliorons les pages qui présentent votre offre, sa portée et les choix qui s’offrent à l’acheteur. Nous nous appuyons sur votre expérience documentée et citons les sources pertinentes. [BestSauna.ca](project-bestsauna) répond à une question d’achat concrète en comparant la livraison, l’assemblage de la trousse et la prise en charge de l’installation.',
         ],
         [
           'Suivre le parcours',
@@ -431,7 +431,7 @@ export const services = {
         ],
         [
           'Choose the right action',
-          'A buyer comparing options may want a consultation. Someone ready to proceed may want pricing. We build the page around the action that fits your sales process.',
+          'A buyer comparing options may want a consultation. Someone ready to proceed may want pricing. We build the page around the action that fits your sales process. The [Turfy.ca project](project-turfy) shows how an area calculator helps a buyer put a quantity on a turf request.',
         ],
         [
           'Improve the response',
@@ -457,7 +457,7 @@ export const services = {
         ],
         [
           'Choisir l’action utile',
-          'Une personne qui compare les options peut vouloir une consultation. Une autre, prête à acheter, peut souhaiter un prix. Nous adaptons la page à votre processus de vente.',
+          'Une personne qui compare les options peut vouloir une consultation. Une autre, prête à acheter, peut souhaiter un prix. Nous adaptons la page à votre processus de vente. Le [projet Turfy.ca](project-turfy) montre comment un calculateur de superficie aide l’acheteur à préciser la quantité de gazon synthétique à chiffrer.',
         ],
         [
           'Améliorer les résultats',
@@ -482,7 +482,7 @@ export const services = {
       steps: [
         [
           'Define a qualified inquiry',
-          'We agree on which needs, markets and buying timelines your team can serve. We ask for the details that help someone decide how to respond.',
+          'We agree on which needs, markets and buying timelines your team can serve. We ask for the details that help someone decide how to respond. [Waving.ca](project-waving) collects the products, quantities, city and event date in a single quote request.',
         ],
         [
           'Assign and follow up',
@@ -508,7 +508,7 @@ export const services = {
       steps: [
         [
           'Définir une demande qualifiée',
-          'Nous précisons les besoins, les marchés et les délais que votre équipe peut prendre en charge. Les questions du formulaire servent à décider comment répondre.',
+          'Nous précisons les besoins, les marchés et les délais que votre équipe peut prendre en charge. Les questions du formulaire servent à décider comment répondre. [Waving.ca](project-waving) réunit les produits, les quantités, la ville et l’échéance dans une seule demande de prix.',
         ],
         [
           'Attribuer le suivi',
@@ -537,7 +537,7 @@ export const services = {
       steps: [
         [
           'Follow the buying cycle',
-          'We reconcile unique inquiries with sales-accepted opportunities, proposals and outcomes. Pending decisions stay open so longer buying cycles are visible.',
+          'We reconcile unique inquiries with sales-accepted opportunities, proposals and outcomes. Pending decisions stay open so longer buying cycles are visible. In the [CanPave.ca project](project-canpave), one request can cover several properties. For a campaign with that buying pattern, count the inquiry once and track each quoted site separately.',
         ],
         [
           'Separate spend and value',
@@ -567,7 +567,7 @@ export const services = {
       steps: [
         [
           'Suivre le cycle d’achat',
-          'Nous rapprochons les demandes uniques des occasions retenues, des propositions et des résultats. Les décisions en attente restent ouvertes pour tenir compte des cycles de vente plus longs.',
+          'Nous rapprochons les demandes uniques des occasions retenues, des propositions et des résultats. Les décisions en attente restent ouvertes pour tenir compte des cycles de vente plus longs. Dans le [projet CanPave.ca](project-canpave), une demande peut porter sur plusieurs propriétés. Pour une campagne qui suit ce parcours, on compte la demande une fois et on suit chaque site visé par une soumission.',
         ],
         [
           'Distinguer les dépenses et les ventes',

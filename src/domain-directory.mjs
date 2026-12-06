@@ -10,8 +10,8 @@ const copy = {
       description: 'We help B2B companies define their brand, choose a name buyers will remember and acquire the right domain for launch.',
     },
     intro: 'We help you build a category-defining brand. We start with what you want buyers to know you for, then help you choose a name and secure the web address that makes it easy to find you.',
-    guideTitle: 'From brand strategy to a web address',
-    guideIntro: 'The right address might name your category or carry a distinctive brand name. We look at how your customers search, how they recommend a supplier and what they’ll remember when they need you again.',
+    guideTitle: 'When is a category-defining domain worth the premium?',
+    guideIntro: 'A domain that names your category can justify a higher price if buyers recognize what you offer at a glance and can spell the name after hearing it once. We test it in English and French against a lower-cost alternative before you set a budget.',
     steps: [
       ['Define your place in the market', 'We talk through the buyers you serve, the alternatives they consider and the reason they choose you. That gives us a brief for naming the brand.'],
       ['Test the shortlist', 'We say each name aloud and ask what a buyer would expect to find there. Then we check spelling, English and French usage, and which domain options fit your budget.'],
@@ -29,8 +29,8 @@ const copy = {
       description: 'Nous aidons les entreprises B2B à bâtir une marque de référence, à choisir un nom que les acheteurs retiendront et à obtenir le bon domaine pour le lancement.',
     },
     intro: 'Nous vous aidons à bâtir une marque de référence dans votre secteur. Nous partons de ce que vos clients devraient retenir de vous pour choisir un nom et obtenir une adresse Web où ils vous retrouveront facilement.',
-    guideTitle: 'De la stratégie de marque à l’adresse Web',
-    guideIntro: 'L’adresse peut reprendre le nom de votre métier ou celui de votre marque. Pour la choisir, nous regardons comment vos clients cherchent un fournisseur, le recommandent à un collègue et le retrouvent pour leur prochaine commande.',
+    guideTitle: 'Quand vaut-il la peine de payer plus cher pour un nom de domaine?',
+    guideIntro: 'Un domaine qui porte le nom de votre catégorie peut justifier un prix plus élevé si les acheteurs comprennent votre offre au premier regard et savent écrire le nom après l’avoir entendu une seule fois. Nous le comparons à une option moins chère, en français et en anglais, avant que vous fixiez votre budget.',
     steps: [
       ['Préciser votre place sur le marché', 'Nous examinons votre clientèle, les autres fournisseurs qu’elle envisage et ce qui lui fait choisir votre entreprise. Ces réponses guident la recherche du nom.'],
       ['Mettre les noms à l’essai', 'Nous prononçons chaque nom à voix haute et demandons ce qu’un acheteur s’attendrait à y trouver. Nous examinons aussi l’orthographe, l’usage en français et en anglais et les domaines qui respectent votre budget.'],

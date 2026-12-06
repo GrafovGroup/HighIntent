@@ -5,7 +5,7 @@ import { buildDirectory as dist, folvora } from './build-target.mjs';
 import { config } from '../src/config.mjs';
 import { routes, languages, locales, serviceSlugs, redirects, redirectTarget, href } from '../src/routes.mjs';
 import { publishedEditorialPages, services } from '../src/content/detail-data.mjs';
-import { chatLabels, esc } from '../src/ui.mjs';
+import { chatLabels, esc, linkedCopy } from '../src/ui.mjs';
 import { projectById } from '../src/content/projects.mjs';
 
 const site = config.origin;
@@ -34,6 +34,10 @@ function linksWithText(source) {
     ...attrs(attributes),
     text: body.replace(/<[^>]+>/g, '').trim(),
   }));
+}
+function paragraphLinks(source) {
+  const main = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  return [...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].flatMap(([, body]) => linksWithText(body));
 }
 function navigationBody(source, className, expectedHeading) {
   const groups = [...source.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/gi)]
@@ -241,7 +245,7 @@ function checkPortfolio(source, id, lang, path) {
   assert(invitation, path + ' project invitation');
   const [, opening, body] = invitation;
   const lastDetail = project.profile[lang].details.at(-1);
-  const breakdownEnd = main.indexOf(lastDetail ? esc(lastDetail[1]) : 'id="project-details"');
+  const breakdownEnd = main.indexOf(lastDetail ? linkedCopy(lang, lastDetail[1]) : 'id="project-details"');
   assert(breakdownEnd >= 0 && breakdownEnd < invitation.index && invitation.index < main.indexOf(navigation),
     path + ' invitation follows the breakdown and precedes project navigation');
   assert.equal(attrs(opening)['aria-labelledby'], 'project-invitation-title', path + ' invitation label');
@@ -270,8 +274,9 @@ function checkPortfolio(source, id, lang, path) {
     '/images/projects/' + project.key + '-photo.webp' + imageSuffix,
   ], path + ' localized screenshot and project photo');
   const profile = project.profile[lang];
-  for (const passage of [profile.intro, ...profile.details.flat()])
-    assert(main.includes(esc(passage)), path + ' project breakdown');
+  assert(main.includes(esc(profile.intro)), path + ' project introduction');
+  for (const [heading, body] of profile.details)
+    assert(main.includes(esc(heading)) && main.includes(linkedCopy(lang, body)), path + ' project breakdown');
 }
 
 function checkDirectoryLinks(source, id, lang, path) {
@@ -334,12 +339,16 @@ for (const source of [root, missing]) {
 const apache = await readFile(join(dist, '.htaccess'), 'utf8');
 assert.match(apache, /^DirectoryIndex\s+index\.html$/m);
 assert.match(apache, /^ErrorDocument\s+404\s+\/404\.html$/m);
-const permanentRules = [...apache.matchAll(/^RewriteRule (\S+) (\S+) \[R=301,L\]$/gm)]
-  .map(([, pattern, target]) => ({ pattern: new RegExp(pattern), target }));
+const permanentRules = [...apache.matchAll(/^(RewriteCond %\{QUERY_STRING\} !\^\$\n)?RewriteRule (\S+) (\/\S+) \[R=301,L(,NE)?\]$/gm)]
+  .map(([, queryOnly, pattern, target, noescape]) => ({
+    queryOnly: Boolean(queryOnly), pattern: new RegExp(pattern), target, noescape: Boolean(noescape),
+  }));
 for (const [path, target] of redirects) {
   const source = html.get(path);
   const lang = target.startsWith('/fr/') ? 'fr' : 'en';
-  assert(expected.has(target), 'Redirect target missing: ' + target);
+  const [targetPath, fragment] = target.split('#');
+  assert(expected.has(targetPath), 'Redirect target missing: ' + targetPath);
+  if (fragment) assert(targets.get(targetPath).has(fragment), 'Redirect anchor missing: ' + target);
   assert.equal(tags(source, 'html')[0]?.lang, locales[lang], path + ' redirect language');
   assert.equal(tags(source, 'form').length, 0, path + ' redirect must not accept offers');
   assert(
@@ -353,7 +362,7 @@ for (const [path, target] of redirects) {
     path + ' redirect page indexing',
   );
   assert(
-    tags(source, 'link').some((tag) => tag.rel === 'canonical' && tag.href === absolute(target)),
+    tags(source, 'link').some((tag) => tag.rel === 'canonical' && tag.href === absolute(targetPath)),
     path + ' redirect canonical',
   );
   assert(
@@ -363,8 +372,17 @@ for (const [path, target] of redirects) {
   for (const variant of [path, path.slice(0, -1), path + 'index.html']) {
     assert.equal(redirectTarget(variant), target, variant + ' preview redirect');
     const matches = permanentRules.filter(rule => rule.pattern.test(variant.slice(1)));
-    assert.deepEqual(matches.map(rule => rule.target), [target], variant + ' permanent server redirect');
+    assert.deepEqual(matches.filter(rule => !rule.queryOnly).map(rule => rule.target), [target], variant + ' permanent server redirect');
+    if (fragment) {
+      assert(matches.every(rule => rule.noescape), variant + ' literal fragment in Location');
+      assert(matches[0].queryOnly && matches[0].target === targetPath + '?%{QUERY_STRING}#' + fragment,
+        variant + ' query before fragment');
+    }
   }
+}
+for (const [path, target] of [['/en/projects/', '/en/#work'], ['/fr/projets/', '/fr/#work']]) {
+  assert.equal(redirectTarget(path), target, path + ' portfolio index');
+  assert(!permanentRules.some(rule => rule.pattern.test(path.slice(1) + 'tiling/')), path + ' project detail still reachable');
 }
 for (const directory of Object.values(routes.domains))
   for (const name of ['morning.ca', 'cleanplus.ca', 'bioline.ca', 'supersafe.ca']) {
@@ -491,6 +509,11 @@ for (const [id, pair] of Object.entries(routeMap)) {
       );
     }
     if (Object.hasOwn(serviceSlugs, id)) {
+      const projectPaths = new Set([...projectById.keys()].map(project => href(lang, project)));
+      const examples = paragraphLinks(source).filter(link => projectPaths.has(link.href));
+      check(examples.length > 0, 'localized project example in service copy');
+      for (const example of examples)
+        check(paragraphLinks(html.get(example.href)).some(link => link.href === path), 'project example links back to this service');
       const seo = services[id][lang].seo;
       check(seo?.title && title === esc(seo.title + ' | High Intent'), 'localized service SEO title');
       check(seo?.description && metadata.description === esc(seo.description), 'localized service meta description');

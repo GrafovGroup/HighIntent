@@ -1,5 +1,5 @@
 import { href } from './routes.mjs';
-import { cta, esc } from './ui.mjs';
+import { cta, esc, linkedCopy } from './ui.mjs';
 import { projectById, projectIdForSite } from './content/projects.mjs';
 
 export function domainType(name) {
@@ -66,7 +66,7 @@ export function projectPage(project, lang, imageVersion = '') {
     ? `Capture de la page d’accueil de ${site.name} en ${siteLang === 'fr' ? 'français' : 'anglais'}.`
     : `Screenshot of the English homepage of ${site.name}.`;
   const rows = content.details.map(([heading, body]) =>
-    `<section class="project-note"><h3>${esc(heading)}</h3><p>${esc(body)}</p></section>`
+    `<section class="project-note"><h3>${esc(heading)}</h3><p>${linkedCopy(lang, body)}</p></section>`
   ).join('');
   const html = `<article class="project-story wrap" aria-labelledby="project-name">
     <header class="project-heading">
@@ -102,7 +102,7 @@ export function projectPage(project, lang, imageVersion = '') {
     title: site.name,
     parentCrumb: { name: t.all, path: portfolio },
     description: content.intro,
-    seo: { title: lang === 'en' ? `${site.name} Project` : `Projet ${site.name}` },
+    seo: { title: `${site.name} · ${content.searchLabel ?? content.sector}` },
     html,
   };
 }

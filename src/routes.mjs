@@ -73,6 +73,9 @@ const retiredListings = ['morning.ca', 'cleanplus.ca', 'bioline.ca', 'supersafe.
 for (const directory of Object.values(routes.domains))
   for (const name of retiredListings) redirects.set(directory + name + '/', directory);
 
+redirects.set('/en/projects/', href('en', 'home') + '#work');
+redirects.set('/fr/projets/', href('fr', 'home') + '#work');
+
 export function redirectTarget(pathname) {
   const path = pathname.replace(/\/index\.html$/, '/');
   return redirects.get(path.endsWith('/') ? path : path + '/');

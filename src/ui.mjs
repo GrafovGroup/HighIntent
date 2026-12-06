@@ -4,6 +4,11 @@ export const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
+// Editorial paragraphs may link a phrase to a site route with [label](route-id).
+export function linkedCopy(lang, text) {
+  return esc(text).replace(/\[([^\]\n]+)\]\(([a-z0-9-]+)\)/g,
+    (_, label, id) => `<a href="${esc(href(lang, id))}">${label}</a>`);
+}
 export function wordmarkLetters(name) {
   return esc(name).replace(/(^|\s)(\p{L})/gu, '$1<span class="wordmark-initial">$2</span>');
 }
