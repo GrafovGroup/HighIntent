@@ -109,24 +109,24 @@ async function renderDomainCard(page, html, lang) {
     body { margin: 0; width: 1200px; height: 630px; overflow: hidden; color: #fafafa; font-family: "Helvetica Neue", Arial, sans-serif;
       background: radial-gradient(ellipse 760px 590px at 50% 690px, #151515, #0a0a0a); }
     header { margin: 0 64px; padding-top: 38px; height: 107px; display: flex; align-items: center;
-      justify-content: space-between; border-bottom: 1px solid #3a3a3a; font-size: 35px; font-weight: 500; }
+      justify-content: space-between; border-bottom: 1px solid #3a3a3a; font-weight: 500; }
+    header img { width: 52px; height: 52px; }
     header small { font-size: 21px; color: #c7c7c7; }
     main { position: absolute; inset: 228px 70px auto; text-align: center; }
     h1 { width: max-content; margin: 0 auto; font-size: 128px; line-height: 1.12; font-weight: 500; white-space: nowrap; }
     h1 span { color: #aaa; }
     p { margin: 8px 0 0; font-size: 32px; line-height: 1.3; color: #d7d7d7; }
-  </style><header><span></span><small>${lang.toUpperCase()}</small></header><main><h1></h1><p></p></main></html>`);
-  await page.evaluate(source => {
+  </style><header><img alt="High Intent" src="${emblem}"><small>${lang.toUpperCase()}</small></header><main><h1></h1><p></p></main></html>`);
+  await page.evaluate(async source => {
     const listing = new DOMParser().parseFromString(source, 'text/html');
     const name = listing.querySelector('.listing-hero h1');
-    const cta = listing.querySelector('summary.listing-cta');
-    const mark = listing.querySelector('.listing-wordmark');
-    if (!name?.querySelector('span') || !cta?.textContent || !mark?.textContent)
-      throw new Error('The built listing is missing its domain, inquiry action or wordmark.');
-    document.querySelector('header span').textContent = mark.textContent;
+    const formHeading = listing.querySelector('form [data-inquiry-heading]')?.textContent.trim();
+    if (!name?.querySelector('span') || !formHeading)
+      throw new Error('The built listing is missing its domain name or inquiry form heading.');
+    await document.querySelector('header img').decode();
     const heading = document.querySelector('h1');
     heading.replaceChildren(...name.childNodes);
-    document.querySelector('p').textContent = cta.textContent;
+    document.querySelector('p').textContent = formHeading;
     const width = heading.getBoundingClientRect().width;
     if (width > 1060) heading.style.fontSize = (128 * 1060 / width) + 'px';
   }, html);

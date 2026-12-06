@@ -298,16 +298,22 @@ function checkDirectoryLinks(source, id, lang, path) {
   const directory = href(lang, 'domains');
   const listingPaths = [...domainById].map(([key, domain]) => [href(lang, key), domainDisplayName(domain)]);
   if (domainById.has(id)) {
-    assert.equal(source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g,'').trim(),
-      domainDisplayName(domainById.get(id)), path + ' domain name heading');
-    const portfolio = linksWithText(navigationBody(source, 'listing-portfolio'));
-    assert.deepEqual(portfolio.map(link => [link.href, link.text]), listingPaths, path + ' localized listing choices');
-    assert.deepEqual(portfolio.filter(link => link['aria-current'] === 'page').map(link => link.href),
-      [path], path + ' current domain');
-    const inquiry = source.match(/<details\b([^>]*)>([\s\S]*?)<\/details>/gi)?.find(item => tags(item, 'form').length);
-    assert(inquiry && tags(inquiry, 'summary').length === 1, path + ' inquiry opens without JavaScript');
+    const heading = source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+    assert.equal(heading?.[1].replace(/<[^>]+>/g, '').trim(), domainDisplayName(domainById.get(id)), path + ' domain name heading');
+    assert(source.indexOf('<form') > heading.index, path + ' contact form below the domain name');
+    assert.equal(tags(source, 'details').length, 0, path + ' form available on arrival');
+    const header = source.match(/<header\b[^>]*>([\s\S]*?)<\/header>/i)?.[1] ?? '';
+    const home = [...header.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].find(([, attributes]) => attrs(attributes).href === href(lang, 'home'));
+    assert(home, path + ' header link to agency home');
+    const [image] = tags(home[2], 'img');
+    assert.equal(image?.src.split('?')[0], '/brand/bubble.svg', path + ' header logo');
+    assert(attrs(home[1])['aria-label']?.trim() || image.alt?.trim(), path + ' accessible logo link');
+    const otherListings = new Set([...domainById.keys()].filter(key => key !== id).flatMap(key => Object.values(routeMap[key])));
+    assert(!tags(source, 'a').some(link => {
+      const url = new URL(link.href, absolute(path));
+      return url.origin === site && otherListings.has(url.pathname);
+    }), path + ' no links to other domain listings');
     assert(!tags(source, 'nav').some(tag => tag.class === 'main-nav'), path + ' standalone listing header');
-    assert(linksWithText(source).some(link => link.href === href(lang, 'home')), path + ' link to agency home');
     return;
   }
   const label = lang === 'en' ? 'Domains' : 'Domaines';
@@ -510,8 +516,9 @@ for (const [id, pair] of Object.entries(routeMap)) {
     );
     const imageUrl = new URL(metadata['og:image']);
     check(imageUrl.origin === site && !imageUrl.hash, 'social image origin');
-    const shareVersion = { home: 'active-buyers-caps', services: 'brand-strategy', contact: 'lets-talk', domains: 'brand-domains', 'domain-acquisition': 'brand-domains' }[id] ?? 'monochrome';
-    check(imageUrl.search === (folvora ? '?v=' + shareVersion : ''), 'social image version');
+    const folvoraVersion = { home: 'active-buyers-caps', services: 'brand-strategy', contact: 'lets-talk', domains: 'brand-domains', 'domain-acquisition': 'brand-domains' }[id] ?? 'monochrome';
+    const shareVersion = domainById.has(id) ? 'domain-contact' : folvora && folvoraVersion;
+    check(imageUrl.search === (shareVersion ? '?v=' + shareVersion : ''), 'social image version');
     check(!imageUrl.pathname.startsWith('/social/domain-offers-'), 'retired offer image used for sharing');
     useUnique(socialSet, imageUrl.href, 'social image URL');
     const imagePath = await asset(imageUrl.pathname);

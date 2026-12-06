@@ -215,7 +215,7 @@ export function layout(id, lang, page, {
   const listing = domainById.has(id);
   const servicePage = isServicePage(id);
   const style = (file) => `<link rel="stylesheet" href="/assets/${file}">`;
-  const pageStyles = [style(listing ? 'domain-inquiry.css?v=square-buttons' : 'site.css')];
+  const pageStyles = [style(listing ? 'domain-inquiry.css?v=domain-contact' : 'site.css')];
   if (id === 'home') {
     if (includeDemoStyles) pageStyles.push(style('demo.css'));
   } else if (!listing) {
@@ -234,7 +234,7 @@ export function layout(id, lang, page, {
     pageStyles.push(style(id === 'home' ? homeStyle : 'studio-interiors.css'), ...extraStyles.map(style));
   }
   const imageURL = new URL(page.socialImage?.path ?? ('/social/' + id + '-' + lang + '.jpg'), config.origin);
-  if (socialImageVersion) imageURL.searchParams.set('v', socialImageVersion);
+  if (listing || socialImageVersion) imageURL.searchParams.set('v', listing ? 'domain-contact' : socialImageVersion);
   const imageAlt = page.socialImage?.alt ?? page.title;
   return `<!doctype html>
 <html lang="${locales[lang]}"${config.analyticsEnabled ? ' data-analytics="enabled"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

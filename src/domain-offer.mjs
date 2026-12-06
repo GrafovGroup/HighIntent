@@ -1,13 +1,12 @@
 import { config } from './config.mjs';
-import { domainDisplayName, domainsForSale } from './content/domains.mjs';
+import { domainDisplayName } from './content/domains.mjs';
 import { href, locales } from './routes.mjs';
 import { esc } from './ui.mjs';
 import { domainOfferAmountPattern } from '../public/assets/inquiry.js';
 
 const text = {
   en: {
-    language: 'Language', home: 'High Intent home', domains: 'Domains', portfolio: 'Domain portfolio',
-    hero: 'Contact High Intent for pricing and availability.', inquire: 'Inquire about this domain',
+    language: 'Language', home: 'High Intent home', domains: 'Domains', inquire: 'Inquire about this domain',
     heading: name => 'Inquiry about ' + name, seoTitle: name => name + ' Domain Inquiry',
     description: name => `Ask High Intent about pricing and availability for ${name}. Send a question or include an offer in Canadian dollars.`,
     intro: 'Your name and email are enough to ask about pricing or availability.',
@@ -17,8 +16,7 @@ const text = {
     send: 'Send inquiry', privacy: 'Privacy policy', emailInstead: 'Email High Intent',
   },
   fr: {
-    language: 'Langue', home: 'Accueil de High Intent', domains: 'Noms de domaine', portfolio: 'Noms de domaine',
-    hero: 'Écrivez à High Intent pour connaître le prix et la disponibilité.', inquire: 'Demander des renseignements',
+    language: 'Langue', home: 'Accueil de High Intent', domains: 'Noms de domaine', inquire: 'Demander des renseignements',
     heading: name => 'Demande au sujet de ' + name, seoTitle: name => name + ' · Demande de renseignements',
     description: name => `Renseignez-vous auprès de High Intent sur le prix et la disponibilité de ${name}. Posez une question ou faites une offre en dollars canadiens.`,
     intro: 'Votre nom et votre courriel suffisent pour demander le prix ou vérifier la disponibilité.',
@@ -38,7 +36,7 @@ function inquiryForm(domain, lang) {
   const name = domainDisplayName(domain);
   const subject = c.heading(name);
   const source = config.origin + href(lang, 'domain-' + domain);
-  return `<form class="listing-form" method="post" action="${esc(config.formEndpoint)}" data-inquiry="domain" data-lang="${lang}" aria-labelledby="inquiry-heading">
+  return `<form id="make-offer" class="listing-form" method="post" action="${esc(config.formEndpoint)}" data-inquiry="domain" data-lang="${lang}" aria-labelledby="inquiry-heading">
     <input type="hidden" name="form_type" value="domain_inquiry">
     <input type="hidden" name="subject" value="${esc(subject)}">
     <input type="hidden" name="source" value="${esc(source)}">
@@ -47,7 +45,7 @@ function inquiryForm(domain, lang) {
     <input type="hidden" name="_language" value="${lang}">
     <input type="hidden" name="locale" value="${locales[lang]}">
     <div hidden><input name="_gotcha" autocomplete="off" tabindex="-1"></div>
-    <h2 id="inquiry-heading" data-inquiry-heading>${esc(subject)}</h2>
+    <h2 id="inquiry-heading" data-inquiry-heading>${c.inquire}</h2>
     <div data-inquiry-content>
       <p class="listing-intro">${c.intro}</p>
       <div class="listing-fields">
@@ -76,29 +74,19 @@ export function domainOfferPage(domain, lang) {
     return lang === key ? `<span lang="${locales[key]}" aria-current="true">${label}</span>`
       : `<a href="${href(key, id)}" lang="${locales[key]}" hreflang="${locales[key]}" aria-label="${key === 'en' ? 'English' : 'Français'}">${label}</a>`;
   }).join('<span aria-hidden="true">/</span>');
-  const cards = domainsForSale.map(item =>
-    `<a href="${href(lang, 'domain-' + item)}"${item === domain ? ' aria-current="page"' : ''}>${esc(domainDisplayName(item))}</a>`
-  );
   return {
     title: name,
     description: c.description(name),
     seo: { title: c.seoTitle(name) },
     parentCrumb: { name: c.domains, path: href(lang, 'domains') },
     html: `<div class="listing-page">
-      <header class="listing-top"><a class="listing-wordmark" href="${href(lang, 'home')}" aria-label="${c.home}">high intent</a>
+      <header class="listing-top"><a class="listing-logo" href="${href(lang, 'home')}" aria-label="${c.home}"><img src="/brand/bubble.svg?v=flat" width="48" height="48" alt=""></a>
         <nav class="listing-language locale" aria-label="${c.language}">${localeLinks}</nav>
       </header>
-      <section class="listing-hero" aria-labelledby="domain-name">
+      <div class="listing-hero">
         <h1 id="domain-name" dir="ltr">${esc(name.slice(0, dot))}<span>${esc(name.slice(dot))}</span></h1>
-        <p class="listing-lede">${c.hero}</p>
-        <details id="make-offer"><summary class="listing-cta">${c.inquire}</summary>
-          ${inquiryForm(domain, lang)}
-        </details>
-      </section>
-      <nav class="listing-portfolio" aria-labelledby="listing-portfolio-heading">
-        <h2 id="listing-portfolio-heading">${c.portfolio}</h2>
-        <div class="listing-cards">${cards.join('')}</div>
-      </nav>
+      </div>
+      ${inquiryForm(domain, lang)}
     </div>`,
   };
 }
