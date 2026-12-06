@@ -14,6 +14,7 @@ for (const record of publishedEditorialPages()) routeMap[record.id] = record.pat
 const expected = new Set(Object.values(routeMap).flatMap((pair) => Object.values(pair)));
 const html = new Map();
 const targets = new Map();
+const relatedDestinations = new Set();
 const titleSet = new Set(),
   descriptionSet = new Set(),
   socialSet = new Set();
@@ -35,11 +36,18 @@ function linksWithText(source) {
     text: body.replace(/<[^>]+>/g, '').trim(),
   }));
 }
-function navigationLinks(source, className) {
+function navigationLinks(source, className, expectedHeading) {
   const groups = [...source.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/gi)]
     .filter(([, attributes]) => attrs(attributes).class?.split(/\s+/).includes(className));
   assert.equal(groups.length, 1, 'Missing or duplicate navigation: ' + className);
-  return linksWithText(groups[0][2]);
+  const [, opening, body] = groups[0];
+  if (expectedHeading) {
+    const heading = body.match(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/i);
+    assert(heading && attrs(heading[1]).id, className + ' navigation heading');
+    assert.equal(attrs(opening)['aria-labelledby'], attrs(heading[1]).id, className + ' accessible navigation label');
+    assert.equal(heading[2].replace(/<[^>]+>/g, '').trim(), expectedHeading, className + ' localized heading');
+  }
+  return linksWithText(body);
 }
 function alternateTags(source, name = 'link') {
   const matched = tags(source, name).filter((tag) => tag.rel === 'alternate');
@@ -226,10 +234,22 @@ function checkPortfolio(source, id, lang, path) {
     assert(visit.hreflang === 'en' && visit.text.endsWith('(en anglais)'), path + ' external site language');
     assert(main.includes('Page d’accueil en anglais'), path + ' English screenshot caption');
   }
-  const returnLinks = navigationLinks(main, 'project-return');
-  assert.equal(returnLinks.length, 1, path + ' single project return link');
-  assert.equal(returnLinks[0].href, href(lang, 'home') + '#brand-cards', path + ' return to portfolio');
-  assert.equal(returnLinks[0].text, lang === 'fr' ? 'Tous les projets' : 'All projects', path + ' portfolio link label');
+  const related = projectById.size > 1
+    ? navigationLinks(main, 'project-related', lang === 'fr' ? 'Découvrir d’autres projets' : 'Explore more projects')
+    : navigationLinks(main, 'project-return');
+  const gallery = href(lang, 'home') + '#brand-cards';
+  assert.deepEqual(related.filter(link => link.href === gallery).map(link => link.text),
+    [lang === 'fr' ? 'Tous les projets' : 'All projects'], path + ' localized gallery link');
+  const choices = related.filter(link => link.href !== gallery);
+  assert.equal(choices.length, Math.min(4, projectById.size - 1), path + ' number of other project cards');
+  assert.equal(new Set(choices.map(link => link.href)).size, choices.length, path + ' distinct project cards');
+  const otherProjects = new Map([...projectById].filter(([otherId]) => otherId !== id)
+    .map(([otherId, other]) => [href(lang, otherId), esc(other.site.name)]));
+  for (const choice of choices) {
+    assert(otherProjects.has(choice.href), path + ' card must open another project in ' + lang + ': ' + choice.href);
+    assert.equal(choice.text, otherProjects.get(choice.href), path + ' domain name on ' + choice.href);
+    relatedDestinations.add(choice.href);
+  }
   const imageSuffix = folvora ? '?v=original-color' : '';
   assert.deepEqual(tags(main, 'img').map(t => t.src), [
     '/images/projects/' + project.key + '-' + siteLang + '.webp' + imageSuffix,
@@ -470,6 +490,11 @@ for (const [id, pair] of Object.entries(routeMap)) {
       );
     }
   }
+}
+
+if (projectById.size > 1) {
+  const projectPaths = [...projectById.keys()].flatMap(id => languages.map(lang => href(lang, id)));
+  assert.deepEqual(relatedDestinations, new Set(projectPaths), 'Every project is offered from another project in each language');
 }
 
 for (const [path, source] of html) {

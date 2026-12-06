@@ -164,6 +164,63 @@
 .project-note h3 { margin: 0; font: 540 1.12rem/1.25 var(--sans); letter-spacing: -.023em; }
 .project-note p { max-width: 58ch; margin-top: .45rem; color: var(--muted); font-size: .99rem; line-height: 1.55; }
 
+.project-related {
+  margin-top: clamp(3rem, 6vw, 6rem);
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+.project-related-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  margin-bottom: clamp(1rem, 2.5vw, 2rem);
+}
+.project-related-heading h2 {
+  font: 520 clamp(2rem, 3.6vw, 3.75rem)/1.06 var(--sans);
+  letter-spacing: -.06em;
+}
+.related-project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.1vw, 1.125rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.related-project-grid > li { container-type: inline-size; }
+.related-project-grid .work-card {
+  display: grid;
+  place-items: center;
+  min-height: clamp(3.5rem, 36cqi, 6rem);
+  padding: .5rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 2%);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+.related-project-grid .work-name {
+  font: 600 clamp(.875rem, 8.5cqi, 1.375rem)/1.1 var(--sans);
+  letter-spacing: -.02em;
+  text-shadow: none;
+}
+.related-project-grid .work-card:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 5%);
+  box-shadow: 0 12px 32px rgb(255 255 255 / 12%);
+}
+@media (max-width: 45rem) {
+  .related-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 22rem) {
+  .related-project-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .related-project-grid .work-card { border-color: LinkText; }
+}
+
 @media (max-width: 60rem) {
   .project-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-card { min-height: clamp(5rem, 11vw, 6.5rem); font-size: clamp(1.04rem, 3.15vw, 1.7rem); }

@@ -1,5 +1,6 @@
 import { href } from './routes.mjs';
 import { esc } from './ui.mjs';
+import { projectById } from './content/projects.mjs';
 
 export function domainType(name) {
   const dot = name.lastIndexOf('.');
@@ -9,14 +10,30 @@ export function domainType(name) {
 
 const words = {
   en: {
-    all: 'All projects', visit: 'Visit', breakdown: 'Inside the project',
+    all: 'All projects', more: 'Explore more projects', visit: 'Visit', breakdown: 'Inside the project',
     homepage: 'English homepage', expand: 'View full size', newTab: 'opens in a new tab',
   },
   fr: {
-    all: 'Tous les projets', visit: 'Visiter', breakdown: 'Le projet en détail',
+    all: 'Tous les projets', more: 'Découvrir d’autres projets', visit: 'Visiter', breakdown: 'Le projet en détail',
     homepage: 'Page d’accueil en français', expand: 'Voir en grand', newTab: 's’ouvre dans un nouvel onglet',
   },
 };
+
+function moreProjects(project, lang, portfolio) {
+  const t = words[lang];
+  const allLink = `<a class="project-back" href="${portfolio}">${t.all}</a>`;
+  const projects = [...projectById.entries()];
+  const current = projects.findIndex(([, item]) => item.key === project.key);
+  const others = projects.slice(current + 1).concat(projects.slice(0, current)).slice(0, 4);
+  if (!others.length) return `<nav class="project-return" aria-label="${t.all}">${allLink}</nav>`;
+  const cards = others.map(([id, item]) =>
+    `<li><a class="work-card" href="${href(lang, id)}"><span class="work-name">${domainType(item.site.name)}</span></a></li>`
+  ).join('');
+  return `<nav class="project-related" aria-labelledby="more-projects-title">
+    <div class="project-related-heading"><h2 id="more-projects-title">${t.more}</h2>${allLink}</div>
+    <ul class="related-project-grid" role="list">${cards}</ul>
+  </nav>`;
+}
 
 export function projectPage(project, lang, imageVersion = '') {
   const { site, key, profile, photoAlt } = project;
@@ -58,7 +75,7 @@ export function projectPage(project, lang, imageVersion = '') {
         <h2 id="project-details">${t.breakdown}</h2>${rows}
       </div>
     </section>
-    <nav class="project-return" aria-label="${t.all}"><a class="project-back" href="${portfolio}">${t.all}</a></nav>
+    ${moreProjects(project, lang, portfolio)}
   </article>`;
   return {
     title: site.name,
