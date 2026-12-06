@@ -164,6 +164,28 @@
 .project-note h3 { margin: 0; font: 540 1.12rem/1.25 var(--sans); letter-spacing: -.023em; }
 .project-note p { max-width: 58ch; margin-top: .45rem; color: var(--muted); font-size: .99rem; line-height: 1.55; }
 
+.project-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(3rem, 6vw, 6rem);
+  padding-top: clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+.project-invitation h2 {
+  max-width: 26ch;
+  font: 520 clamp(2rem, 3.6vw, 3.75rem)/1.06 var(--sans);
+  letter-spacing: -.06em;
+}
+.project-invitation p {
+  max-width: 50ch;
+  margin: .75rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.project-invitation .button { flex: none; }
+
 .project-related {
   margin-inline: var(--folio-gutter, var(--gutter));
   margin-bottom: clamp(3rem, 6vw, 6rem);
@@ -191,7 +213,7 @@
   .project-card { min-height: clamp(5rem, 11vw, 6.5rem); font-size: clamp(1.04rem, 3.15vw, 1.7rem); }
 }
 @media (max-width: 44rem) {
-  .project-summary { flex-direction: column; align-items: flex-start; }
+  .project-summary, .project-invitation { flex-direction: column; align-items: flex-start; }
   .project-breakdown { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
   .project-photo { order: 2; }
   .project-introduction h1 { font-size: clamp(2.35rem, 9.6vw, 4.7rem); }

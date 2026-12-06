@@ -1,5 +1,5 @@
 import { href } from './routes.mjs';
-import { esc } from './ui.mjs';
+import { cta, esc } from './ui.mjs';
 import { projectById, projectIdForSite } from './content/projects.mjs';
 
 export function domainType(name) {
@@ -26,10 +26,14 @@ const words = {
   en: {
     all: 'All projects', more: 'Explore more projects', visit: 'Visit', breakdown: 'Inside the project',
     homepage: 'English homepage', expand: 'View full size', newTab: 'opens in a new tab',
+    invitation: 'What’s next for your brand?',
+    invitationText: 'Tell us what you’re building and which buyers you want to reach.',
   },
   fr: {
     all: 'Tous les projets', more: 'Découvrir d’autres projets', visit: 'Visiter', breakdown: 'Le projet en détail',
     homepage: 'Page d’accueil en français', expand: 'Voir en grand', newTab: 's’ouvre dans un nouvel onglet',
+    invitation: 'Quelle est la prochaine étape pour votre marque?',
+    invitationText: 'Parlez-nous de votre projet et des acheteurs que vous souhaitez rejoindre.',
   },
 };
 
@@ -84,6 +88,13 @@ export function projectPage(project, lang, imageVersion = '') {
       <div class="project-details">
         <h2 id="project-details">${t.breakdown}</h2>${rows}
       </div>
+    </section>
+    <section class="project-invitation" aria-labelledby="project-invitation-title">
+      <div>
+        <h2 id="project-invitation-title">${esc(t.invitation)}</h2>
+        <p>${esc(t.invitationText)}</p>
+      </div>
+      ${cta(lang)}
     </section>
   </article>
   ${moreProjects(project, lang, portfolio)}`;

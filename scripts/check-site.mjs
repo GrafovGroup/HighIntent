@@ -5,7 +5,7 @@ import { buildDirectory as dist, folvora } from './build-target.mjs';
 import { config } from '../src/config.mjs';
 import { routes, languages, locales, serviceSlugs, redirects, redirectTarget, href } from '../src/routes.mjs';
 import { publishedEditorialPages, services } from '../src/content/detail-data.mjs';
-import { esc } from '../src/ui.mjs';
+import { chatLabels, esc } from '../src/ui.mjs';
 import { projectById } from '../src/content/projects.mjs';
 
 const site = config.origin;
@@ -237,6 +237,18 @@ function checkPortfolio(source, id, lang, path) {
   const navigation = otherProjects.length
     ? navigationBody(main, 'project-related', lang === 'fr' ? 'Découvrir d’autres projets' : 'Explore more projects')
     : navigationBody(main, 'project-return');
+  const invitation = main.match(/<section\b([^>]*\bclass="project-invitation"[^>]*)>([\s\S]*?)<\/section>/);
+  assert(invitation, path + ' project invitation');
+  const [, opening, body] = invitation;
+  const lastDetail = project.profile[lang].details.at(-1);
+  const breakdownEnd = main.indexOf(lastDetail ? esc(lastDetail[1]) : 'id="project-details"');
+  assert(breakdownEnd >= 0 && breakdownEnd < invitation.index && invitation.index < main.indexOf(navigation),
+    path + ' invitation follows the breakdown and precedes project navigation');
+  assert.equal(attrs(opening)['aria-labelledby'], 'project-invitation-title', path + ' invitation label');
+  assert.match(body, /<h2\b[^>]*\bid="project-invitation-title"[^>]*>\s*\S[\s\S]*?<\/h2>/, path + ' invitation heading');
+  assert.match(body, /<a\b[^>]*\sdata-consultation-cta\b/, path + ' standard consultation link');
+  assert.deepEqual(linksWithText(body).map(link => [link.href, link.text]),
+    [[href(lang, 'contact') + '#consultation', chatLabels[lang]]], path + ' localized project invitation');
   const related = linksWithText(navigation);
   const gallery = href(lang, 'home') + '#brand-cards';
   assert.deepEqual(related.filter(link => link.href === gallery).map(link => link.text),
