@@ -37,7 +37,6 @@ try {
     for (const photo of ['lightwell.webp', 'aperture.webp', 'black-fade.webp']) {
       await cp(join(root, 'mockups/folvora/header-options', photo), join(stage, 'images/folvora', photo));
     }
-    await cp(join(root, 'mockups/folvora/project-images'), join(stage, 'images/projects'), { recursive: true });
     await cp(join(root, 'mockups/folvora/social'), join(stage, 'social'), { recursive: true });
   }
   // Previously shared listing images should show the same branding as their new destination.
@@ -60,7 +59,7 @@ try {
       else if (id === 'privacy') page = privacyPage(lang, { compact: folvora });
       else if (id === 'terms') page = termsPage(lang);
       else if (id === 'domains') page = domainDirectoryPage(lang);
-      else if (projectById.has(id)) page = projectPage(projectById.get(id), lang, theme?.mediaVersion);
+      else if (projectById.has(id)) page = projectPage(projectById.get(id), lang, theme?.projectImageVersion);
       else if (editorial.has(id)) page = editorialTemplate(editorial.get(id), lang);
       else page = detail(id, lang);
       const html = theme

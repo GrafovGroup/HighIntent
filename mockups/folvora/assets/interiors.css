@@ -197,6 +197,10 @@ main .project-introduction h1 {
   letter-spacing: -.067em;
   text-transform: uppercase;
 }
+main :is(.project-screen, .project-breakdown) {
+  width: min(100%, max(42rem, 74%));
+  margin-inline: auto;
+}
 main .project-screen-mat {
   border: 1px solid var(--rule);
   border-radius: 0;
@@ -204,12 +208,16 @@ main .project-screen-mat {
   background: var(--surface);
 }
 main .project-screen-mat img { width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; }
-main :is(.project-screen-mat, .project-photo) img { filter: grayscale(1); }
 main .project-screen figcaption a { text-decoration-color: var(--muted); }
 main .project-back { color: var(--ink); }
 main .project-next strong { color: var(--ink); font-weight: 520; }
 main table { color: var(--ink); border-collapse: collapse; }
 main :is(th, td) { text-align: start; border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 44rem) {
+  main .project-screen { width: 92%; }
+  main .project-photo { width: min(86%, 30rem); margin-inline: auto; }
+}
 main th { background: var(--surface); }
 
 body[data-page="not-found"] { background: var(--folio-black); }

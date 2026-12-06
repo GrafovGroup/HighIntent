@@ -10,11 +10,11 @@ export function domainType(name) {
 const words = {
   en: {
     all: 'All projects', visit: 'Visit', breakdown: 'Inside the project',
-    homepage: 'English homepage', expand: 'View full size',
+    homepage: 'English homepage', expand: 'View full size', newTab: 'opens in a new tab',
   },
   fr: {
     all: 'Tous les projets', visit: 'Visiter', breakdown: 'Le projet en détail',
-    homepage: 'Page d’accueil en français', expand: 'Voir en grand',
+    homepage: 'Page d’accueil en français', expand: 'Voir en grand', newTab: 's’ouvre dans un nouvel onglet',
   },
 };
 
@@ -28,6 +28,7 @@ export function projectPage(project, lang, imageVersion = '') {
   const photoSrc = `/images/projects/${key}-photo.webp${suffix}`;
   const portfolio = href(lang, 'home') + '#brand-cards';
   const t = words[lang];
+  const visitLabel = `${t.visit} ${site.name}${siteLang === lang ? '' : ' (en anglais)'}`;
   const screenWidth = siteLang === 'en' && key !== 'tiling' ? 1152 : 1160;
   const homepage = siteLang === lang ? t.homepage : 'Page d’accueil en anglais';
   const screenAlt = lang === 'fr'
@@ -43,7 +44,7 @@ export function projectPage(project, lang, imageVersion = '') {
         <h1 id="project-name">${domainType(site.name)}</h1>
         <div class="project-summary">
           <p>${esc(content.intro)}</p>
-          <a class="button" href="${esc(liveUrl)}"${siteLang === lang ? '' : ' hreflang="en"'}>${t.visit} ${esc(site.name)}${siteLang === lang ? '' : ' (en anglais)'}</a>
+          <a class="button" href="${esc(liveUrl)}" target="_blank" rel="noopener" aria-label="${esc(visitLabel)}, ${t.newTab}"${siteLang === lang ? '' : ' hreflang="en"'}>${esc(visitLabel)}</a>
         </div>
       </div>
     </header>

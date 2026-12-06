@@ -34,4 +34,4 @@ Upload the contents of `BUILD_DIR`, including the Apache `.htaccess` files, to t
 | Inquiry delivery, testing and optional measurement | [Form guide](docs/inquiries.md) |
 | Public settings for local builds | [Example environment file](.env.example) |
 
-The project includes the images used in the build. Regenerating the monochrome portfolio images with `node mockups/folvora/build-project-images.mjs` requires Sharp. Regenerating social cards with `node scripts/build-social.mjs --folvora` requires a built preview, Playwright and Chromium. Rebuild afterward to include the regenerated images.
+The project includes the images used in the build. Project pages display the original full-color screenshots and photos. Regenerating the monochrome media used for service thumbnails and social cards with `node mockups/folvora/build-project-images.mjs` requires Sharp. Regenerating social cards with `node scripts/build-social.mjs --folvora` requires a built preview, Playwright and Chromium. Rebuild afterward to include the regenerated images.

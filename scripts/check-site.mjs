@@ -215,16 +215,22 @@ function checkPortfolio(source, id, lang, path) {
   const siteLang = project.liveUrls[lang] ? lang : 'en';
   const liveUrl = project.liveUrls[siteLang];
   const links = linksWithText(main);
-  assert(links.some(a => a.href === liveUrl && a.text.includes(project.site.name)), path + ' live project link');
+  const visit = links.find(link => link.href === liveUrl);
+  assert(visit?.text.includes(project.site.name), path + ' live project link');
+  assert.equal(visit.target, '_blank', path + ' client website opens separately');
+  assert(visit.rel?.split(/\s+/).includes('noopener'), path + ' client website opener isolation');
+  const newTabLabel = lang === 'fr' ? 's’ouvre dans un nouvel onglet' : 'opens in a new tab';
+  assert.equal(visit['aria-label'], visit.text + ', ' + newTabLabel, path + ' accessible client website label');
+  assert(links.filter(link => link.href?.startsWith('/')).every(link => !link.target || link.target === '_self'), path + ' internal links keep browsing context');
   if (siteLang !== lang) {
-    assert(links.some(a => a.href === liveUrl && a.hreflang === 'en' && a.text.endsWith('(en anglais)')), path + ' external site language');
+    assert(visit.hreflang === 'en' && visit.text.endsWith('(en anglais)'), path + ' external site language');
     assert(main.includes('Page d’accueil en anglais'), path + ' English screenshot caption');
   }
   const returnLinks = navigationLinks(main, 'project-return');
   assert.equal(returnLinks.length, 1, path + ' single project return link');
   assert.equal(returnLinks[0].href, href(lang, 'home') + '#brand-cards', path + ' return to portfolio');
   assert.equal(returnLinks[0].text, lang === 'fr' ? 'Tous les projets' : 'All projects', path + ' portfolio link label');
-  const imageSuffix = folvora ? '?v=monochrome' : '';
+  const imageSuffix = folvora ? '?v=original-color' : '';
   assert.deepEqual(tags(main, 'img').map(t => t.src), [
     '/images/projects/' + project.key + '-' + siteLang + '.webp' + imageSuffix,
     '/images/projects/' + project.key + '-photo.webp' + imageSuffix,
@@ -481,6 +487,10 @@ for (const [path, source] of html) {
   }
 }
 for (const [path, file] of files) {
+  if (path.startsWith('/images/projects/') && path.endsWith('.webp')) {
+    const original = await readFile(new URL('../public' + path, import.meta.url));
+    assert(original.equals(await readFile(file)), 'Project preview differs from original: ' + path);
+  }
   if (!path.endsWith('.css')) continue;
   const css = await readFile(file, 'utf8');
   for (const match of css.matchAll(/url\(\s*["']?([^'")]+)["']?\s*\)/g)) await reference(path, match[1]);

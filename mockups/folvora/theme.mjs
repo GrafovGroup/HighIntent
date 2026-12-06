@@ -5,7 +5,7 @@ import { folioServices } from './services.mjs';
 import { serviceContent } from './service-content.mjs';
 import { talkCopy, talkSection } from './talk.mjs';
 
-export const mediaVersion = 'monochrome';
+export const projectImageVersion = 'original-color';
 export const shellStyle = 'folvora/shell.css?v=regular-wordmark';
 export const interiorStyle = 'folvora/interiors.css?v=all-headings';
 export const paletteStyle = 'folvora/dark-pages.css?v=streamlined-domains';
@@ -110,7 +110,9 @@ export function folvoraPage(id, lang, page) {
 export function folvoraLayout(id, lang, page) {
   const extraStyles = [shellStyle];
   if (id === 'home') extraStyles.push('inquiry.css');
-  if (id !== 'home') extraStyles.push(interiorStyle);
+  if (id !== 'home') extraStyles.push(
+    id.startsWith('project-') ? 'folvora/interiors.css?v=color-previews' : interiorStyle,
+  );
   if (id === 'home' || id === 'services') extraStyles.push('folvora/services.css?v=brand-studies');
   if (id === 'home' || id === 'contact') extraStyles.push('folvora/talk.css?v=sitewide-dark');
   extraStyles.push(paletteStyle);
@@ -118,7 +120,7 @@ export function folvoraLayout(id, lang, page) {
     homeStyle: 'folvora/home.css?v=compact-projects',
     includeDemoStyles: false,
     includeSilverStyles: false,
-    socialImageVersion: shareVersions[id] ?? mediaVersion,
+    socialImageVersion: shareVersions[id] ?? 'monochrome',
     pageScript: outlineScript,
     extraStyles,
     footerWordmark: wordmark,

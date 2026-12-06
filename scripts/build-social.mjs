@@ -222,8 +222,8 @@ try {
         },
       );
       if (photo || orbit) {
-        const photoRoot = folvora ? builtSite : resolve(root, 'public');
-        const scene = photo ? await localAsset(resolve(photoRoot, photo.slice(1)), 'image/webp') : orbit;
+        const photoRoot = resolve(root, folvora ? 'mockups/folvora/project-images' : 'public/images/projects');
+        const scene = photo ? await localAsset(resolve(photoRoot, photo.slice('/images/projects/'.length)), 'image/webp') : orbit;
         await page.locator('#scene').evaluate(async (image, src) => {
           if (image.src !== src) image.src = src;
           await image.decode();
