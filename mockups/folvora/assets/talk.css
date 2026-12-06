@@ -89,7 +89,7 @@ main .talk-section:focus-visible { outline: none; }
   min-height: 3.15rem;
   margin-top: 1rem;
   border: 1px solid var(--ink);
-  border-radius: 2rem;
+  border-radius: 0;
   background: var(--ink);
   color: var(--paper);
   box-shadow: none;

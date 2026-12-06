@@ -28,7 +28,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visibl
 .listing-hero h1 {margin: 0; padding-inline: var(--gutter); font-size: clamp(2.125rem, 12vw, 6.625rem); line-height: 1.06; letter-spacing: -.078em; font-weight: 500; overflow-wrap: anywhere}
 .listing-hero h1 span {color: #aaa}
 .listing-lede {max-width: 36ch; padding-inline: .5rem; margin: 1rem auto 1.45rem; color: #c7c7c7; font-size: clamp(.875rem, 2.4vw, 1.0625rem)}
-.listing-cta {display: inline-flex; align-items: center; justify-content: center; width: fit-content; max-width: calc(100% - 2rem); min-height: 44px; padding: .7rem 1.5rem; border: 0; border-radius: 2rem; background: #fbfbfb; color: #101010; font-size: .9375rem; font-weight: 500; cursor: pointer}
+.listing-cta {display: inline-flex; align-items: center; justify-content: center; width: fit-content; max-width: calc(100% - 2rem); min-height: 44px; padding: .7rem 1.5rem; border: 0; border-radius: 0; background: #fbfbfb; color: #101010; font-size: .9375rem; font-weight: 500; cursor: pointer}
 .listing-cta:hover {background: #e0e0e0}
 .listing-cta:disabled {opacity: .65; cursor: wait}
 .listing-hero summary {display: block; list-style: none; margin: 0 auto}
@@ -57,7 +57,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visibl
 .listing-portfolio {padding: 1.125rem var(--gutter) 1.5rem; border-top: 1px solid #383838}
 .listing-portfolio h2 {margin: 0 0 .75rem; font-size: .9375rem; color: #c5c5c5; font-weight: 500}
 .listing-cards {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem}
-.listing-cards a {display: grid; place-content: center; min-height: 44px; min-width: 0; padding: .5rem .25rem; background: #161616; border: 1px solid #3b3b3b; border-radius: 3px; font-size: .9375rem; text-decoration: none; overflow-wrap: anywhere}
+.listing-cards a {display: grid; place-content: center; min-height: 44px; min-width: 0; padding: .5rem .25rem; background: #161616; border: 1px solid #3b3b3b; border-radius: 0; font-size: .9375rem; text-decoration: none; overflow-wrap: anywhere}
 .listing-cards a[aria-current] {border-color: #aaa; background: #232323}
 .listing-cards a:hover {border-color: #959595}
 @media (max-width: 480px) {

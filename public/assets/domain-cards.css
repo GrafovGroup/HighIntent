@@ -15,7 +15,7 @@
   min-height: clamp(3.5rem, 44cqi, 6rem);
   padding: .5rem clamp(.3rem, 2.5cqi, .625rem);
   border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: 1.25rem;
+  border-radius: 0;
   background: rgb(255 255 255 / 2%);
   color: #fff;
   text-align: center;

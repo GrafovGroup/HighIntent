@@ -215,19 +215,19 @@ export function layout(id, lang, page, {
   const listing = domainById.has(id);
   const servicePage = isServicePage(id);
   const style = (file) => `<link rel="stylesheet" href="/assets/${file}">`;
-  const pageStyles = [style(listing ? 'domain-inquiry.css?v=domain-inquiry' : 'site.css')];
+  const pageStyles = [style(listing ? 'domain-inquiry.css?v=square-buttons' : 'site.css')];
   if (id === 'home') {
     if (includeDemoStyles) pageStyles.push(style('demo.css'));
   } else if (!listing) {
     pageStyles.push(style('interior.css'), style('inquiry.css'), style('low-light.css'));
     if (servicePage) pageStyles.push(style('services.css'));
     else {
-      if (id === 'domains') pageStyles.push(style('domain-directory.css?v=domain-portfolio'));
+      if (id === 'domains') pageStyles.push(style('domain-directory.css?v=square-buttons'));
       pageStyles.push(style('secondary.css'));
     }
     if (includeSilverStyles) pageStyles.push(style('silver.css'));
     pageStyles.push(style('frame.css'));
-    if (projectById.has(id)) pageStyles.push(style('projects.css?v=project-invitation'), style('domain-cards.css'));
+    if (projectById.has(id)) pageStyles.push(style('projects.css?v=project-invitation'), style('domain-cards.css?v=square-buttons'));
   }
   if (!listing) {
     pageStyles.push(style('footer-legal.css'), style('studio.css'));
