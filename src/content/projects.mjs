@@ -308,6 +308,78 @@ export const projectContent = {
       ],
     },
   },
+  dronepatrol: {
+    en: {
+      sector: 'Commercial drone inspections',
+      intro: 'DronePatrol.ca helps property managers and contractors plan aerial inspections of roofs and façades or document a construction site over time.',
+      details: [
+        ['Choose what to document', 'Service pages distinguish roof and façade inspections from construction photography. A property manager can describe a hard-to-see roof edge, while a builder can specify the views needed for a progress report.'],
+        ['Compare visits over time', 'The patrol plans explain how scheduled flights return to the same viewpoints. Project teams can compare dated images of one site or coordinate visits across several properties.'],
+      ],
+    },
+    fr: {
+      sector: 'Inspections commerciales par drone',
+      intro: 'DronePatrol.ca aide les gestionnaires immobiliers et les entrepreneurs à préparer une inspection aérienne de toiture ou de façade et à suivre un chantier en images.',
+      details: [
+        ['Préciser ce qu’il faut documenter', 'Les pages de service distinguent les inspections de toiture et de façade de la photographie de chantier. Un gestionnaire peut signaler un rebord difficile à voir, tandis qu’un entrepreneur peut préciser les vues attendues pour son rapport d’avancement.'],
+        ['Comparer les visites', 'Les forfaits de suivi expliquent comment les prises de vue sont répétées aux mêmes endroits. Les équipes peuvent comparer des images datées d’un chantier ou coordonner des visites sur plusieurs propriétés.'],
+      ],
+    },
+  },
+  superclean: {
+    en: {
+      sector: 'Commercial cleaning and janitorial services',
+      intro: 'Superclean.ca helps facility managers specify routine cleaning and specialist jobs, from office upkeep to overhead dust removal in a warehouse.',
+      details: [
+        ['Find the service or sector', 'An office manager can start with recurring janitorial work. A restaurant operator can look up exhaust hood cleaning directly or browse services for food service properties.'],
+        ['Define the scope', 'The site prompts buyers to consider operating hours, surfaces and access requirements. A location lookup helps them check coverage before discussing one facility or a portfolio.'],
+      ],
+    },
+    fr: {
+      sector: 'Nettoyage commercial et entretien ménager',
+      intro: 'Superclean.ca aide les gestionnaires d’immeubles à préciser leurs besoins, de l’entretien courant de bureaux au dépoussiérage en hauteur dans un entrepôt.',
+      details: [
+        ['Chercher par service ou par secteur', 'Un gestionnaire de bureaux peut commencer par l’entretien récurrent. Un restaurateur peut chercher directement le nettoyage des hottes ou consulter les services destinés aux établissements de restauration.'],
+        ['Définir les travaux', 'Les heures d’ouverture, les surfaces à nettoyer et les contraintes d’accès servent à préparer la demande. Les gestionnaires peuvent vérifier la couverture locale pour un seul bâtiment ou pour plusieurs établissements.'],
+      ],
+    },
+  },
+  canpave: {
+    en: {
+      sector: 'Commercial paving and pavement maintenance',
+      intro: 'CanPave.ca helps property teams decide what to repair, resurface or replace and plan the work around the people who use their parking lots.',
+      details: [
+        ['Compare the scope of work', 'The site sets out paving, resurfacing, repairs and line marking. Its planning resources show how pavement condition, drainage and vehicle access shape a request for pricing.'],
+        ['Coordinate several properties', 'A national accounts section lets managers bring several locations into one discussion. It explains how to prioritize sites and agree on phasing and completion records for each property.'],
+      ],
+    },
+    fr: {
+      sector: 'Pavage commercial et entretien des chaussées',
+      intro: 'CanPave.ca aide les équipes immobilières à choisir entre réparation, resurfaçage et remplacement, puis à planifier les travaux selon l’utilisation du stationnement.',
+      details: [
+        ['Préciser les travaux', 'Le site présente le pavage, le resurfaçage, la réparation et le marquage. Les guides expliquent comment l’état de la chaussée, le drainage et l’accès des véhicules influencent une demande de prix.'],
+        ['Coordonner plusieurs propriétés', 'La section consacrée aux comptes nationaux permet de regrouper plusieurs sites dans une même demande. On y aborde l’ordre des priorités, le phasage des travaux et les documents à remettre pour chaque propriété.'],
+      ],
+    },
+  },
+  glassservices: {
+    en: {
+      sector: 'Commercial and residential glass services',
+      intro: 'GlassServices.ca helps property managers and homeowners describe glazing work, from a damaged storefront entrance to a custom shower enclosure.',
+      details: [
+        ['Start with the glass', 'Visitors can look up storefront glazing, office partitions, shower glass or custom mirrors. Each service gives them a way to describe the opening, the space and the work they need.'],
+        ['Plan around the property', 'The inquiry starts with the location and property type. For occupied buildings, managers can flag tenant access and scheduling needs before measurements and installation are arranged.'],
+      ],
+    },
+    fr: {
+      sector: 'Vitrerie commerciale et résidentielle',
+      intro: 'GlassServices.ca aide les gestionnaires immobiliers et les propriétaires à décrire leurs travaux de vitrerie, d’une entrée de commerce endommagée à une paroi de douche sur mesure.',
+      details: [
+        ['Partir du type de vitrage', 'Le site présente les vitrines, les cloisons de bureau, les parois de douche et les miroirs sur mesure. Les visiteurs peuvent ainsi décrire l’ouverture, la pièce et les travaux souhaités.'],
+        ['Tenir compte de l’occupation des lieux', 'La demande commence par l’adresse et le type de propriété. Dans un immeuble occupé, le gestionnaire peut signaler les besoins d’accès des locataires et les contraintes d’horaire avant la prise de mesures et la pose.'],
+      ],
+    },
+  },
 };
 
 const photoDescriptions = {
@@ -328,6 +400,10 @@ const photoDescriptions = {
   manikins: ['Infant, child and adult CPR manikins with a carrying case.', 'Des mannequins de RCR de tailles nourrisson, enfant et adulte avec un sac de transport.'],
   ventilators: ['Axial fans mounted on an industrial building.', 'Des ventilateurs axiaux installés sur un bâtiment industriel.'],
   vendors: ['A technician restocks a snack machine in a workplace break room.', 'Un technicien remplit une distributrice de collations dans une salle de pause.'],
+  dronepatrol: ['An inspection drone above the roof of a commercial building.', 'Un drone d’inspection au-dessus de la toiture d’un immeuble commercial.'],
+  superclean: ['A worker cleans a stainless steel filter below a commercial kitchen exhaust hood.', 'Une personne nettoie un filtre en acier inoxydable sous la hotte d’une cuisine commerciale.'],
+  canpave: ['White lines mark parking spaces on asphalt, seen from above.', 'Vue aérienne d’un stationnement asphalté délimité par des lignes blanches.'],
+  glassservices: ['A glass-fronted corner building with an illuminated entrance at dusk.', 'Un immeuble d’angle à façade vitrée dont l’entrée est éclairée à la tombée du jour.'],
 };
 
 // Only sites with a project profile have an internal project page.
@@ -345,6 +421,7 @@ for (const site of featuredWebsites) {
   const id = projectIdForSite(site);
   if (!id) continue;
   const key = id.slice('project-'.length);
-  const liveUrls = { en: site.url, fr: new URL(site.frenchPath ?? '/fr/', site.url).href };
+  const liveUrls = { en: site.url };
+  if (site.frenchPath !== null) liveUrls.fr = new URL(site.frenchPath ?? '/fr/', site.url).href;
   projectById.set(id, { site, key, liveUrls, profile: projectContent[key], photoAlt: photoDescriptions[key] });
 }

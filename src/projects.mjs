@@ -21,15 +21,17 @@ const words = {
 export function projectPage(project, lang, imageVersion = '') {
   const { site, key, profile, photoAlt } = project;
   const content = profile[lang];
-  const liveUrl = project.liveUrls[lang];
+  const siteLang = project.liveUrls[lang] ? lang : 'en';
+  const liveUrl = project.liveUrls[siteLang];
   const suffix = imageVersion ? '?v=' + encodeURIComponent(imageVersion) : '';
-  const screenSrc = `/images/projects/${key}-${lang}.webp${suffix}`;
+  const screenSrc = `/images/projects/${key}-${siteLang}.webp${suffix}`;
   const photoSrc = `/images/projects/${key}-photo.webp${suffix}`;
   const portfolio = href(lang, 'home') + '#brand-cards';
   const t = words[lang];
-  const screenWidth = lang === 'en' && key !== 'tiling' ? 1152 : 1160;
+  const screenWidth = siteLang === 'en' && key !== 'tiling' ? 1152 : 1160;
+  const homepage = siteLang === lang ? t.homepage : 'Page d’accueil en anglais';
   const screenAlt = lang === 'fr'
-    ? `Capture de la page d’accueil de ${site.name} en français.`
+    ? `Capture de la page d’accueil de ${site.name} en ${siteLang === 'fr' ? 'français' : 'anglais'}.`
     : `Screenshot of the English homepage of ${site.name}.`;
   const rows = content.details.map(([heading, body]) =>
     `<section class="project-note"><h3>${esc(heading)}</h3><p>${esc(body)}</p></section>`
@@ -41,13 +43,13 @@ export function projectPage(project, lang, imageVersion = '') {
         <h1 id="project-name">${domainType(site.name)}</h1>
         <div class="project-summary">
           <p>${esc(content.intro)}</p>
-          <a class="button" href="${esc(liveUrl)}">${t.visit} ${esc(site.name)}</a>
+          <a class="button" href="${esc(liveUrl)}"${siteLang === lang ? '' : ' hreflang="en"'}>${t.visit} ${esc(site.name)}${siteLang === lang ? '' : ' (en anglais)'}</a>
         </div>
       </div>
     </header>
     <figure class="project-screen">
       <div class="project-screen-mat"><img src="${esc(screenSrc)}" alt="${esc(screenAlt)}" width="${screenWidth}" height="720" decoding="async"></div>
-      <figcaption><span>${t.homepage}</span><a href="${esc(screenSrc)}">${t.expand}</a></figcaption>
+      <figcaption><span>${homepage}</span><a href="${esc(screenSrc)}">${t.expand}</a></figcaption>
     </figure>
     <section class="project-breakdown" aria-labelledby="project-details">
       <div class="project-photo"><img src="${esc(photoSrc)}" alt="${esc(photoAlt[lang === 'fr' ? 1 : 0])}" width="740" height="402" loading="lazy" decoding="async"></div>

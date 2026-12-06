@@ -1,5 +1,5 @@
 // Add the public display name of each featured website, in display order.
-// Set frenchPath where the site's French homepage uses a route other than /fr/.
+// Set frenchPath for a custom French route, or null for an English-only site.
 // An optional HTTPS url links the name. An optional result object contains
 // en and fr text, each stating the measured daily average and reporting period.
 export const featuredWebsites = [
@@ -20,4 +20,8 @@ export const featuredWebsites = [
   { name: 'Manikins.ca', url: 'https://manikins.ca/en/' },
   { name: 'Ventilators.ca', url: 'https://ventilators.ca/en/' },
   { name: 'Vendors.ca', url: 'https://vendors.ca/', frenchPath: '/?lang=fr' },
+  { name: 'DronePatrol.ca', url: 'https://dronepatrol.ca/', frenchPath: '/fr' },
+  { name: 'Superclean.ca', url: 'https://superclean.ca/', frenchPath: '/services-de-nettoyage' },
+  { name: 'CanPave.ca', url: 'https://canpave.ca/' },
+  { name: 'GlassServices.ca', url: 'https://glassservices.ca/', frenchPath: null },
 ];

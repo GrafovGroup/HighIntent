@@ -212,16 +212,21 @@ function checkPortfolio(source, id, lang, path) {
   const project = projectById.get(id);
   if (!project) return;
   const main = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  const liveUrl = project.liveUrls[lang];
+  const siteLang = project.liveUrls[lang] ? lang : 'en';
+  const liveUrl = project.liveUrls[siteLang];
   const links = linksWithText(main);
   assert(links.some(a => a.href === liveUrl && a.text.includes(project.site.name)), path + ' live project link');
+  if (siteLang !== lang) {
+    assert(links.some(a => a.href === liveUrl && a.hreflang === 'en' && a.text.endsWith('(en anglais)')), path + ' external site language');
+    assert(main.includes('Page d’accueil en anglais'), path + ' English screenshot caption');
+  }
   const returnLinks = navigationLinks(main, 'project-return');
   assert.equal(returnLinks.length, 1, path + ' single project return link');
   assert.equal(returnLinks[0].href, href(lang, 'home') + '#brand-cards', path + ' return to portfolio');
   assert.equal(returnLinks[0].text, lang === 'fr' ? 'Tous les projets' : 'All projects', path + ' portfolio link label');
   const imageSuffix = folvora ? '?v=monochrome' : '';
   assert.deepEqual(tags(main, 'img').map(t => t.src), [
-    '/images/projects/' + project.key + '-' + lang + '.webp' + imageSuffix,
+    '/images/projects/' + project.key + '-' + siteLang + '.webp' + imageSuffix,
     '/images/projects/' + project.key + '-photo.webp' + imageSuffix,
   ], path + ' localized screenshot and project photo');
   const profile = project.profile[lang];
