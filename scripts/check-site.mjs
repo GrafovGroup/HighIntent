@@ -212,7 +212,7 @@ function checkPortfolio(source, id, lang, path) {
   const project = projectById.get(id);
   if (!project) return;
   const main = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  const liveUrl = lang === 'fr' ? new URL('/fr/', project.site.url).href : project.site.url;
+  const liveUrl = project.liveUrls[lang];
   const links = linksWithText(main);
   assert(links.some(a => a.href === liveUrl && a.text.includes(project.site.name)), path + ' live project link');
   const returnLinks = navigationLinks(main, 'project-return');

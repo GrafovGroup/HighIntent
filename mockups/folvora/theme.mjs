@@ -115,7 +115,7 @@ export function folvoraLayout(id, lang, page) {
   if (id === 'home' || id === 'contact') extraStyles.push('folvora/talk.css?v=sitewide-dark');
   extraStyles.push(paletteStyle);
   return layout(id, lang, page, {
-    homeStyle: 'folvora/home.css?v=all-headings',
+    homeStyle: 'folvora/home.css?v=compact-projects',
     includeDemoStyles: false,
     includeSilverStyles: false,
     socialImageVersion: shareVersions[id] ?? mediaVersion,

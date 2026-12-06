@@ -182,6 +182,132 @@ export const projectContent = {
       ],
     },
   },
+  scaffoldservices: {
+    en: {
+      sector: 'Commercial scaffold rental and installation',
+      intro: 'ScaffoldServices.ca helps contractors plan access to storefronts, stairwells and atriums before requesting a scaffold rental.',
+      details: [
+        ['Start with the work area', 'A glazier can explore exterior platforms for a storefront. A painter working over a stairwell can go directly to interior access, where stairs and occupied rooms shape the setup.'],
+        ['Prepare the rental brief', 'Planning guides prompt the contractor to record the working height, delivery route, permitted work hours and rental dates before asking about availability.'],
+      ],
+    },
+    fr: {
+      sector: 'Location et montage d’échafaudages commerciaux',
+      intro: 'ScaffoldServices.ca aide les entrepreneurs à prévoir l’accès à une devanture, à une cage d’escalier ou à un atrium avant de louer un échafaudage.',
+      details: [
+        ['Partir du lieu des travaux', 'Un vitrier peut consulter les options d’accès extérieur pour une devanture. Un peintre qui travaille au-dessus d’un escalier trouvera dans la section intérieure les contraintes propres aux marches et aux locaux occupés.'],
+        ['Préparer la demande de location', 'Les guides invitent à relever la hauteur de travail, le trajet de livraison, les heures d’accès permises et les dates de location avant de vérifier la disponibilité.'],
+      ],
+    },
+  },
+  nobleton: {
+    en: {
+      sector: 'Local directory and community guide',
+      intro: 'Nobleton.ca is an independent guide for residents and newcomers looking for businesses, events and everyday services in this Ontario village.',
+      details: [
+        ['Find a place nearby', 'Visitors can browse local restaurants, shops and home services or search for a particular business. The events calendar links to organizers for details.'],
+        ['Plan a move', 'The moving guide brings together schools, parks and library resources. Home listings and a mortgage calculator give prospective residents a separate starting point for their housing search.'],
+      ],
+    },
+    fr: {
+      sector: 'Répertoire local et guide communautaire',
+      intro: 'Nobleton.ca est un guide indépendant pour les résidents et les nouveaux arrivants qui cherchent un commerce, une activité ou un service dans ce village ontarien.',
+      details: [
+        ['Trouver une adresse près de chez soi', 'Le répertoire se parcourt par catégorie, des restaurants aux services à domicile. On peut aussi chercher un commerce par son nom. Le calendrier renvoie aux organisateurs pour les détails des activités.'],
+        ['Préparer un déménagement', 'Le guide réunit des renseignements sur les écoles, les parcs et la bibliothèque. Les annonces immobilières et le calculateur hypothécaire aident les futurs résidents à amorcer leur recherche de logement.'],
+      ],
+    },
+  },
+  nicerack: {
+    en: {
+      sector: 'Racking and storage systems',
+      intro: 'NiceRack.ca organizes storage equipment by the space it serves, from a warehouse pallet aisle to a rack on a work vehicle.',
+      details: [
+        ['Browse by setting', 'Eight categories give a warehouse manager, a retailer and a homeowner different starting points. Product guides distinguish pallet racks, cantilever racks and industrial shelving.'],
+        ['Describe the space', 'Visitors can include dimensions, quantities, location and timing in a quote request, then discuss layout, sourcing or installation for that site.'],
+      ],
+    },
+    fr: {
+      sector: 'Rayonnages et systèmes de rangement',
+      intro: 'NiceRack.ca classe les équipements de rangement selon leur lieu d’utilisation, des palettiers d’entrepôt aux supports pour véhicules de travail.',
+      details: [
+        ['Choisir selon le lieu', 'Huit catégories orientent les responsables d’entrepôt, les détaillants et les particuliers. Les guides distinguent notamment les palettiers, les rayonnages en porte-à-faux et les étagères industrielles.'],
+        ['Décrire l’espace', 'Une demande de soumission peut préciser les dimensions, les quantités, le lieu et les délais. Ces renseignements servent à discuter de l’aménagement, de l’approvisionnement ou de l’installation sur place.'],
+      ],
+    },
+  },
+  turfy: {
+    en: {
+      sector: 'Artificial turf sales, rentals and installation',
+      intro: 'Turfy.ca helps a homeowner planning a backyard and an organizer fitting out a temporary event choose artificial turf for different uses.',
+      details: [
+        ['Choose turf for the activity', 'Collections group landscape turf, pet areas, putting greens, sport and play surfaces by use. A separate rental option addresses temporary installations.'],
+        ['Estimate the area', 'An area calculator provides a starting point for a quote. Visitors can describe the existing surface and location, or add setup and removal dates for an event.'],
+      ],
+    },
+    fr: {
+      sector: 'Vente, location et pose de gazon synthétique',
+      intro: 'Turfy.ca aide les propriétaires qui aménagent leur cour et les organisateurs qui préparent un événement à choisir un gazon synthétique adapté.',
+      details: [
+        ['Choisir selon l’activité', 'Les collections distinguent l’aménagement paysager, les espaces pour animaux, les verts de golf, les terrains de sport et les aires de jeu. La location répond aux besoins temporaires.'],
+        ['Estimer la superficie', 'Un calculateur de superficie aide à préparer une demande de prix. On peut préciser le revêtement en place et le lieu, puis ajouter les dates de montage et de démontage pour un événement.'],
+      ],
+    },
+  },
+  manikins: {
+    en: {
+      sector: 'CPR and first aid training equipment',
+      intro: 'Manikins.ca gives instructors a way to plan CPR practice stations and find replacement supplies for the training equipment they already own.',
+      details: [
+        ['Equip a class', 'Instructors can compare adult, child and infant manikins, calculate station quantities and account for equipment already on hand.'],
+        ['Match a replacement part', 'A parts lookup uses the model and printed code to help identify compatible supplies. The catalogue also covers training pads for AED trainers and face shields for manikins.'],
+      ],
+    },
+    fr: {
+      sector: 'Matériel de formation en RCR et en secourisme',
+      intro: 'Manikins.ca aide les formateurs à équiper des postes de pratique en RCR et à trouver les fournitures de rechange adaptées au matériel qu’ils possèdent.',
+      details: [
+        ['Équiper une classe', 'Les formateurs peuvent comparer les mannequins adulte, enfant et nourrisson, puis calculer les quantités nécessaires en tenant compte de leur matériel actuel.'],
+        ['Repérer une pièce compatible', 'Un outil de recherche utilise le modèle et le code imprimé pour repérer les fournitures appropriées. Le catalogue présente aussi les électrodes pour DEA de formation et les écrans faciaux pour mannequins.'],
+      ],
+    },
+  },
+  ventilators: {
+    en: {
+      sector: 'Industrial ventilation and medical procurement',
+      intro: 'Ventilators.ca separates industrial air-handling projects from institutional medical equipment inquiries so buyers can start with the requirements of their own site.',
+      details: [
+        ['Choose a purchasing path', 'Warehouse and manufacturing teams can start with industrial ventilation. Hospital and clinic buyers have a separate path for equipment, accessories and documentation.'],
+        ['Prepare the specifications', 'The inquiry guide asks for the location, equipment details and any model number or specification sheet. Compatibility, availability and lead times are confirmed during follow-up.'],
+      ],
+    },
+    fr: {
+      sector: 'Ventilation industrielle et approvisionnement médical',
+      intro: 'Ventilators.ca propose deux parcours distincts pour les projets de ventilation industrielle et les demandes d’équipement médical des établissements.',
+      details: [
+        ['Choisir le bon parcours', 'Les équipes d’usine et d’entrepôt accèdent à la section de ventilation industrielle. Pour les hôpitaux et les cliniques, une autre section porte sur l’équipement, les accessoires et la documentation.'],
+        ['Préparer les spécifications', 'Le guide invite à préciser le lieu du projet, à décrire l’équipement et à joindre un numéro de modèle ou une fiche technique, si possible. La compatibilité, la disponibilité et les délais sont confirmés lors du suivi.'],
+      ],
+    },
+  },
+  vendors: {
+    en: {
+      sector: 'Workplace vending and coffee services',
+      intro: 'Vendors.ca helps workplace managers compare vending machines, self-checkout micro-markets and office coffee service for a break room.',
+      details: [
+        ['Match the service to the space', 'A compact machine can serve snacks and drinks. An open-shelf micro-market makes room for refrigerated meals, while the coffee service focuses on hot drinks.'],
+        ['Plan installation and refills', 'Managers can share their postal code, site type and headcount to check local coverage. The service plan covers product selection, installation and replenishment.'],
+      ],
+    },
+    fr: {
+      sector: 'Distribution automatique et café en milieu de travail',
+      intro: 'Vendors.ca aide les gestionnaires à comparer les distributrices, les micromarchés avec caisse libre-service et le service de café pour une salle de pause.',
+      details: [
+        ['Adapter le service à l’espace', 'Une distributrice compacte offre des collations et des boissons. Un micromarché combine des tablettes ouvertes et des repas réfrigérés, tandis que le service de café se concentre sur les boissons chaudes.'],
+        ['Prévoir l’installation et le réapprovisionnement', 'Le code postal, le type de lieu et le nombre de personnes sur place servent à vérifier la couverture locale. Le plan de service précise le choix des produits, l’installation et le remplissage.'],
+      ],
+    },
+  },
 };
 
 const photoDescriptions = {
@@ -195,6 +321,13 @@ const photoDescriptions = {
   promomerch: ['A sweatshirt, tumbler, canvas tote and notebook arranged on a display table.', 'Un chandail, un gobelet, un sac en toile et un carnet sur une table de présentation.'],
   highdusting: ['A worker on a scissor lift reaching overhead beams inside a warehouse.', 'Dans un entrepôt, un travailleur sur une plateforme élévatrice atteint les poutres du plafond.'],
   defibrillators: ['A yellow automated external defibrillator beside its wall cabinet.', 'Un défibrillateur externe automatisé jaune à côté de son armoire murale.'],
+  scaffoldservices: ['Scaffolding wraps around a brick building above its storefronts.', 'Un échafaudage entoure un immeuble en brique au-dessus des devantures.'],
+  nobleton: ['The brick tower and veranda of Hambly House in Nobleton.', 'La tour en brique et la véranda de la maison Hambly à Nobleton.'],
+  nicerack: ['Pallet racks line both sides of a warehouse aisle.', 'Des palettiers bordent les deux côtés d’une allée d’entrepôt.'],
+  turfy: ['Artificial turf covers a landscaped backyard.', 'Du gazon synthétique recouvre une cour aménagée.'],
+  manikins: ['Infant, child and adult CPR manikins with a carrying case.', 'Des mannequins de RCR de tailles nourrisson, enfant et adulte avec un sac de transport.'],
+  ventilators: ['Axial fans mounted on an industrial building.', 'Des ventilateurs axiaux installés sur un bâtiment industriel.'],
+  vendors: ['A technician restocks a snack machine in a workplace break room.', 'Un technicien remplit une distributrice de collations dans une salle de pause.'],
 };
 
 // Only sites with a project profile have an internal project page.
@@ -212,5 +345,6 @@ for (const site of featuredWebsites) {
   const id = projectIdForSite(site);
   if (!id) continue;
   const key = id.slice('project-'.length);
-  projectById.set(id, { site, key, profile: projectContent[key], photoAlt: photoDescriptions[key] });
+  const liveUrls = { en: site.url, fr: new URL(site.frenchPath ?? '/fr/', site.url).href };
+  projectById.set(id, { site, key, liveUrls, profile: projectContent[key], photoAlt: photoDescriptions[key] });
 }

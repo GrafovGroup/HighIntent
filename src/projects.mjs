@@ -21,7 +21,7 @@ const words = {
 export function projectPage(project, lang, imageVersion = '') {
   const { site, key, profile, photoAlt } = project;
   const content = profile[lang];
-  const liveUrl = lang === 'en' ? site.url : new URL('/fr/', site.url).href;
+  const liveUrl = project.liveUrls[lang];
   const suffix = imageVersion ? '?v=' + encodeURIComponent(imageVersion) : '';
   const screenSrc = `/images/projects/${key}-${lang}.webp${suffix}`;
   const photoSrc = `/images/projects/${key}-photo.webp${suffix}`;
