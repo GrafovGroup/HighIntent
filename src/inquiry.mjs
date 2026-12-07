@@ -15,8 +15,6 @@ const words = {
     direct: 'Email us',
     directHelp: 'A short introduction and a link to your website, if you have one, are enough to start.',
     email: 'Email',
-    privacyLink: 'Privacy',
-    detailsUse: 'High Intent uses the information you share to respond to this inquiry.',
     formHeading: 'Request a consultation',
     chatHeading: 'Tell us about your project',
     message: 'Your message',
@@ -87,9 +85,6 @@ const words = {
     directHelp:
       'Quelques mots sur votre entreprise et un lien vers votre site Web, si vous en avez un, suffisent pour commencer.',
     email: 'Courriel',
-    privacyLink: 'Confidentialité',
-    detailsUse:
-      'High Intent utilise les renseignements que vous fournissez pour donner suite à votre demande.',
     formHeading: 'Demander une consultation',
     chatHeading: 'Parlez-nous de votre projet',
     message: 'Votre message',
@@ -180,8 +175,6 @@ function renderFields(c, compact) {
 
 export function inquiryForm(lang, { page = 'contact', compact = false, heading = page === 'home' ? 'h3' : 'h2' } = {}) {
   const c = words[lang];
-  const privacy = `<p class="inquiry-privacy">${c.detailsUse} <a href="${href(lang, 'privacy')}">${c.privacyLink}</a>.</p>`;
-  const submit = `<button type="submit" class="inquiry-submit">${compact ? c.sendMessage : c.submit}</button>`;
   return `<form method="post" action="${escape(config.formEndpoint)}" class="inquiry-form" aria-labelledby="inquiry-heading" data-inquiry="${compact ? 'chat' : 'consultation'}" data-lang="${lang}">
       <input type="hidden" name="form_type" value="consultation">
       <input type="hidden" name="_language" value="${lang}">
@@ -190,7 +183,7 @@ export function inquiryForm(lang, { page = 'contact', compact = false, heading =
       <input type="hidden" name="subject" value="${escape(c.subject)}">
       <${heading} id="inquiry-heading" data-inquiry-heading>${compact ? c.chatHeading : c.formHeading}</${heading}><div data-inquiry-content>${compact ? '' : `<p>${c.mandatory}</p>`}<div class="inquiry-grid">${renderFields(c, compact)}</div>
       <div class="inquiry-trap" aria-hidden="true" inert><label>${c.trap}<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" maxlength="200"></label></div>
-      ${compact ? submit + privacy : privacy + submit}</div>
+      <button type="submit" class="inquiry-submit">${compact ? c.sendMessage : c.submit}</button></div>
       <p role="status" aria-live="polite" aria-atomic="true" data-inquiry-status tabindex="-1"></p>
     </form>`;
 }
