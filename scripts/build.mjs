@@ -44,15 +44,26 @@ try {
   // Previously shared listing images should show the same branding as their new destination.
   for (const lang of languages)
     await cp(join(stage, 'social', 'domains-' + lang + '.jpg'), join(stage, 'social', 'domain-offers-' + lang + '.jpg'));
-  // Disable the former receiver even when this release is copied over an older installation.
-  await write('domains/.htaccess', [
+  const domainDirectoryRules = [
     'Options -Indexes',
+    '<IfModule mod_headers.c>',
+    '  <Files "index.html">',
+    '    Header set Cache-Control "no-cache"',
+    '  </Files>',
+    '</IfModule>',
+    '',
+  ].join('\n');
+  // Disable the former receiver even when this release is copied over an older installation.
+  await write('domains/.htaccess', domainDirectoryRules + [
     '<FilesMatch "^(?:offer\\.php|listings\\.json)$">',
     '  Require all denied',
     '</FilesMatch>',
     '',
   ].join('\n'));
-  await write('fr/domaines/.htaccess', 'Options -Indexes\n');
+  await write('fr/domaines/.htaccess', domainDirectoryRules);
+  const listingWorker = await readFile(join(root, 'src/domain-navigation-worker.js'));
+  for (const lang of languages)
+    await write(join(href(lang, 'domains'), 'listing-navigation.js'), listingWorker);
   for (const id of Object.keys(routes))
     for (const lang of languages) {
       let page;

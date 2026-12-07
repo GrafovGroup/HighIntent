@@ -246,6 +246,14 @@ function attachForm(form) {
 }
 
 if (typeof document !== 'undefined') {
+  const onDirectory = document.body.dataset.page === 'domains';
+  if (onDirectory || document.querySelector('form[data-inquiry="domain"]')) {
+    const scope = document.documentElement.lang.startsWith('fr') ? '/fr/domaines/' : '/domains/';
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register(scope + 'listing-navigation.js', { scope, updateViaCache: 'none' }).catch(() => {});
+    }
+    if (onDirectory) import('./domain-redirect-recovery.js').catch(() => {});
+  }
   const menu = document.querySelector('.mobile-menu');
   if (menu) {
     menu.addEventListener('click', (event) => {

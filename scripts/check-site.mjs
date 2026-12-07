@@ -360,6 +360,8 @@ assert.deepEqual(
 const root = html.get('/'),
   missing = html.get('/404.html');
 const listingRoutes = new Set([...domainById.keys()].flatMap(id => Object.values(routeMap[id])));
+await asset('/assets/domain-redirect-recovery.js');
+for (const lang of languages) await asset(href(lang, 'domains') + 'listing-navigation.js');
 if (folvora) {
   for (const [path, source] of html) {
     assert(!tags(source, 'link').some(t => /^\/assets\/silver\.css(?:\?|$)/.test(t.href)), path + ' flat theme');
