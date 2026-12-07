@@ -6,10 +6,9 @@ import { domainOfferAmountPattern } from '../public/assets/inquiry.js';
 
 const text = {
   en: {
-    language: 'Language', home: 'High Intent home', domains: 'Domains', inquire: 'Inquire about this domain',
+    language: 'Language', home: 'High Intent home', domains: 'Domains', inquire: 'SEND US YOUR OFFER',
     heading: name => 'Inquiry about ' + name, seoTitle: name => name + ' Domain Inquiry',
     description: name => `Ask High Intent about pricing and availability for ${name}, or send an offer for the domain name in Canadian or US dollars.`,
-    intro: 'Ask for pricing or make an offer for the domain name. We’ll reply by email.',
     name: 'Full name', email: 'Email address', phone: 'Phone number',
     company: 'Company', extra: 'Add company or phone details', offer: 'Purchase offer', currency: 'Offer currency',
     amountHint: 'Enter an amount greater than zero with up to two decimal places.',
@@ -17,10 +16,9 @@ const text = {
     send: 'Send inquiry', privacy: 'Privacy policy', emailInstead: 'Email us directly',
   },
   fr: {
-    language: 'Langue', home: 'Accueil de High Intent', domains: 'Noms de domaine', inquire: 'Demander des renseignements',
+    language: 'Langue', home: 'Accueil de High Intent', domains: 'Noms de domaine', inquire: 'ENVOYEZ-NOUS VOTRE OFFRE',
     heading: name => 'Demande au sujet de ' + name, seoTitle: name => name + ' · Demande de renseignements',
     description: name => `Renseignez-vous auprès de High Intent sur le prix et la disponibilité de ${name}, ou faites une offre en dollars canadiens ou américains.`,
-    intro: 'Demandez le prix du nom de domaine ou faites une offre. Nous vous répondrons par courriel.',
     name: 'Nom complet', email: 'Adresse courriel', phone: 'Numéro de téléphone',
     company: 'Entreprise', extra: 'Ajouter une entreprise ou un numéro de téléphone', offer: 'Offre d’achat', currency: 'Devise de l’offre',
     amountHint: 'Indiquez un montant supérieur à zéro avec au plus deux décimales.',
@@ -48,7 +46,6 @@ function inquiryForm(domain, lang) {
     <div hidden><input name="_gotcha" autocomplete="off" tabindex="-1"></div>
     <h2 id="inquiry-heading" data-inquiry-heading>${c.inquire}</h2>
     <div data-inquiry-content>
-      <p class="listing-intro">${c.intro}</p>
       <div class="listing-fields">
         ${field(c, 'name', 'autocomplete="name" maxlength="120" required')}
         ${field(c, 'email', 'type="email" autocomplete="email" maxlength="254" required')}

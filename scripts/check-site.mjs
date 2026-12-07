@@ -537,7 +537,7 @@ for (const [id, pair] of Object.entries(routeMap)) {
     const imageUrl = new URL(metadata['og:image']);
     check(imageUrl.origin === site && !imageUrl.hash, 'social image origin');
     const folvoraVersion = { home: 'active-buyers-caps', services: 'brand-strategy', contact: 'lets-talk', domains: 'brand-domains', 'domain-acquisition': 'brand-domains' }[id] ?? 'monochrome';
-    const shareVersion = domainById.has(id) ? 'domain-contact' : folvora && folvoraVersion;
+    const shareVersion = domainById.has(id) ? 'send-offer' : folvora && folvoraVersion;
     check(imageUrl.search === (shareVersion ? '?v=' + shareVersion : ''), 'social image version');
     check(!imageUrl.pathname.startsWith('/social/domain-offers-'), 'retired offer image used for sharing');
     useUnique(socialSet, imageUrl.href, 'social image URL');

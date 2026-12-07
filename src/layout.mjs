@@ -235,7 +235,7 @@ export function layout(id, lang, page, {
     pageStyles.push(style(id === 'home' ? homeStyle : 'studio-interiors.css'), ...extraStyles.map(style));
   }
   const imageURL = new URL(page.socialImage?.path ?? ('/social/' + id + '-' + lang + '.jpg'), config.origin);
-  if (listing || socialImageVersion) imageURL.searchParams.set('v', listing ? 'domain-contact' : socialImageVersion);
+  if (listing || socialImageVersion) imageURL.searchParams.set('v', listing ? 'send-offer' : socialImageVersion);
   const imageAlt = page.socialImage?.alt ?? page.title;
   return `<!doctype html>
 <html lang="${locales[lang]}"${config.analyticsEnabled ? ' data-analytics="enabled"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
