@@ -61,8 +61,7 @@ function homepage(lang) {
   const t = content[lang];
   return `<section class="folio-hero" aria-labelledby="masthead-title">
     <picture class="folio-scene">
-      <source media="(max-width: 640px)" srcset="/images/folvora/black-fade-mobile.webp" width="1672" height="941">
-      <img src="/images/folvora/black-fade.webp" width="1672" height="941" fetchpriority="high" alt="">
+      <img src="/images/folvora/black-fade-mobile.webp" width="1672" height="941" fetchpriority="high" alt="">
     </picture>
     <p class="folio-wordmark" aria-hidden="true">${wordmarkLetters(wordmark)}</p>
     <div class="folio-hero-base">
