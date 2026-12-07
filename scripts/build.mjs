@@ -95,7 +95,7 @@ try {
     }
     redirectRules.push(`RewriteRule ${pattern} ${to} [R=301,L${fragment ? ',NE' : ''}]`);
   }
-  const xml = Object.values(routes).flatMap((pair) =>
+  const xml = Object.entries(routes).filter(([id]) => !domainById.has(id)).flatMap(([, pair]) =>
     languages.map(
       (lang) =>
         `  <url><loc>${origin + pair[lang]}</loc>${languages.map((l) => `<xhtml:link rel="alternate" hreflang="${locales[l]}" href="${origin + pair[l]}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${origin + pair.en}"/></url>`,
@@ -144,6 +144,9 @@ try {
             'RewriteRule ^ https://highintent.ca%1 [R=301,L,NE]',
           ]
         : []),
+      // Only the friendly listing URL serves the form. DirectoryIndex still works internally.
+      'RewriteCond %{THE_REQUEST} \\s/+[^?\\s]*/index\\.html[?\\s] [NC]',
+      'RewriteRule ^(?:domains|fr/domaines)/[^/]+\\.[^/]+/index\\.html$ - [R=404,L,NC]',
       'RewriteRule ^$ /en/ [R=302,L]',
       ...redirectRules,
       '</IfModule>',

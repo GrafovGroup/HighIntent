@@ -222,7 +222,7 @@ export function layout(id, lang, page, {
     pageStyles.push(style('interior.css'), style('inquiry.css'), style('low-light.css'));
     if (servicePage) pageStyles.push(style('services.css'));
     else {
-      if (id === 'domains') pageStyles.push(style('domain-directory.css?v=square-buttons'));
+      if (id === 'domains') pageStyles.push(style('domain-directory.css?v=domain-strategy'));
       pageStyles.push(style('secondary.css'));
     }
     if (includeSilverStyles) pageStyles.push(style('silver.css'));
@@ -238,7 +238,7 @@ export function layout(id, lang, page, {
   const imageAlt = page.socialImage?.alt ?? page.title;
   return `<!doctype html>
 <html lang="${locales[lang]}"${config.analyticsEnabled ? ' data-analytics="enabled"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${desc}"><meta name="robots" content="${config.production ? 'index, follow' : 'noindex, nofollow'}"><link rel="canonical" href="${url}">
+<title>${esc(title)}</title><meta name="description" content="${desc}"><meta name="robots" content="${config.production && !listing ? 'index, follow' : 'noindex, nofollow'}"><link rel="canonical" href="${url}">
 ${['en', 'fr'].map((l) => `<link rel="alternate" hreflang="${locales[l]}" href="${abs(href(l, id))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(href('en', id))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="High Intent"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locales[lang].replace('-', '_')}"><meta property="og:locale:alternate" content="${locales[other].replace('-', '_')}"><meta property="og:image" content="${imageURL}"><meta property="og:image:width" content="${page.socialImage?.width ?? 1200}"><meta property="og:image:height" content="${page.socialImage?.height ?? 630}"><meta property="og:image:alt" content="${esc(imageAlt)} | High Intent"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/brand/bubble.svg?v=flat" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>${pageStyles.join('')}

@@ -38,7 +38,8 @@ const server = createServer(async (req, res) => {
       res.writeHead(301, { Location: target.pathname + target.search + target.hash }).end();
       return;
     }
-    if (path.split('/').some((s) => s.startsWith('.'))) throw new Error('unavailable');
+    if (path.split('/').some((s) => s.startsWith('.')) || /^\/(?:domains|fr\/domaines)\/[^/]+\.[^/]+\/index\.html$/i.test(path))
+      throw new Error('unavailable');
     const headerImage = headerPreview?.headerImageFile(path);
     let file = headerImage || resolve(root, '.' + path);
     if (!headerImage && !file.startsWith(root + sep)) throw new Error('unavailable');

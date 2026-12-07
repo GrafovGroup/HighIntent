@@ -1,6 +1,5 @@
 import { href } from './routes.mjs';
 import { chatLabels } from './ui.mjs';
-import { domainById, domainDisplayName } from './content/domains.mjs';
 
 const copy = {
   en: {
@@ -21,7 +20,6 @@ const copy = {
     closing: 'What should buyers know you for?',
     closingText: 'Tell us about the brand you’re building, whether you’re starting with an idea, a shortlist or a name you already own.',
     acquisition: 'How we handle domain acquisition',
-    portfolio: 'Domain portfolio',
   },
   fr: {
     title: 'Noms de domaine',
@@ -41,7 +39,6 @@ const copy = {
     closing: 'Pourquoi vos clients devraient-ils se souvenir de vous?',
     closingText: 'Parlez-nous de la marque que vous bâtissez, que vous en soyez à la première idée, à quelques noms possibles ou à un domaine qui vous appartient déjà.',
     acquisition: 'Notre service d’acquisition de domaines',
-    portfolio: 'Noms de domaine',
   },
 };
 
@@ -64,10 +61,6 @@ export function domainDirectoryPage(lang) {
       <section class="domain-acquire domain-columns" id="listed-domains" aria-labelledby="domain-acquire-title">
         <h2 id="domain-acquire-title">${c.closing}</h2><div id="make-offer"><p>${c.closingText}</p><a data-consultation-cta href="${contact}">${chatLabels[lang]}</a></div>
       </section>
-      <nav class="domain-portfolio" id="domain-portfolio" aria-labelledby="domain-portfolio-title">
-        <h2 id="domain-portfolio-title">${c.portfolio}</h2>
-        <ul role="list">${[...domainById].map(([id, name]) => `<li><a href="${href(lang, id)}">${domainDisplayName(name)}</a></li>`).join('')}</ul>
-      </nav>
     </div>`,
   };
 }

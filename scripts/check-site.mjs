@@ -307,7 +307,6 @@ function checkPortfolio(source, id, lang, path) {
 
 function checkDirectoryLinks(source, id, lang, path) {
   const directory = href(lang, 'domains');
-  const listingPaths = [...domainById].map(([key, domain]) => [href(lang, key), domainDisplayName(domain)]);
   if (domainById.has(id)) {
     const heading = source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
     assert.equal(heading?.[1].replace(/<[^>]+>/g, '').trim(), domainDisplayName(domainById.get(id)), path + ' domain name heading');
@@ -328,6 +327,10 @@ function checkDirectoryLinks(source, id, lang, path) {
     return;
   }
   const label = lang === 'en' ? 'Domains' : 'Domaines';
+  for (const link of tags(source, 'a')) {
+    const url = new URL(link.href, absolute(path));
+    assert(url.origin !== site || !listingRoutes.has(url.pathname.replace(/(?:\/index\.html|\/)?$/, '/')), path + ' links to an unlisted domain page');
+  }
   const active = id === 'domains' ? 'page' : undefined;
   for (const menu of ['main-nav', 'mobile-nav']) {
     const matching = linksWithText(navigationBody(source, menu)).filter((link) => link.href === directory);
@@ -339,12 +342,8 @@ function checkDirectoryLinks(source, id, lang, path) {
   const market = source.match(/<div class="domain-market">([\s\S]*?)<\/main>/i)?.[1];
   assert(market, path + ' domain strategy content');
   const contact = href(lang, 'contact') + '#consultation';
-  const listingUrls = new Set(listingPaths.map(([url]) => url));
-  const marketLinks = linksWithText(market);
-  assert(targets.get(path).has('domain-portfolio'), path + ' listing portfolio section');
-  assert.deepEqual(marketLinks.filter(link => listingUrls.has(link.href)).map(link => [link.href, link.text]),
-    listingPaths, path + ' hub links to available domains');
-  assert.deepEqual(marketLinks.map(link => link.href).filter(link => !listingUrls.has(link)),
+  assert(!targets.get(path).has('domain-portfolio'), path + ' removed portfolio section');
+  assert.deepEqual(linksWithText(market).map(link => link.href),
     [contact, href(lang, 'domain-acquisition'), contact], path + ' domain strategy calls to action');
   for (const anchor of ['domain-value', 'listed-domains', 'make-offer', 'buying-steps'])
     assert(targets.get(path).has(anchor), path + ' legacy bookmark #' + anchor);
@@ -459,7 +458,7 @@ for (const match of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   assert(loc && !siteEntries.has(loc), 'Missing or duplicate sitemap location');
   siteEntries.set(loc, alternateTags(match[1], 'xhtml:link'));
 }
-assert.deepEqual(new Set(siteEntries.keys()), new Set([...expected].map(absolute)), 'Sitemap coverage');
+assert.deepEqual(new Set(siteEntries.keys()), new Set([...expected].filter(path => !listingRoutes.has(path)).map(absolute)), 'Public sitemap coverage');
 for (const [id, pair] of Object.entries(routeMap)) {
   for (const lang of languages) {
     const path = pair[lang],
@@ -501,13 +500,14 @@ for (const [id, pair] of Object.entries(routeMap)) {
     const canonical = links.filter((t) => t.rel === 'canonical');
     check(canonical.length === 1 && canonical[0].href === url, 'canonical URL');
     assert.deepEqual(alternateTags(source), alternatives(pair), path + ' page alternates');
-    assert.deepEqual(siteEntries.get(url), alternatives(pair), path + ' sitemap alternates');
+    if (domainById.has(id)) check(!siteEntries.has(url), 'unlisted domain excluded from sitemap');
+    else assert.deepEqual(siteEntries.get(url), alternatives(pair), path + ' sitemap alternates');
     check(
       tags(source, 'a').some((a) => a.hreflang === locales[other] && a.href === pair[other]),
       'language switch',
     );
     check(
-      metadata.robots === (config.production ? 'index, follow' : 'noindex, nofollow'),
+      metadata.robots === (config.production && !domainById.has(id) ? 'index, follow' : 'noindex, nofollow'),
       'indexing directive',
     );
     check(
