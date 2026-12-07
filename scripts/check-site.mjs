@@ -437,6 +437,13 @@ for (const [path, target] of [['/en/projects/', '/en/#work'], ['/fr/projets/', '
   assert.equal(redirectTarget(path), target, path + ' portfolio index');
   assert(!permanentRules.some(rule => rule.pattern.test(path.slice(1) + 'tiling/')), path + ' project detail still reachable');
 }
+const directRule = apache.match(/^RewriteRule (\S+) \$1\/index\.html \[L\]$/m);
+assert(directRule, 'Direct listing URLs must serve the form without a redirect');
+const directPattern = new RegExp(directRule[1]);
+for (const path of expected) {
+  const withoutSlash = path.slice(1, -1);
+  assert.equal(directPattern.test(withoutSlash), listingRoutes.has(path), path + ' direct listing scope');
+}
 for (const listing of listingRoutes)
   for (const variant of [listing, listing.slice(0,-1), listing+'index.html']) {
     assert.equal(redirectTarget(variant), undefined, variant + ' listing preview route');

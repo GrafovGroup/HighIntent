@@ -2,10 +2,13 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { buildDirectory as root, folvora } from './build-target.mjs';
-import { redirectTarget } from '../src/routes.mjs';
+import { redirectTarget, routes } from '../src/routes.mjs';
+import { domainById } from '../src/content/domains.mjs';
 import { config } from '../src/config.mjs';
 const headerPreview = folvora && !config.production ? await import('../mockups/folvora/header-preview.mjs') : null;
 const port = Number(process.env.PORT || (folvora ? 4174 : 4173));
+const directListingPaths = new Set([...domainById.keys()].flatMap(id =>
+  Object.values(routes[id]).map(path => path.slice(0, -1))));
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -44,7 +47,7 @@ const server = createServer(async (req, res) => {
     let file = headerImage || resolve(root, '.' + path);
     if (!headerImage && !file.startsWith(root + sep)) throw new Error('unavailable');
     if ((await stat(file)).isDirectory()) {
-      if (!path.endsWith('/')) {
+      if (!path.endsWith('/') && !directListingPaths.has(path)) {
         res.writeHead(301, { Location: path + '/' + url.search }).end();
         return;
       }

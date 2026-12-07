@@ -151,10 +151,27 @@ export function signal(name) {
   window.dispatchEvent(new CustomEvent('highintent:measure', { detail: { event: name, language } }));
 }
 
+// An older release permanently redirected both listing addresses to the directory.
+async function restoreListingAddress() {
+  const path = window.location.pathname.replace(/\/$/, '');
+  try {
+    const refreshed = await Promise.all([path, path + '/'].map(async (address) => {
+      const response = await fetch(address, { cache: 'reload', mode: 'same-origin', redirect: 'error' });
+      if (!response.ok) return false;
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      return page.body.dataset.page === document.body.dataset.page;
+    }));
+    if (refreshed.every(Boolean)) history.replaceState(history.state, '', path + window.location.hash);
+  } catch {
+    // The form at the recovery URL is usable even if refreshing the cache fails.
+  }
+}
+
 function attachForm(form) {
   const lang = form.dataset.lang;
   const copy = messages[lang];
   const kind = Object.hasOwn(fieldSets, form.dataset.inquiry) ? form.dataset.inquiry : 'consultation';
+  if (kind === 'domain' && window.location.search === '?restore=1') void restoreListingAddress();
   const send = createSubmission(form.action, lang, fetch, kind);
   const status = form.querySelector('[data-inquiry-status]');
   const button = form.querySelector('button[type=submit]');

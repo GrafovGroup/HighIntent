@@ -125,11 +125,18 @@ try {
     `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">${errorStyles.map(file => `<link rel="stylesheet" href="/assets/${file}">`).join('')}<link rel="icon" href="/brand/bubble.svg?v=flat"><title>Page not found · Page introuvable | High Intent</title>${errorScript}</head>
 <body data-page="not-found"><main class="missing-page"><img src="/brand/bubble.svg?v=flat" width="48" height="48" alt="High Intent"><p class="eyebrow">404</p><h1>Page not found</h1><p>Return to the <a href="/en/">English homepage</a>.</p><section lang="fr-CA"><h2>Page introuvable</h2><p>Retourner à <a href="/fr/">l’accueil en français</a>.</p></section></main></body></html>\n`,
   );
+  const domainNames = [...domainById.values()].map(domain => domain.replaceAll('.', '\\.')).join('|');
+  const listingPath = `(?:domains|fr/domaines)/(?:${domainNames})`;
   await write(
     '.htaccess',
     [
       'DirectoryIndex index.html',
       'ErrorDocument 404 /404.html',
+      '<IfModule !LiteSpeed>',
+      `<If "%{REQUEST_URI} =~ m#^/${listingPath}$#">`,
+      'DirectorySlash Off',
+      '</If>',
+      '</IfModule>',
       '<IfModule mod_rewrite.c>',
       'RewriteEngine On',
       ...(config.production && origin === 'https://highintent.ca'
@@ -147,6 +154,7 @@ try {
       // Only the friendly listing URL serves the form. DirectoryIndex still works internally.
       'RewriteCond %{THE_REQUEST} \\s/+[^?\\s]*/index\\.html[?\\s] [NC]',
       'RewriteRule ^(?:domains|fr/domaines)/[^/]+\\.[^/]+/index\\.html$ - [R=404,L,NC]',
+      `RewriteRule ^(${listingPath})$ $1/index.html [L]`,
       'RewriteRule ^$ /en/ [R=302,L]',
       ...redirectRules,
       '</IfModule>',
