@@ -13,7 +13,6 @@ const labels = {
     domains: 'Domains',
     contact: 'Contact',
     about: 'About',
-    coverage: 'Canadian coverage',
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
     legal: 'Legal information',
@@ -37,7 +36,6 @@ const labels = {
     domains: 'Domaines',
     contact: 'Contact',
     about: 'À propos',
-    coverage: 'Couverture au Canada',
     privacy: 'Politique de confidentialité',
     terms: 'Conditions d’utilisation',
     legal: 'Renseignements juridiques',
@@ -97,7 +95,7 @@ function footer(id, lang, wordmark) {
     `<a href="${href(lang, key)}"${id === key ? ' aria-current="page"' : ''}>${t[key]}</a>`
   ).join('\n');
   const agency = domainById.has(id) ? '' : `<div class="foot-grid"><div><a class="brand foot-brand" href="${href(lang, 'home')}" aria-label="High Intent · ${t.home}"><img src="/brand/bubble.svg?v=flat" width="64" height="64" alt=""></a><p>${t.position}</p></div>
-      <div class="foot-links"><h2>${t.company}</h2>${['about', 'coverage'].map((key) => `<a href="${href(lang, key)}">${t[key]}</a>`).join('')}</div>
+      <div class="foot-links"><h2>${t.company}</h2><a href="${href(lang, 'about')}">${t.about}</a></div>
       <div class="foot-links"><h2>${t.footerContact}</h2><a href="${href(lang, 'contact')}">${t.contact}</a><a href="mailto:${config.email}">${config.email}</a></div>
     </div>`;
   return `<footer class="footer" id="footer"><div class="wrap">
