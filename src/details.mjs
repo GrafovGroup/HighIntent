@@ -41,31 +41,25 @@ const general = {
         heading: 'Reach buyers ready to act',
         body: 'When buyers are comparing suppliers, a useful next step might be a specification sheet, a pricing discussion or a quote. Connect the search to that next step, then follow the inquiry through to a sales decision.',
       },
-    },
-    approach: {
-      title: 'How we work',
-      seo: {
-        title: 'How We Build B2B Brands Around Buyer Decisions',
-        description:
-          'See how buyers’ words shape your positioning, how we help you acquire a domain, and how we set the scope and fees for brand and website projects.',
+      process: {
+        body:
+          'We start with a recent sale. What did the buyer call your category? Why did they choose you? Their words help us decide what your brand should stand for and how to express it in your name, your website and your sales conversations.',
+        heading: 'How we scope the work',
+        steps: [
+          [
+            'Trace a buying decision',
+            'We review customer questions, proposals and available search data with your team. You receive a short brief identifying the buyers to reach, what they need to know and the first change we recommend. The proposal states whether this review is included in setup or priced separately.',
+          ],
+          [
+            'Agree on a project',
+            'We agree on deliverables, fees and approvals before work begins. You might need a messaging guide, a website or an address that fits your new brand. For [domain acquisition](domain-acquisition), we agree on your budget and get your approval before contacting an owner.',
+          ],
+          [
+            'Run and review campaigns',
+            'For ongoing campaigns, we agree on setup costs, a monthly management fee and the media budget you pay directly. We review which inquiries led to a sales conversation or proposal. That feedback guides the next round of targeting, page changes and follow-up.',
+          ],
+        ],
       },
-      description:
-        'We start with a recent sale. What did the buyer call your category? Why did they choose you? Their words help us decide what your brand should stand for and how to express it in your name, your website and your sales conversations.',
-      heading: 'How we scope the work',
-      steps: [
-        [
-          'Trace a buying decision',
-          'We review customer questions, proposals and available search data with your team. You receive a short brief identifying the buyers to reach, what they need to know and the first change we recommend. The proposal states whether this review is included in setup or priced separately.',
-        ],
-        [
-          'Agree on a project',
-          'We agree on deliverables, fees and approvals before work begins. You might need a messaging guide, a website or an address that fits your new brand. For [domain acquisition](domain-acquisition), we agree on your budget and get your approval before contacting an owner.',
-        ],
-        [
-          'Run and review campaigns',
-          'For ongoing campaigns, we agree on setup costs, a monthly management fee and the media budget you pay directly. We review which inquiries led to a sales conversation or proposal. That feedback guides the next round of targeting, page changes and follow-up.',
-        ],
-      ],
     },
     about: {
       title: 'About High Intent',
@@ -133,31 +127,25 @@ const general = {
         heading: 'Joindre les acheteurs prêts à agir',
         body: 'Un acheteur qui compare des fournisseurs peut chercher une fiche technique, vouloir discuter des prix ou demander une soumission. Nous facilitons cette démarche et suivons la demande avec vos ventes jusqu’à la décision d’achat.',
       },
-    },
-    approach: {
-      title: 'Notre approche',
-      seo: {
-        title: 'Notre approche de la stratégie de marque B2B',
-        description:
-          'Voyez comment les mots de vos clients orientent votre marque, comment nous vous aidons à acquérir un domaine et comment nous définissons le mandat et les honoraires.',
+      process: {
+        body:
+          'Nous partons d’une vente récente. Quels mots le client a-t-il employés pour décrire ce qu’il cherchait? Pourquoi vous a-t-il choisi? Ses réponses nous aident à préciser ce qui distingue votre marque et à l’exprimer dans votre nom, votre site et vos échanges avec les acheteurs.',
+        heading: 'Comment nous définissons le mandat',
+        steps: [
+          [
+            'Reconstituer une décision d’achat',
+            'Avec votre équipe, nous examinons les questions des clients, les propositions commerciales et les données de recherche disponibles. Vous recevez une synthèse des acheteurs à joindre, des réponses qu’ils cherchent et de la première amélioration recommandée. La proposition précise si cette analyse est facturée séparément ou comprise dans la mise en place.',
+          ],
+          [
+            'Définir le projet',
+            'Avant de commencer, nous convenons des livrables, des honoraires et des approbations nécessaires. Il peut s’agir d’un guide de messages, d’un site Web ou d’une adresse pour votre nouvelle marque. Pour [acquérir un nom de domaine](domain-acquisition), nous fixons le budget avec vous et obtenons votre accord avant de joindre le propriétaire.',
+          ],
+          [
+            'Gérer les campagnes dans la durée',
+            'Pour une campagne en continu, nous convenons des frais de mise en place, des honoraires mensuels et du budget média que vous versez directement aux plateformes. Nous examinons les demandes qui ont mené à une discussion ou à une soumission pour ajuster le ciblage, les pages et le suivi.',
+          ],
+        ],
       },
-      description:
-        'Nous partons d’une vente récente. Quels mots le client a-t-il employés pour décrire ce qu’il cherchait? Pourquoi vous a-t-il choisi? Ses réponses nous aident à préciser ce qui distingue votre marque et à l’exprimer dans votre nom, votre site et vos échanges avec les acheteurs.',
-      heading: 'Comment nous définissons le mandat',
-      steps: [
-        [
-          'Reconstituer une décision d’achat',
-          'Avec votre équipe, nous examinons les questions des clients, les propositions commerciales et les données de recherche disponibles. Vous recevez une synthèse des acheteurs à joindre, des réponses qu’ils cherchent et de la première amélioration recommandée. La proposition précise si cette analyse est facturée séparément ou comprise dans la mise en place.',
-        ],
-        [
-          'Définir le projet',
-          'Avant de commencer, nous convenons des livrables, des honoraires et des approbations nécessaires. Il peut s’agir d’un guide de messages, d’un site Web ou d’une adresse pour votre nouvelle marque. Pour [acquérir un nom de domaine](domain-acquisition), nous fixons le budget avec vous et obtenons votre accord avant de joindre le propriétaire.',
-        ],
-        [
-          'Gérer les campagnes dans la durée',
-          'Pour une campagne en continu, nous convenons des frais de mise en place, des honoraires mensuels et du budget média que vous versez directement aux plateformes. Nous examinons les demandes qui ont mené à une discussion ou à une soumission pour ajuster le ciblage, les pages et le suivi.',
-        ],
-      ],
     },
     about: {
       title: 'À propos de High Intent',
@@ -225,8 +213,8 @@ function serviceHero(lang, page) {
 }
 
 function sectionRows(lang, content, rows, id = '') {
-  return `<section class="wrap inside-section inside-columns"${id ? ` id="${id}"` : ''}>
-    <div class="inside-section-intro"><h2>${esc(content.heading)}</h2>
+  return `<section class="wrap inside-section inside-columns"${id ? ` id="${id}" tabindex="-1" aria-labelledby="${id}-title"` : ''}>
+    <div class="inside-section-intro"><h2${id ? ` id="${id}-title"` : ''}>${esc(content.heading)}</h2>
       ${content.body ? `<p>${linkedCopy(lang, content.body)}</p>` : ''}</div>
     <div class="inside-rows">${rows.join('')}</div>
   </section>`;
@@ -236,14 +224,20 @@ function rowsFor(lang, steps) {
   return steps.map(([title, body]) => `<article><h3>${esc(title)}</h3><p>${linkedCopy(lang, body)}</p></article>`);
 }
 
+export function serviceProcess(lang) {
+  const process = general[lang].services.process;
+  return sectionRows(lang, process, rowsFor(lang, process.steps), 'process');
+}
+
 function serviceDirectory(lang, page) {
-  return Object.entries(serviceGroups).map(([group, ids]) => {
+  const groups = Object.entries(serviceGroups).map(([group, ids]) => {
     const rows = ids.map((id) => {
       const { title, benefit } = services[id][lang];
       return `<a href="${href(lang, id)}"><h3>${esc(title)}</h3><p>${esc(benefit)}</p></a>`;
     });
     return sectionRows(lang, page[group], rows);
-  }).join('');
+  });
+  return groups.join('') + serviceProcess(lang);
 }
 
 function examplePanel(lang, [title, text]) {

@@ -37,7 +37,10 @@ export function talkSection(lang, { page = 'home' } = {}) {
         <p>${esc(copy.intro)}</p>
       </header>
       <div class="talk-panel">
-        <img class="talk-emblem" src="/brand/bubble.svg?v=flat" width="45" height="45" alt="" aria-hidden="true">
+        <div class="talk-signature" id="brand-signature" aria-hidden="true" data-motion-src="/brand/wordmark-to-bubble.svg">
+          <img src="/brand/bubble.svg?v=flat" width="64" height="64" alt="">
+        </div>
+        <script type="module" src="/assets/folvora/brand-signature.js"></script>
         ${inquiryForm(lang, { page, compact: true })}
       </div>
       <div class="talk-aside">

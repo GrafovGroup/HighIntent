@@ -33,6 +33,7 @@ for (const [id, entry] of editorial) {
 try {
   await cp(join(root, 'public'), stage, { recursive: true });
   if (theme) {
+    await cp(join(root, 'mockups/wordmark-motion/wordmark-to-bubble.svg'), join(stage, 'brand/wordmark-to-bubble.svg'));
     for (const dir of ['assets', 'images']) {
       await cp(join(root, 'mockups/folvora', dir), join(stage, dir, 'folvora'), { recursive: true });
     }
@@ -41,9 +42,11 @@ try {
     }
     await cp(join(root, 'mockups/folvora/social'), join(stage, 'social'), { recursive: true });
   }
-  // Previously shared listing images should show the same branding as their new destination.
-  for (const lang of languages)
+  // Keep shared images for retired pages in sync with their destinations.
+  for (const lang of languages) {
     await cp(join(stage, 'social', 'domains-' + lang + '.jpg'), join(stage, 'social', 'domain-offers-' + lang + '.jpg'));
+    await cp(join(stage, 'social', 'services-' + lang + '.jpg'), join(stage, 'social', 'approach-' + lang + '.jpg'));
+  }
   const domainDirectoryRules = [
     'Options -Indexes',
     '<IfModule mod_headers.c>',

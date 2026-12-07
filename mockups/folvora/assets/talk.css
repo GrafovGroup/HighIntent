@@ -60,7 +60,22 @@ main .talk-section:focus-visible { outline: none; }
   background: var(--surface);
   color: var(--ink);
 }
-.talk-emblem { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 1.4rem; }
+.talk-signature {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 18rem);
+  aspect-ratio: 4 / 1;
+  margin: 0 auto 1.5rem;
+  scroll-margin-top: calc(var(--folio-header) + 1.25rem);
+  mix-blend-mode: screen;
+}
+.talk-signature img { grid-area: 1 / 1; width: 23.25%; height: auto; }
+.talk-signature .signature-motion { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .talk-signature .signature-motion { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .talk-signature:has(.signature-motion) img:first-child { visibility: hidden; }
+}
 .talk-panel [data-inquiry-heading] { margin: 0; color: var(--ink); font: 500 clamp(1.8rem, 2.6vw, 2.75rem)/1.03 var(--sans); letter-spacing: -.055em; text-wrap: pretty; }
 .talk-panel .inquiry-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.6rem; }
 .talk-panel .inquiry-field { gap: .4rem; }

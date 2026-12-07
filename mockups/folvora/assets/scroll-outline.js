@@ -1,15 +1,15 @@
 const wordmark = document.querySelector('.folio-wordmark');
 const footerMark = document.querySelector('.foot-wordmark');
 const header = document.querySelector('.site-header');
-const headings = Array.from(document.querySelectorAll('main h1, main h2'), element => ({
+const headings = Array.from(document.querySelectorAll('main :is(h1, h2):not(.listing-page *)'), element => ({
   element,
   start: 0,
   end: 0,
 }));
 const motion = matchMedia('screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
-const animateMarks = wordmark && footerMark;
+const targets = [wordmark, footerMark, ...headings.map(heading => heading.element)].filter(Boolean);
 
-if (headings.length && 'ResizeObserver' in window && CSS.supports('-webkit-text-stroke', '1px white')) {
+if (targets.length && 'ResizeObserver' in window && CSS.supports('-webkit-text-stroke', '1px white')) {
   let frame = 0;
   let outlineDistance = 1;
   let footerStart = 0;
@@ -24,9 +24,10 @@ if (headings.length && 'ResizeObserver' in window && CSS.supports('-webkit-text-
   function render() {
     frame = 0;
     const y = Math.max(0, window.scrollY);
-    if (animateMarks) {
-      setProgress(wordmark, y / outlineDistance);
-      setProgress(footerMark, (y - footerStart) / (footerEnd - footerStart));
+    if (wordmark) setProgress(wordmark, y / outlineDistance);
+    if (footerMark) {
+      const travel = footerEnd - footerStart;
+      setProgress(footerMark, travel > 0 ? (y - footerStart) / travel : 1);
     }
     for (const heading of headings) {
       const distance = heading.end - heading.start;
@@ -44,14 +45,16 @@ if (headings.length && 'ResizeObserver' in window && CSS.supports('-webkit-text-
     const height = window.innerHeight;
     const headerHeight = header?.offsetHeight ?? 0;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - height);
-    if (animateMarks) {
+    if (wordmark) {
       const markBox = wordmark.getBoundingClientRect();
       const gapAboveMark = markBox.top + y - headerHeight;
       // Finish the two-stage reveal while the lower half of the mark is still visible.
       outlineDistance = Math.max(1, gapAboveMark + markBox.height * .5);
+    }
+    if (footerMark) {
       const footerTop = footerMark.getBoundingClientRect().top + y;
       footerStart = Math.max(0, footerTop - height);
-      footerEnd = Math.max(footerStart + 1, Math.min(footerTop - height * .45, maxScroll - 8));
+      footerEnd = Math.min(footerTop - height * .45, maxScroll - 8);
     }
     for (const heading of headings) {
       const box = heading.element.getBoundingClientRect();
@@ -77,11 +80,7 @@ if (headings.length && 'ResizeObserver' in window && CSS.supports('-webkit-text-
 
   function configure() {
     if (motion.matches) {
-      for (const { element } of headings) element.dataset.scrollOutline = '';
-      if (animateMarks) {
-        wordmark.dataset.scrollOutline = '';
-        footerMark.dataset.scrollOutline = '';
-      }
+      for (const element of targets) element.dataset.scrollOutline = '';
       measure();
       layoutObserver.observe(document.body);
       window.addEventListener('scroll', schedule, { passive: true });
@@ -94,15 +93,9 @@ if (headings.length && 'ResizeObserver' in window && CSS.supports('-webkit-text-
       layoutObserver.disconnect();
       cancelAnimationFrame(frame);
       frame = 0;
-      for (const { element } of headings) {
+      for (const element of targets) {
         delete element.dataset.scrollOutline;
         element.style.removeProperty('--outline-progress');
-      }
-      if (animateMarks) {
-        for (const mark of [wordmark, footerMark]) {
-          delete mark.dataset.scrollOutline;
-          mark.style.removeProperty('--outline-progress');
-        }
       }
     }
   }

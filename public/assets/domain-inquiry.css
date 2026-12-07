@@ -1,17 +1,9 @@
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
-}
-:root {color-scheme: dark}
-* {box-sizing: border-box}
-body {margin: 0; background: #0b0b0b; color: #f7f7f7; font: 400 1rem/1.5 'DM Sans', Arial, sans-serif}
+:root {scroll-padding-top: 0; scroll-behavior: auto}
+body {background: #0b0b0b}
+body > main {margin-inline: 0; color: #f7f7f7; font: 400 1rem/1.5 var(--sans); -webkit-font-smoothing: auto}
 main:focus {outline: none}
-a {color: inherit; text-underline-offset: .22em}
-button, input, textarea, select {font: inherit}
-:is(a, button, input, textarea, select, summary):focus-visible {
+.listing-page a {text-underline-offset: .22em}
+.listing-page :is(a, button, input, textarea, select, summary):focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
@@ -22,7 +14,8 @@ button, input, textarea, select {font: inherit}
 .listing-top {display: flex; align-items: center; justify-content: space-between; margin-inline: var(--gutter); min-height: 3.875rem; border-bottom: 1px solid #383838}
 .listing-logo {display: inline-flex; align-items: center}
 .listing-logo img {display: block}
-.listing-language {display: flex; align-items: center; color: #aaa; font-size: .8125rem}
+.listing-language.locale {all: unset; display: flex; align-items: center; color: #aaa; font-size: .8125rem}
+.listing-language :is(a, span) {color: inherit}
 .listing-language a, .listing-language [aria-current] {display: grid; place-items: center; min-width: 44px; min-height: 44px; text-decoration: none}
 .listing-language [aria-current] {color: #fff; text-decoration: underline; text-underline-offset: 5px}
 .listing-hero {padding-block: clamp(1.875rem, 5vw, 4.25rem); text-align: center; background: radial-gradient(ellipse at 50% 124%, #252525, transparent 65%)}
@@ -34,10 +27,26 @@ button, input, textarea, select {font: inherit}
 .listing-form {margin: 0; border-top: 1px solid #383838; padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter); background: #0b0b0b; text-align: left}
 .listing-form > :is(h2, div, p) {max-width: 46rem; margin-inline: auto}
 .listing-form h2 {margin-block: 0; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -.04em}
-.listing-intro {margin: .5rem 0; color: #c7c7c7}
+.listing-form h2:has(+ [data-inquiry-content]:not([hidden])) {
+  color: #aaa;
+  font-size: clamp(1.125rem, 2.3vw, 1.375rem);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  text-align: center;
+  text-wrap: balance;
+}
+.listing-intro {
+  max-width: 56ch;
+  margin: .5rem auto 0;
+  color: #929292;
+  font-size: .9375rem;
+  text-align: center;
+  text-wrap: balance;
+}
 .listing-fields {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem 1.125rem; margin-block: 1.375rem}
 .listing-fields label {display: grid; align-content: start; gap: .375rem; min-width: 0; color: #eee; font-size: .875rem}
-.listing-message, .listing-offer, .listing-extra {grid-column: 1 / -1}
+.listing-message, .listing-offer {grid-column: 1 / -1}
 .listing-fields :is(input, textarea, select) {width: 100%; min-width: 0; min-height: 44px; border: 1px solid #666; border-radius: 0; background: #151515; color: #fff; padding: .625rem .75rem; font-size: 1rem}
 .listing-fields textarea {resize: vertical}
 .listing-fields [aria-invalid=true] {border: 2px solid #fff}
@@ -45,13 +54,12 @@ button, input, textarea, select {font: inherit}
 .listing-fields small:empty, .listing-status:empty {display: none}
 .listing-offer {display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5rem, max-content); gap: .375rem 1rem}
 .listing-offer-preview {grid-column: 1 / -1; margin: 0; color: #ccc; font-size: .875rem; font-variant-numeric: tabular-nums}
-.listing-message small, .listing-extra summary {color: #c7c7c7}
-.listing-extra summary {width: fit-content; min-height: 44px; padding-block: .65rem; font-size: .875rem; cursor: pointer}
-.listing-extra summary:hover {color: #fff}
-.listing-extra .listing-fields {margin-block: .4rem 0}
-.listing-form-actions {display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem}
+.listing-message small {color: #c7c7c7}
+.listing-form-actions {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem 1rem}
 .listing-form-actions a {display: inline-flex; align-items: center; min-height: 44px; font-size: .8125rem; color: #c7c7c7}
-.listing-status {padding: .5rem .75rem; border-left: 2px solid #fff}
+.listing-status {margin-block: 1em; padding: .5rem .75rem; border-left: 2px solid #fff}
+.footer {padding-top: 0}
+.footer .foot-wordmark {margin-top: 0}
 @media (max-width: 480px) {
   .listing-fields {grid-template-columns: minmax(0, 1fr)}
 }

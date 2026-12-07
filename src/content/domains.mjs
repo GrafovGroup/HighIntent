@@ -1,5 +1,9 @@
 // Display spelling is shared by both languages. Each name uses the same inquiry template.
-const listings = ['Morning.ca', 'CleanPlus.ca', 'BioLine.ca', 'SuperSafe.ca'];
+const listings = [
+  'Morning.ca', 'CleanPlus.ca', 'BioLine.ca', 'SuperSafe.ca',
+  'Stoho.ca', 'Nuvio.ca', 'Telsa.ca', 'Oryn.ca', 'Migra.ca', 'Zova.ca', 'Viso.ca',
+  'Fluxora.ca', 'Sibyl.ca', 'Metr.ca',
+];
 
 const hostname = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])$/;
 export const domainProfiles = Object.create(null);

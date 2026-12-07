@@ -102,7 +102,7 @@ export function home(lang) {
     <div class="section-heading"><p class="studio-kicker">${c.servicesLabel}</p><h2 id="services-title">${c.servicesTitle}</h2>
       <p class="studio-deck">${c.servicesIntro}</p></div>
     ${serviceDirectory(lang)}
-    <a class="studio-text-link" href="${href(lang, 'approach')}">${c.approach}</a>
+    <a class="studio-text-link" href="${href(lang, 'services')}#process">${c.approach}</a>
   </div></section>
   ${serviceDemo(lang)}
   <section class="studio-contact" id="consultation" aria-labelledby="invite-title"><div class="wrap">

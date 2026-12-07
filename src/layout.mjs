@@ -10,7 +10,6 @@ const labels = {
     work: 'Work',
     skip: 'Skip to content',
     services: 'Services',
-    approach: 'Approach',
     domains: 'Domains',
     contact: 'Contact',
     about: 'About',
@@ -35,7 +34,6 @@ const labels = {
     work: 'Réalisations',
     skip: 'Aller au contenu',
     services: 'Services',
-    approach: 'Notre approche',
     domains: 'Domaines',
     contact: 'Contact',
     about: 'À propos',
@@ -64,7 +62,7 @@ export const homeMeta = (lang) => ({
 const abs = (path) => config.origin + path;
 function nav(id, lang, mobile = false) {
   const t = labels[lang];
-  const ids = ['services', 'approach', 'domains'];
+  const ids = ['services', 'domains'];
   if (mobile) ids.push('contact');
   return `<nav class="${mobile ? 'mobile-nav' : 'main-nav'}" aria-label="${t.navigation}">
     ${(featuredWebsites.length || !config.production) ? `<a href="${href(lang, 'home')}#work"${projectById.has(id) ? ' aria-current="location"' : ''}>${t.work}</a>` : ''}
@@ -98,11 +96,12 @@ function footer(id, lang, wordmark) {
   const legalLinks = ['privacy', 'terms'].map(key =>
     `<a href="${href(lang, key)}"${id === key ? ' aria-current="page"' : ''}>${t[key]}</a>`
   ).join('\n');
-  return `<footer class="footer" id="footer"><div class="wrap">
-    <div class="foot-grid"><div><a class="brand foot-brand" href="${href(lang, 'home')}" aria-label="High Intent · ${t.home}"><img src="/brand/bubble.svg?v=flat" width="64" height="64" alt=""></a><p>${t.position}</p></div>
+  const agency = domainById.has(id) ? '' : `<div class="foot-grid"><div><a class="brand foot-brand" href="${href(lang, 'home')}" aria-label="High Intent · ${t.home}"><img src="/brand/bubble.svg?v=flat" width="64" height="64" alt=""></a><p>${t.position}</p></div>
       <div class="foot-links"><h2>${t.company}</h2>${['about', 'coverage'].map((key) => `<a href="${href(lang, key)}">${t[key]}</a>`).join('')}</div>
       <div class="foot-links"><h2>${t.footerContact}</h2><a href="${href(lang, 'contact')}">${t.contact}</a><a href="mailto:${config.email}">${config.email}</a></div>
-    </div>${wordmark ? `<p class="foot-wordmark" aria-hidden="true">${wordmarkLetters(wordmark)}</p>` : ''}<div class="foot-base footer-legal"><span>©2026 High Intent Inc. ${t.rights}</span><nav aria-label="${t.legal}">${legalLinks}</nav></div>
+    </div>`;
+  return `<footer class="footer" id="footer"><div class="wrap">
+    ${agency}${wordmark ? `<p class="foot-wordmark" aria-hidden="true">${wordmarkLetters(wordmark)}</p>` : ''}<div class="foot-base footer-legal"><span>©2026 High Intent Inc. ${t.rights}</span><nav aria-label="${t.legal}">${legalLinks}</nav></div>
   </div></footer>`;
 }
 function crumbs(id, lang, title, parentCrumb) {
@@ -199,6 +198,7 @@ export function layout(id, lang, page, {
   includeDemoStyles = true,
   includeSilverStyles = true,
   socialImageVersion = '',
+  shellStyle = '',
   extraStyles = [],
   pageScript = id === 'home' ? '/assets/studio-sky.js' : '',
   footerWordmark = '',
@@ -216,7 +216,7 @@ export function layout(id, lang, page, {
   const inquiryVersion = listing || id === 'domains' ? 'direct-domain-navigation' : 'chat-form';
   const servicePage = isServicePage(id);
   const style = (file) => `<link rel="stylesheet" href="/assets/${file}">`;
-  const pageStyles = [style(listing ? 'domain-inquiry.css?v=buyer-offer' : 'site.css')];
+  const pageStyles = [style('site.css')];
   if (id === 'home') {
     if (includeDemoStyles) pageStyles.push(style('demo.css'));
   } else if (!listing) {
@@ -230,12 +230,13 @@ export function layout(id, lang, page, {
     pageStyles.push(style('frame.css'));
     if (projectById.has(id)) pageStyles.push(style('projects.css?v=project-invitation'), style('domain-cards.css?v=square-buttons'));
   }
-  if (!listing) {
-    pageStyles.push(style('footer-legal.css'), style('studio.css'));
-    pageStyles.push(style(id === 'home' ? homeStyle : 'studio-interiors.css'), ...extraStyles.map(style));
-  }
+  pageStyles.push(style('footer-legal.css'), style('studio.css'));
+  if (!listing) pageStyles.push(style(id === 'home' ? homeStyle : 'studio-interiors.css'));
+  if (shellStyle) pageStyles.push(style(shellStyle));
+  if (listing) pageStyles.push(style('domain-inquiry.css?v=compact-footer'));
+  else pageStyles.push(...extraStyles.map(style));
   const imageURL = new URL(page.socialImage?.path ?? ('/social/' + id + '-' + lang + '.jpg'), config.origin);
-  if (listing || socialImageVersion) imageURL.searchParams.set('v', listing ? 'send-offer' : socialImageVersion);
+  if (listing || socialImageVersion) imageURL.searchParams.set('v', listing ? 'domain-availability' : socialImageVersion);
   const imageAlt = page.socialImage?.alt ?? page.title;
   return `<!doctype html>
 <html lang="${locales[lang]}"${config.analyticsEnabled ? ' data-analytics="enabled"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -243,6 +244,6 @@ export function layout(id, lang, page, {
 ${['en', 'fr'].map((l) => `<link rel="alternate" hreflang="${locales[l]}" href="${abs(href(l, id))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(href('en', id))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="High Intent"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locales[lang].replace('-', '_')}"><meta property="og:locale:alternate" content="${locales[other].replace('-', '_')}"><meta property="og:image" content="${imageURL}"><meta property="og:image:width" content="${page.socialImage?.width ?? 1200}"><meta property="og:image:height" content="${page.socialImage?.height ?? 630}"><meta property="og:image:alt" content="${esc(imageAlt)} | High Intent"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/brand/bubble.svg?v=flat" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>${pageStyles.join('')}
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script><script type="module" src="/assets/inquiry.js?v=${inquiryVersion}"></script>${pageScript && !listing ? `<script type="module" src="${esc(pageScript)}"></script>` : ''}</head>
-<body data-page="${esc(id)}">${listing ? `<a href="#main" class="skip-link">${labels[lang].skip}</a>` : shellHeader(id, lang)}<main id="main" tabindex="-1">${listing ? '' : breadcrumbNav(nodes, lang)}${page.html}</main>${listing ? '' : footer(id, lang, footerWordmark)}</body></html>\n`;
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script><script type="module" src="/assets/inquiry.js?v=${inquiryVersion}"></script>${pageScript ? `<script type="module" src="${esc(pageScript)}"></script>` : ''}</head>
+<body data-page="${esc(id)}">${listing ? `<a href="#main" class="skip-link">${labels[lang].skip}</a>` : shellHeader(id, lang)}<main id="main" tabindex="-1">${listing ? '' : breadcrumbNav(nodes, lang)}${page.html}</main>${footer(id, lang, footerWordmark)}</body></html>\n`;
 }

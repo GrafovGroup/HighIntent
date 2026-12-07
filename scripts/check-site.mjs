@@ -170,11 +170,11 @@ function checkForm(source, id, lang, url) {
     assert.equal(attrs(selected).value, 'CAD', url + ' default offer currency');
     assert(inputs.find(t => t.name === 'offer')?.pattern, url + ' native offer amount validation');
     assert.match(body, /\sdata-offer-preview(?=[\s=>])/, url + ' offer preview');
-    const details = body.match(/<details\b[^>]*>([\s\S]*?)<\/details>/i);
-    assert.deepEqual(tags(details?.[1] ?? '', 'input').map(t => t.name).sort(), ['company', 'phone'], url + ' optional contact details');
+    for (const details of body.matchAll(/<details\b[^>]*>[\s\S]*?<\/details>/gi))
+      assert(!tags(details[0], 'input').some(input => ['company', 'phone'].includes(input.name)), url + ' contact fields visible without expanding a section');
     const links = tags(body, 'a');
-    assert(links.some(t => t.href.startsWith('mailto:' + config.email)), url + ' direct email alternative');
-    assert(links.some(t => t.href === href(lang, 'privacy')), url + ' privacy link');
+    assert(links.some(t => t.href === 'mailto:' + config.domainEmail + '?subject=' + encodeURIComponent(hidden.subject)), url + ' direct domain inquiry email');
+    assert(!links.some(t => t.href === href(lang, 'privacy')), url + ' no privacy link inside domain form');
   }
   if (compact) {
     assert.equal(form['data-inquiry'], 'chat', url + ' compact project form');
@@ -333,7 +333,9 @@ function checkDirectoryLinks(source, id, lang, path) {
   }
   const active = id === 'domains' ? 'page' : undefined;
   for (const menu of ['main-nav', 'mobile-nav']) {
-    const matching = linksWithText(navigationBody(source, menu)).filter((link) => link.href === directory);
+    const menuLinks = linksWithText(navigationBody(source, menu));
+    assert(!menuLinks.some(link => redirects.has(link.href)), path + ' menu links to a retired page');
+    const matching = menuLinks.filter(link => link.href === directory);
     assert.equal(matching.length, 1, path + ' directory link in ' + menu);
     assert.equal(matching[0].text, label, path + ' directory label in ' + menu);
     assert.equal(matching[0]['aria-current'], active, path + ' current section in ' + menu);
@@ -365,11 +367,13 @@ for (const lang of languages) await asset(href(lang, 'domains') + 'listing-navig
 if (folvora) {
   for (const [path, source] of html) {
     assert(!tags(source, 'link').some(t => /^\/assets\/silver\.css(?:\?|$)/.test(t.href)), path + ' flat theme');
+    if (expected.has(path) || path === '/404.html') {
+      const outlines = tags(source, 'script').filter(tag => tag.src?.split('?')[0] === '/assets/folvora/scroll-outline.js');
+      assert.equal(outlines.length, 1, path + ' shared scroll outline script');
+    }
     if (listingRoutes.has(path)) {
       assert(tags(source, 'link').some(tag => tag.rel === 'stylesheet' && tag.href.split('?')[0] === '/assets/domain-inquiry.css'), path + ' listing styles');
     } else if (expected.has(path) || path === '/404.html') {
-      const outlines = tags(source, 'script').filter(tag => tag.src?.split('?')[0] === '/assets/folvora/scroll-outline.js');
-      assert.equal(outlines.length, 1, path + ' heading outline script');
       const styles = tags(source, 'link').filter(link => link.rel === 'stylesheet');
       assert.equal(styles.at(-1)?.href?.split('?')[0], '/assets/folvora/dark-pages.css', path + ' dark palette');
     }
@@ -477,10 +481,22 @@ for (const [id, pair] of Object.entries(routeMap)) {
     const other = lang === 'en' ? 'fr' : 'en';
     checkDirectoryLinks(source, id, lang, path);
     checkPortfolio(source, id, lang, path);
+    if (domainById.has(id)) {
+      const footer = source.match(/<\/main>(<footer\b[\s\S]*?<\/footer>)/i)?.[1] || '';
+      check(footer.includes('footer-legal') && !footer.includes('foot-grid'), 'compact footer follows the listing form');
+      assert.deepEqual(tags(footer, 'a').map(link => link.href), ['privacy', 'terms'].map(key => href(lang, key)), path + ' localized footer links');
+      if (folvora) check(footer.includes('foot-wordmark'), 'listing footer wordmark');
+    }
     if (id === 'home' || id === 'services') {
-      const directory = id === 'home'
+      const section = id === 'home'
         ? source.match(/<section\b[^>]*id="services"[^>]*>([\s\S]*?)<\/section>/i)[1]
         : source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1];
+      const process = section.match(/<section\b[^>]*\bid="process"[^>]*>[\s\S]*?<\/section>/i)?.[0] || '';
+      if (id === 'services') {
+        check(tags(process, 'h3').length === 3, 'three project scoping steps');
+        check(linksWithText(process).some(link => link.href === href(lang, 'domain-acquisition')), 'project scope links to domain acquisition');
+      }
+      const directory = section.replace(process, '');
       const servicePaths = Object.keys(serviceSlugs).map((key) => href(lang, key)).sort();
       const listed = linksWithText(directory).map((link) => link.href).filter((value) => servicePaths.includes(value));
       assert.deepEqual(listed.sort(), servicePaths, path + ' should link to every service exactly once');
@@ -537,7 +553,7 @@ for (const [id, pair] of Object.entries(routeMap)) {
     const imageUrl = new URL(metadata['og:image']);
     check(imageUrl.origin === site && !imageUrl.hash, 'social image origin');
     const folvoraVersion = { home: 'active-buyers-caps', services: 'brand-strategy', contact: 'lets-talk', domains: 'brand-domains', 'domain-acquisition': 'brand-domains' }[id] ?? 'monochrome';
-    const shareVersion = domainById.has(id) ? 'send-offer' : folvora && folvoraVersion;
+    const shareVersion = domainById.has(id) ? 'domain-availability' : folvora && folvoraVersion;
     check(imageUrl.search === (shareVersion ? '?v=' + shareVersion : ''), 'social image version');
     check(!imageUrl.pathname.startsWith('/social/domain-offers-'), 'retired offer image used for sharing');
     useUnique(socialSet, imageUrl.href, 'social image URL');
@@ -647,16 +663,21 @@ for (const [path, file] of files) {
   for (const match of css.matchAll(/url\(\s*["']?([^'")]+)["']?\s*\)/g)) await reference(path, match[1]);
 }
 const shareImages = (await readdir(join(dist, 'social'))).map((name) => '/social/' + name);
+const legacyShareImages = [];
 for (const lang of languages) {
-  const current = await readFile(join(dist, 'social', 'domains-' + lang + '.jpg'));
-  const previous = await readFile(join(dist, 'social', 'domain-offers-' + lang + '.jpg'));
-  assert(current.equals(previous), lang + ' old listing image must mirror the current Domains preview');
+  for (const [oldId, currentId] of [['domain-offers', 'domains'], ['approach', 'services']]) {
+    const name = oldId + '-' + lang + '.jpg';
+    const current = await readFile(join(dist, 'social', currentId + '-' + lang + '.jpg'));
+    const previous = await readFile(join(dist, 'social', name));
+    assert(current.equals(previous), name + ' must mirror its redirect destination');
+    legacyShareImages.push('/social/' + name);
+  }
 }
 assert.deepEqual(
   new Set(shareImages),
   new Set([
     ...[...socialSet].map((url) => new URL(url).pathname),
-    ...languages.map((lang) => '/social/domain-offers-' + lang + '.jpg'),
+    ...legacyShareImages,
   ]),
   'Social directory should contain only published page images',
 );

@@ -6,7 +6,6 @@ export const locales = { en: 'en-CA', fr: 'fr-CA' };
 const paired = {
   home: ['', ''],
   services: ['services/', 'services/'],
-  approach: ['how-we-work/', 'notre-approche/'],
   about: ['about/', 'a-propos/'],
   coverage: ['canada/', 'canada/'],
   contact: ['contact/', 'contact/'],
@@ -73,6 +72,8 @@ export const redirects = new Map(
 
 redirects.set('/en/projects/', href('en', 'home') + '#work');
 redirects.set('/fr/projets/', href('fr', 'home') + '#work');
+redirects.set('/en/how-we-work/', href('en', 'services') + '#process');
+redirects.set('/fr/notre-approche/', href('fr', 'services') + '#process');
 
 export function redirectTarget(pathname) {
   const path = pathname.replace(/\/index\.html$/, '/');

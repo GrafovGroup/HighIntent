@@ -24,6 +24,7 @@ export const config = {
   production: mode === 'production',
   origin: origin.origin,
   email: 'info@highintent.ca',
+  domainEmail: 'domains@highintent.ca',
   formEndpoint: endpoint,
   analyticsEnabled: process.env.ANALYTICS_ENABLED === 'true',
 };

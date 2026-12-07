@@ -1,4 +1,5 @@
 import { services } from '../../src/content/detail-data.mjs';
+import { serviceProcess } from '../../src/details.mjs';
 import { href } from '../../src/routes.mjs';
 import { cta, esc } from '../../src/ui.mjs';
 import { serviceContent } from './service-content.mjs';
@@ -44,5 +45,5 @@ export function folioServices(lang, { page = 'home' } = {}) {
     </header>
     <div class="discipline-list">${copy.groups.map((group, i) => discipline(lang, group, i, hub ? 'h2' : 'h3')).join('')}</div>
     ${hub ? `<div class="discipline-contact">${cta(lang)}</div>` : ''}
-  </section>`;
+  </section>${hub ? serviceProcess(lang) : ''}`;
 }

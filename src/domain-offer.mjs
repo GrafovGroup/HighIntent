@@ -6,24 +6,26 @@ import { domainOfferAmountPattern } from '../public/assets/inquiry.js';
 
 const text = {
   en: {
-    language: 'Language', home: 'High Intent home', domains: 'Domains', inquire: 'SEND US YOUR OFFER',
+    language: 'Language', home: 'High Intent home', domains: 'Domains', inquire: 'This domain may be available for purchase.',
+    invitation: "Please send us your offer and we'll get back to you shortly. Thank you!",
     heading: name => 'Inquiry about ' + name, seoTitle: name => name + ' Domain Inquiry',
     description: name => `Ask High Intent about pricing and availability for ${name}, or send an offer for the domain name in Canadian or US dollars.`,
     name: 'Full name', email: 'Email address', phone: 'Phone number',
-    company: 'Company', extra: 'Add company or phone details', offer: 'Purchase offer', currency: 'Offer currency',
+    company: 'Company', offer: 'Purchase offer', currency: 'Offer currency',
     amountHint: 'Enter an amount greater than zero with up to two decimal places.',
-    message: 'Message', messageHint: 'Ask a question or tell us about your project and when you’d like to acquire the domain.',
-    send: 'Send inquiry', privacy: 'Privacy policy', emailInstead: 'Email us directly',
+    message: 'Message',
+    send: 'Send offer', emailInstead: 'Email us directly',
   },
   fr: {
-    language: 'Langue', home: 'Accueil de High Intent', domains: 'Noms de domaine', inquire: 'ENVOYEZ-NOUS VOTRE OFFRE',
+    language: 'Langue', home: 'Accueil de High Intent', domains: 'Noms de domaine', inquire: 'Ce nom de domaine pourrait être à vendre.',
+    invitation: 'Envoyez-nous votre offre et nous vous répondrons sous peu. Merci!',
     heading: name => 'Demande au sujet de ' + name, seoTitle: name => name + ' · Demande de renseignements',
     description: name => `Renseignez-vous auprès de High Intent sur le prix et la disponibilité de ${name}, ou faites une offre en dollars canadiens ou américains.`,
     name: 'Nom complet', email: 'Adresse courriel', phone: 'Numéro de téléphone',
-    company: 'Entreprise', extra: 'Ajouter une entreprise ou un numéro de téléphone', offer: 'Offre d’achat', currency: 'Devise de l’offre',
+    company: 'Entreprise', offer: 'Offre d’achat', currency: 'Devise de l’offre',
     amountHint: 'Indiquez un montant supérieur à zéro avec au plus deux décimales.',
-    message: 'Message', messageHint: 'Posez une question ou précisez votre projet et la date à laquelle vous souhaitez acquérir le domaine.',
-    send: 'Envoyer la demande', privacy: 'Politique de confidentialité', emailInstead: 'Nous écrire directement',
+    message: 'Message',
+    send: 'Envoyer l’offre', emailInstead: 'Nous écrire directement',
   },
 };
 
@@ -44,23 +46,22 @@ function inquiryForm(domain, lang) {
     <input type="hidden" name="_language" value="${lang}">
     <input type="hidden" name="locale" value="${locales[lang]}">
     <div hidden><input name="_gotcha" autocomplete="off" tabindex="-1"></div>
-    <h2 id="inquiry-heading" data-inquiry-heading>${c.inquire}</h2>
+    <h2 id="inquiry-heading" data-inquiry-heading>${esc(c.inquire)}</h2>
     <div data-inquiry-content>
+      <p class="listing-intro">${esc(c.invitation)}</p>
       <div class="listing-fields">
         ${field(c, 'name', 'autocomplete="name" maxlength="120" required')}
         ${field(c, 'email', 'type="email" autocomplete="email" maxlength="254" required')}
+        ${field(c, 'company', 'autocomplete="organization" maxlength="160"')}
+        ${field(c, 'phone', 'type="tel" autocomplete="tel" maxlength="50"')}
         <div class="listing-offer">
           <label><span>${c.offer}</span><input name="offer" type="text" inputmode="decimal" maxlength="32" pattern="${esc(domainOfferAmountPattern)}" title="${esc(c.amountHint)}" aria-describedby="error-offer"><small id="error-offer"></small></label>
           <label><span>${c.currency}</span><select name="currency" required aria-describedby="error-currency"><option value="CAD" selected>CAD</option><option value="USD">USD</option></select><small id="error-currency"></small></label>
           <p class="listing-offer-preview" data-offer-preview aria-live="polite" hidden></p>
         </div>
-        <label class="listing-message"><span>${c.message}</span><small id="message-hint">${c.messageHint}</small><textarea name="message" rows="3" maxlength="3000" aria-describedby="message-hint error-message"></textarea><small id="error-message"></small></label>
-        <details class="listing-extra"><summary>${c.extra}</summary><div class="listing-fields">
-          ${field(c, 'company', 'autocomplete="organization" maxlength="160"')}
-          ${field(c, 'phone', 'type="tel" autocomplete="tel" maxlength="50"')}
-        </div></details>
+        <label class="listing-message"><span>${c.message}</span><textarea name="message" rows="3" maxlength="3000" aria-describedby="error-message"></textarea><small id="error-message"></small></label>
       </div>
-      <div class="listing-form-actions"><button class="listing-cta" type="submit">${c.send}</button><a href="mailto:${esc(config.email)}?subject=${esc(encodeURIComponent(subject))}">${c.emailInstead}</a><a href="${href(lang, 'privacy')}">${c.privacy}</a></div>
+      <div class="listing-form-actions"><button class="listing-cta" type="submit">${c.send}</button><a href="mailto:${esc(config.domainEmail)}?subject=${esc(encodeURIComponent(subject))}">${c.emailInstead}</a></div>
     </div>
     <p class="listing-status" data-inquiry-status role="status" tabindex="-1"></p>
   </form>`;
