@@ -77,6 +77,14 @@ async function inspectOutput(dir, prefix = '') {
         continue;
       }
       html.set(url, source);
+      const trackPage = config.production && (expected.has(url) || url === '/404.html');
+      const trackers = tags(source, 'script').filter(tag => tag.src === 'https://cloud.umami.is/script.js');
+      assert.equal(trackers.length, trackPage ? 1 : 0, url + ' Umami script count');
+      if (trackPage) {
+        const head = source.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
+        assert.match(head, /<script\b[^>]*\sdefer\b[^>]*\ssrc="https:\/\/cloud\.umami\.is\/script\.js"/, url + ' deferred Umami script in head');
+        assert.equal(trackers[0]['data-website-id'], '6315dae7-b5e7-4a93-b590-d08ee2591f05', url + ' Umami website ID');
+      }
       const ids = [...source.matchAll(/\s+id="([^"]+)"/g)].map((match) => match[1]);
       assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML ID in ' + url);
       targets.set(url, new Set(ids));

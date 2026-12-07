@@ -39,7 +39,7 @@ const words = {
     followCopy:
       'We’ll look at how buyers find you and what they need to see before they contact sales. Together we’ll identify which part of your brand, website or campaign to work on first.',
     privacyTitle: 'Privacy',
-    privacyUpdated: 'Last updated December 6, 2026',
+    privacyUpdated: 'Last updated December 7, 2026',
     privacySeo: {
       title: 'Privacy for Project and Domain Inquiries',
       description: 'Learn how High Intent handles project and domain inquiries, where form submissions are processed and how to request access to your personal information.',
@@ -66,7 +66,7 @@ const words = {
     providerLink: 'Formspree’s privacy policy',
     measure: 'When you visit the site',
     hostCopy: 'Our web host, Web Hosting Canada, receives technical details such as your IP address and the page you request to deliver the site to your browser.',
-    trackingOff: 'Optional website analytics are turned off.',
+    pageviews: 'We use Umami Cloud to count page views and see how visitors reach our site. Your browser sends Umami details such as the address of the page you visit, the site that referred you and your browser language.',
     trackingOn:
       'When you allow optional analytics, the site can signal consultation clicks, form starts, accepted form submissions and email link use. These signals contain the event type and page language. They exclude contact details and what you write in the form.',
     rightsHeading: 'Your information and privacy requests',
@@ -109,7 +109,7 @@ const words = {
     followCopy:
       'Nous verrons comment les acheteurs vous trouvent et ce qu’ils cherchent à savoir avant de joindre votre équipe des ventes. Nous pourrons ensuite déterminer quoi travailler en premier, qu’il s’agisse de votre marque, de votre site ou de vos campagnes.',
     privacyTitle: 'Confidentialité',
-    privacyUpdated: 'Mise à jour le 6 décembre 2026',
+    privacyUpdated: 'Mise à jour le 7 décembre 2026',
     privacySeo: {
       title: 'Confidentialité des demandes de projet et de domaine',
       description: 'Découvrez comment High Intent traite les demandes portant sur un projet ou un nom de domaine et comment demander l’accès à vos renseignements personnels.',
@@ -136,7 +136,7 @@ const words = {
     providerLink: 'Politique de confidentialité de Formspree (en anglais)',
     measure: 'Lorsque vous visitez le site',
     hostCopy: 'Notre hébergeur, Hébergement Web Canada, reçoit des données techniques, comme votre adresse IP et la page demandée, pour afficher le site dans votre navigateur.',
-    trackingOff: 'La mesure facultative de la fréquentation du site est désactivée.',
+    pageviews: 'Nous utilisons Umami Cloud pour compter les pages vues et savoir comment les visiteurs arrivent sur notre site. Votre navigateur transmet à Umami des renseignements comme l’adresse de la page consultée, le site d’où vous venez et la langue de votre navigateur.',
     trackingOn:
       'Avec votre accord, le site peut signaler les clics sur les liens de consultation ou de courriel, le début d’un formulaire et les demandes acceptées par le service de réception. Ces signaux indiquent le type d’événement et la langue de la page. Vos coordonnées et vos réponses au formulaire en sont exclues.',
     rightsHeading: 'Vos renseignements et vos droits',
@@ -213,14 +213,14 @@ export function privacyPage(lang, { compact = false } = {}) {
     sections.push([c.providerHeading, c.providerCopy, 'https://formspree.io/legal/privacy-policy/', c.providerLink]);
   }
   sections.push(
-    [c.measure, c.hostCopy + ' ' + (config.analyticsEnabled ? c.trackingOn : c.trackingOff)],
+    [c.measure, [c.hostCopy, config.production && c.pageviews, config.analyticsEnabled && c.trackingOn].filter(Boolean).join(' ')],
     [c.rightsHeading, c.rightsCopy, 'mailto:' + config.email, config.email],
   );
   return {
     title: c.privacyTitle,
     description: c.privacySeo.description,
     seo: c.privacySeo,
-    html: `<section class="inquiry-policy"><header class="secondary-hero"><p class="inside-kicker"><time datetime="2026-12-06">${c.privacyUpdated}</time></p><h1>${c.privacyTitle}</h1><p class="inside-deck">${c.privacyIntro}</p></header>
+    html: `<section class="inquiry-policy"><header class="secondary-hero"><p class="inside-kicker"><time datetime="2026-12-07">${c.privacyUpdated}</time></p><h1>${c.privacyTitle}</h1><p class="inside-deck">${c.privacyIntro}</p></header>
       ${sections.map(([title, body, url, label]) => `<section><h2>${title}</h2><p>${body}</p>${url ? `<a href="${escape(url)}">${escape(label)}</a>` : ''}</section>`).join('')}
     </section>`,
   };

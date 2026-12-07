@@ -4,6 +4,9 @@ import { href, locales, isServicePage, serviceSlugs } from './routes.mjs';
 import { projectById } from './content/projects.mjs';
 import { featuredWebsites } from './content/websites.mjs';
 import { domainById } from './content/domains.mjs';
+export const umamiScript = config.production
+  ? '<script defer src="https://cloud.umami.is/script.js" data-website-id="6315dae7-b5e7-4a93-b590-d08ee2591f05"></script>'
+  : '';
 const labels = {
   en: {
     home: 'Home',
@@ -242,6 +245,6 @@ export function layout(id, lang, page, {
 ${['en', 'fr'].map((l) => `<link rel="alternate" hreflang="${locales[l]}" href="${abs(href(l, id))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(href('en', id))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="High Intent"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locales[lang].replace('-', '_')}"><meta property="og:locale:alternate" content="${locales[other].replace('-', '_')}"><meta property="og:image" content="${imageURL}"><meta property="og:image:width" content="${page.socialImage?.width ?? 1200}"><meta property="og:image:height" content="${page.socialImage?.height ?? 630}"><meta property="og:image:alt" content="${esc(imageAlt)} | High Intent"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/brand/bubble.svg?v=flat" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>${pageStyles.join('')}
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script><script type="module" src="/assets/inquiry.js?v=${inquiryVersion}"></script>${pageScript ? `<script type="module" src="${esc(pageScript)}"></script>` : ''}</head>
+${umamiScript}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script><script type="module" src="/assets/inquiry.js?v=${inquiryVersion}"></script>${pageScript ? `<script type="module" src="${esc(pageScript)}"></script>` : ''}</head>
 <body data-page="${esc(id)}">${listing ? `<a href="#main" class="skip-link">${labels[lang].skip}</a>` : shellHeader(id, lang)}<main id="main" tabindex="-1">${listing ? '' : breadcrumbNav(nodes, lang)}${page.html}</main>${footer(id, lang, footerWordmark)}</body></html>\n`;
 }

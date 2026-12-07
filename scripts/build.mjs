@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDirectory as out, folvora } from './build-target.mjs';
 import { routes, languages, href, locales, redirects } from '../src/routes.mjs';
 import { config } from '../src/config.mjs';
-import { layout, homeMeta } from '../src/layout.mjs';
+import { layout, homeMeta, umamiScript } from '../src/layout.mjs';
 import { home } from '../src/home.mjs';
 import { detail, editorialTemplate } from '../src/details.mjs';
 import { publishedEditorialPages } from '../src/content/detail-data.mjs';
@@ -136,7 +136,7 @@ try {
   const errorScript = theme ? `<script type="module" src="${theme.outlineScript}"></script>` : '';
   await write(
     '404.html',
-    `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">${errorStyles.map(file => `<link rel="stylesheet" href="/assets/${file}">`).join('')}<link rel="icon" href="/brand/bubble.svg?v=flat"><title>Page not found · Page introuvable | High Intent</title>${errorScript}</head>
+    `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">${errorStyles.map(file => `<link rel="stylesheet" href="/assets/${file}">`).join('')}<link rel="icon" href="/brand/bubble.svg?v=flat"><title>Page not found · Page introuvable | High Intent</title>${umamiScript}${errorScript}</head>
 <body data-page="not-found"><main class="missing-page"><img src="/brand/bubble.svg?v=flat" width="48" height="48" alt="High Intent"><p class="eyebrow">404</p><h1>Page not found</h1><p>Return to the <a href="/en/">English homepage</a>.</p><section lang="fr-CA"><h2>Page introuvable</h2><p>Retourner à <a href="/fr/">l’accueil en français</a>.</p></section></main></body></html>\n`,
   );
   const domainNames = [...domainById.values()].map(domain => domain.replaceAll('.', '\\.')).join('|');

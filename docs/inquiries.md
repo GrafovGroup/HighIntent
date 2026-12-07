@@ -20,9 +20,13 @@ The endpoint is public build configuration in `src/config.mjs`. Changing `FORM_E
 
 Run `node scripts/build.mjs`, `node scripts/check-site.mjs` and `node --test scripts/check-inquiry.mjs` from the project root. The site check inspects the generated forms. The inquiry tests simulate provider responses locally. To exercise the form by hand without sending a real inquiry, set `FORM_ENDPOINT` to a local same-origin test receiver before building. A normal submission from the default preview goes to the configured Formspree account.
 
-## Optional measurement
+## Website traffic
 
-The default build loads no analytics vendor. With `ANALYTICS_ENABLED=true`, a consent integration must set `window.highIntentConsent.analytics` to `true` for the browser to emit the `highintent:measure` custom event. Revocation applies to subsequent actions immediately. Connect an owner-approved collector only after the consent settings and privacy copy have been reviewed.
+Production pages load Umami Cloud to measure page views. Preview builds omit the tracker. The English and French privacy pages describe the data sent with a visit. [Umami pageview data](https://docs.umami.is/docs/tracker-functions)
+
+## Optional inquiry events
+
+With `ANALYTICS_ENABLED=true`, a consent integration must set `window.highIntentConsent.analytics` to `true` for the browser to emit the `highintent:measure` custom event. Revocation applies to subsequent actions immediately. These inquiry events are local browser signals. The site has no listener forwarding them to Umami.
 
 | Event | Trigger |
 | --- | --- |
